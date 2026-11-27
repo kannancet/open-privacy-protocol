@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "privet"
+version = "0.1.0.dev0"
+description = "Privet: an open standard for representing private and confidential data"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6.0", "jsonschema>=4.18"]
+
+[project.scripts]
+privet = "privet.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/privet"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schema" = "privet/_data/schema"
+"catalog" = "privet/_data/catalog"
