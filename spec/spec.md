@@ -8,12 +8,13 @@ SHOULD and MAY are to be read as in RFC 2119.
 
 ## 1. Documents
 
-Privet has two document kinds, each a single YAML or JSON object:
+Privet has three document kinds, each a single YAML or JSON object:
 
 | Kind | Recognized by | Schema |
 |---|---|---|
 | Catalog | a root `classes` list | `schema/catalog.schema.json` |
 | Privacy model | a root `catalog` reference | `schema/model.schema.json` |
+| Presets | a root `presets` list | `schema/presets.schema.json` |
 
 Documents SHOULD be named `<name>.catalog.yaml` and `<name>.privet.yaml`. Every document has a
 `privet` field holding the specification version it was written for.
@@ -284,7 +285,25 @@ A privacy model MAY instead be carried inside an Ossie document as a non-portabl
 `vendor_name: PRIVET` and the privacy model's fields under `data`, until Ossie defines a portable
 place for privacy metadata.
 
-## 7. Conformance
+## 7. Industry presets
+
+A presets document (`schema/presets.schema.json`) gives starting points by industry. The baseline
+presets, `presets/industries.preset.yaml`, cover 15 industry groups matched by NAICS 2022 code
+prefix (the longest matching prefix wins).
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | `healthcare`, `finance`, `hr`, ... |
+| `label` | string | yes | |
+| `naics_prefixes` | list of string | yes | NAICS 2022 code prefixes, 2 to 6 digits |
+| `focus_classes` | list of string | yes | Catalog classes most likely to matter in this industry |
+| `typical_identifiers` | list of string | no | Identifier kinds, described in words, never as real values |
+| `typical_documents` | list of string | no | |
+
+A preset only proposes: a generator MAY use it to rank classes and to look for the identifiers it
+names, and MUST NOT lower any class's sensitivity because of it.
+
+## 8. Conformance
 
 - A **conforming document** validates against its JSON Schema, and every class and concept id it
   uses resolves.
@@ -293,6 +312,6 @@ place for privacy metadata.
 - A **conforming query engine** applies section 5 exactly and returns, for every finding, the
   class or concept, its sensitivity, the action and the reason.
 
-## 8. Version history
+## 9. Version history
 
 - **0.1.0.dev0**: first draft.

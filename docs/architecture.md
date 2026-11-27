@@ -59,21 +59,22 @@ data *means*; they carry at most a yes/no PII flag, and Ossie's own issue tracke
 - **Pluggable detection.** The query engine finds values with built-in rules (checksummed cards
   and IBANs, emails, phones, keys, the company's own identifier patterns and terms). A detector
   interface lets a machine-learning model add names, addresses, free-text categories and
-  company-specific concepts. Shadow's on-device model is one such detector.
+  company-specific concepts. Privet Sense, the project's open-weight model, is the reference detector.
 
 ## Repository layout
 
-Two repositories, as Ossie does (specification and converters), so the standard can stay stable
-while the tools move fast:
+Three repositories, one project:
 
-| Repository | Holds | Released as |
-|---|---|---|
-| `privet` | the specification, JSON Schemas, the baseline catalog, examples, a validator and a small Python library | `privet` (Python), versioned with the spec |
-| `privet-kit` | connectors, generator, review report, query engine with HTTP and MCP servers, Docker image | `privet-kit` (Python), its own versions |
+| Repository | Part | Holds | Released as |
+|---|---|---|---|
+| `privet` | Privet Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, validator | `privet` (Python), versioned with the spec |
+| `privet-kit` | Privet Kit | connectors, generator, review report, query engine with HTTP and MCP servers, Docker image | `privet-kit` (Python) |
+| `privet-sense` | Privet Sense | the open-weight model, its training pipeline, evaluation and model card | `privet-sense` model releases (ONNX) |
 
-The query engine lives in `privet-kit` rather than a third repository: it shares the detectors and
-model loading with the generator, and one install gives a company the whole loop. It is a separate
-module and console command, so it can move to its own repository if it grows.
+The kit works without the model (rules only) and uses Privet Sense when it is installed
+(`privet-kit[sense]`): names, addresses and organizations in free text, confidential topics without
+cue words, and the organization's own concepts matched by meaning. The model is trained only on
+synthetic and openly licensed data, never on any organization's data.
 
 ## How Shadow uses it
 
@@ -82,8 +83,8 @@ Shadow is one product built on the standard, not part of it:
 - **Hub onboarding** runs the generator (or imports a company's existing privacy model) and turns
   the model into a Shadow policy: classes become kinds and categories, concepts become company
   categories, identifiers and terms carry over.
-- **The Shadow model** plugs into the query engine as a detector, so the same model that protects
-  prompts in the proxy answers agents' questions.
+- **Shadow Core** loads Privet Sense like any other adopter and reports its findings as Privet
+  class ids.
 - **Shadow Core** enforces. The query engine is for agents that ask; the proxy covers the ones that
   do not.
 

@@ -75,7 +75,7 @@ concepts:
     extends: confidential.people
     sensitivity: restricted       # stricter than the class default (confidential)
     synonyms: [session notes, coaching notes]
-    cues: [session with, coachee struggles, next session]
+    cues: [coaching session, coachee struggles, next session]
     status: certified
   - id: org.pricing_exceptions
     label: Pricing exceptions

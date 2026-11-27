@@ -67,3 +67,11 @@ def test_evidence_cannot_carry_values_by_schema():
     d = ex()
     d["sources"][0]["datasets"][0]["fields"][1]["classes"][0]["evidence"][0]["value"] = "Jane Doe"
     assert privet.validate(d)
+
+
+def test_industry_presets():
+    p = privet.presets()
+    assert len(p) == 15 and privet.validate(ROOT / "presets" / "industries.preset.yaml") == []
+    assert privet.preset_for_naics("622110")["id"] == "healthcare"
+    assert "special.health" in p["healthcare"]["focus_classes"]
+    assert privet.preset_for_naics("999999")["id"] == "generic"

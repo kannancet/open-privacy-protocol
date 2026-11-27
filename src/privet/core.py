@@ -51,6 +51,8 @@ def read(src):
 
 
 def kind_of(doc):
+    if "presets" in doc:
+        return "presets"
     if "classes" in doc:
         return "catalog"
     if "catalog" in doc:
@@ -210,10 +212,40 @@ def strictest_action(actions):
     return max(actions, key=ACTION_ORDER.index) if actions else "allow"
 
 
+@lru_cache(maxsize=None)
+def presets():
+    """The industry presets that ship with the standard: {id: preset}."""
+    doc = read(_data_dir() / "presets" / "industries.preset.yaml")
+    errs = _preset_errors(doc)
+    if errs:
+        raise PrivetError("; ".join(errs))
+    return {p["id"]: p for p in doc["presets"]}
+
+
+def _preset_errors(doc, catalog=None):
+    errs = schema_errors(doc, "presets")
+    cat = catalog or baseline()
+    for p in doc.get("presets", []):
+        errs += [f"presets/{p.get('id')}: unknown class {c}" for c in p.get("focus_classes", []) if c not in cat]
+    return errs
+
+
+def preset_for_naics(code):
+    """The preset whose longest NAICS prefix matches a 2- to 6-digit code, or 'generic'."""
+    code, best, length = str(code), "generic", 0
+    for pid, p in presets().items():
+        for pre in p["naics_prefixes"]:
+            if code.startswith(pre) and len(pre) > length:
+                best, length = pid, len(pre)
+    return presets()[best]
+
+
 def validate(src, catalog=None):
-    """Problems in a catalog or model document; empty when it conforms."""
+    """Problems in a catalog, model or presets document; empty when it conforms."""
     doc = read(src)
     try:
+        if kind_of(doc) == "presets":
+            return _preset_errors(doc, catalog)
         if kind_of(doc) == "catalog":
             Catalog(doc)
         else:
