@@ -60,25 +60,19 @@
     <canvas class="opp-hero__field" aria-hidden="true"></canvas>
     <div class="opp-wrap opp-hero__grid">
       <div class="opp-hero__copy">
-        <p class="opp-eyebrow opp-reveal"><span class="opp-dot"></span>See it work</p>
-        <h2 class="opp-display opp-reveal" data-delay="1">
-          Know what is private<br>
-          <span class="opp-rotator" aria-live="polite">
-            <span class="opp-rotator__word" data-words="before any agent shares it.|before it reaches a model.|across every tool you use.|in one open document.">before any agent shares it.</span>
-          </span>
-        </h2>
-        <p class="opp-lead opp-reveal" data-delay="2">
-          Open Privacy Protocol is a vendor-neutral standard for describing what an organization treats as
-          private or confidential, where it lives, and where it may go. One document, read by every agent,
-          AI tool and data platform.
+        <p class="opp-kicker opp-reveal">See it work</p>
+        <h2 class="opp-h2 opp-demo__title opp-reveal" data-delay="1">One question before every share:<br>is this safe to send there?</h2>
+        <p class="opp-demo__text opp-reveal" data-delay="2">
+          The console replays real checks from OPP Engine against an example privacy model. An agent sends the
+          text it is about to share and where it is going; the engine finds the private values, applies the
+          organization's rules and returns one verdict, with the reasons and a safe version to send.
         </p>
-        <div class="opp-actions opp-reveal" data-delay="3">
-          <a class="opp-btn opp-btn--primary" href="{{ 'spec/' | url }}">Read the specification</a>
-          <a class="opp-btn opp-btn--ghost" href="{{ 'get-started/' | url }}">Get started</a>
-        </div>
-        <div class="opp-install opp-reveal" data-delay="4">
-          <code>pip install git+https://github.com/kannancet/open-privacy-protocol</code>
-        </div>
+        <ol class="opp-demo__steps opp-reveal" data-delay="3">
+          <li><b>Find</b> emails, IDs, cards and the organization's own confidential topics.</li>
+          <li><b>Decide</b> one action per destination: allow, pseudonymize, redact or block.</li>
+          <li><b>Explain</b> every finding, so agents and auditors know what happened and why.</li>
+        </ol>
+        <a class="opp-demo__link opp-reveal" data-delay="4" href="{{ 'engine/agents/' | url }}">Connect an agent over MCP or HTTP &rarr;</a>
       </div>
 
       <!-- Live check console: replays real OPP Engine verdicts (assets/demo.json) -->

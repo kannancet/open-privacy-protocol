@@ -275,3 +275,17 @@ img.opp-founder__photo { background: none; }
 .opp-founder__links a { font-size: .7rem; font-weight: 600; padding: .35rem .8rem; border: 1px solid var(--opp-border); border-radius: 8px; }
 .opp-founder__links a:hover { border-color: #8964F4; }
 @media (max-width: 44.984375em) { .opp-vm, .opp-founder { grid-template-columns: 1fr; } }
+
+/* ---------- "See it work" section (no longer a hero) ---------- */
+.opp-brand + .opp-vmband + .opp-hero, .opp-hero#how-opp-works { padding: 5rem 0 3rem; background: #0D1330; }
+.opp-hero#how-opp-works .opp-hero__grid { grid-template-columns: .9fr 1.1fr; gap: 3.4rem; }
+.opp-hero#how-opp-works .opp-kicker { color: #B9A6FF; }
+.opp-demo__title { color: #FFFFFF !important; font-size: clamp(1.4rem, 2.6vw, 1.95rem) !important; }
+.opp-demo__text { color: rgba(245, 247, 255, .7); font-size: .84rem; line-height: 1.75; margin: 0 0 1.4rem; }
+.opp-demo__steps { list-style: none; counter-reset: s; margin: 0 0 1.6rem; padding: 0; }
+.opp-demo__steps li { counter-increment: s; position: relative; padding-left: 2rem; margin: 0 0 .75rem; font-size: .8rem; line-height: 1.6; color: rgba(245, 247, 255, .68); }
+.opp-demo__steps li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.3rem; height: 1.3rem; border-radius: 6px; display: grid; place-items: center;
+  font-size: .62rem; font-weight: 700; color: #FFFFFF; background: rgba(137, 100, 244, .35); border: 1px solid rgba(137, 100, 244, .6); }
+.opp-demo__steps b { color: #FFFFFF; font-weight: 620; }
+.opp-demo__link { font-size: .76rem; font-weight: 600; color: #C9BBFF !important; border-bottom: 1px solid rgba(201, 187, 255, .4); padding-bottom: .1rem; }
+.opp-hero#how-opp-works .opp-stats { margin-top: 3rem; }
