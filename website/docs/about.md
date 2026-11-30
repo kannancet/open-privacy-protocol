@@ -48,7 +48,7 @@ The web faced the same problem once. Before SSL, every site invented its own way
 ## what we believe
 
 - **Privacy is infrastructure.** It belongs in a shared layer, not re-implemented inside every product.
-- **Open beats proprietary.** A standard only works if anyone can implement it, so OPP is Apache-licensed and intended for the Apache Software Foundation Incubator.
+- **Open beats proprietary.** A standard only works if anyone can implement it, so OPP is open source under the Apache License 2.0.
 - **Data stays home.** Describing and checking data never requires sending it to someone else.
 - **Explain every decision.** An agent, an auditor and a regulator should all be able to see why content was allowed, redacted or blocked.
 - **Adoption must be easy.** A standard nobody uses protects nobody: `pip install` or `npm install`, one document, one `check` call.

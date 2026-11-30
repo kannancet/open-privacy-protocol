@@ -46,7 +46,7 @@ what is sensitive *before* it shares, instead of each tool guessing on its own.
 Agents now query databases, read documents and send text to cloud models on our behalf. None of
 them knows what *this* organization considers confidential. That knowledge lives in people's
 heads, in policies written in prose, and in scattered catalog tags, and every vendor encodes it
-differently. Semantic standards such as [Apache Ossie](https://ossie.apache.org/) describe what
+differently. Semantic standards describe what
 data *means*; they carry at most a yes/no PII flag.
 
 OPP fills that gap:
@@ -155,10 +155,10 @@ opp.preset_for_naics("622110")["id"]                 # 'healthcare'
 - **Explainable.** Every classification carries its evidence and a status, `proposed` or `certified`.
 - **Stricter wins.** When several entries apply, the strictest sensitivity and action apply. A
   model can tighten the baseline catalog, never loosen it.
-- **Interoperable.** A privacy model can point at the fields of an Apache Ossie semantic model, or
+- **Interoperable.** A privacy model can point at the fields of an Ossie semantic model, or
   travel inside an Ossie document as an extension.
 
-## Relation to Apache Ossie
+## Relation to Ossie
 
 Ossie standardizes what data *means* (datasets, fields, metrics). OPP standardizes what in it is
 *private*. The two are complementary: organizations that already maintain Ossie models add privacy
@@ -174,7 +174,6 @@ OPP is a **draft** (`0.1.0.dev0`); documents and schemas may change before `0.1.
 - [ ] OPP Model v1 release ([OPP Model](https://github.com/kannancet/open-privacy-protocol-model))
 - [ ] Conformance test suite for third-party generators and engines
 - [ ] `0.1.0` with a public comment period
-- [ ] Proposal to the Apache Software Foundation Incubator
 
 
 <!-- opp-project:start -->
@@ -210,6 +209,3 @@ This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 ## License
 
 Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
-
-OPP is intended for proposal to the Apache Software Foundation Incubator. It is not an Apache
-Software Foundation project, and nothing here is endorsed by the ASF.

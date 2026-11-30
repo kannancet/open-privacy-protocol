@@ -38,6 +38,44 @@
     <a class="opp-brand__scroll" href="#how-opp-works" aria-label="Scroll to the next section"><span></span></a>
   </section>
 
+  <!-- ============ Problem and solution ============ -->
+  <section class="opp-section opp-ps">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">Why OPP exists</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">AI agents handle your data.<br>Nothing tells them what is private.</h2>
+      <div class="opp-ps__grid">
+        <div class="opp-ps__col opp-ps__col--problem opp-reveal" data-delay="1">
+          <p class="opp-ps__label">The problem</p>
+          <ul>
+            <li><b>Agents act on real data.</b> They read CRMs, tickets, contracts and inboxes, then send text to cloud models, partners and other tools, thousands of times a day.</li>
+            <li><b>Privacy knowledge is not machine-readable.</b> What counts as confidential lives in policy PDFs, spreadsheets and people's heads. An agent cannot read any of it.</li>
+            <li><b>Every tool guesses on its own.</b> Each AI product ships its own PII filter with its own rules, so the same customer record is protected in one tool and leaked by the next.</li>
+            <li><b>Generic filters miss your secrets.</b> They catch emails and card numbers, but not an unannounced acquisition, a client code like <code>CE-204817</code> or a patient's diagnosis written in plain words.</li>
+          </ul>
+          <p class="opp-ps__result">The result: organizations either block AI or accept a risk they cannot measure or explain to a regulator.</p>
+        </div>
+        <div class="opp-ps__col opp-ps__col--solution opp-reveal" data-delay="2">
+          <p class="opp-ps__label">The solution</p>
+          <ul>
+            <li><b>Describe privacy once, in one open file.</b> A privacy model lists what data you hold, what is sensitive, your own confidential topics and ID formats, and where each kind may go.</li>
+            <li><b>Every tool reads the same file.</b> Agents, LLM gateways, RAG pipelines and data platforms apply identical rules, because they read the same standard.</li>
+            <li><b>One question before every share.</b> <i>"Is this safe to send there?"</i> returns one answer: allow, pseudonymize, redact, review or block, with the reasons and a safe version to send.</li>
+            <li><b>Your data stays home.</b> The model is generated and checked on your own machines; no data value is ever written into it or sent anywhere.</li>
+          </ul>
+          <p class="opp-ps__result">The result: teams can use AI on real data, with protection they can audit, explain and change in one place.</p>
+        </div>
+      </div>
+      <div class="opp-ps__now opp-reveal" data-delay="3">
+        <p class="opp-ps__label">Why it matters now</p>
+        <div class="opp-ps__now-grid">
+          <div><b>Agents are moving from chat to action.</b><span>An assistant that only answers can leak a sentence. An agent that emails, files and posts can leak a database.</span></div>
+          <div><b>Regulation is catching up.</b><span>GDPR, HIPAA, PCI DSS and the EU AI Act all ask organizations to show how personal data reaches AI systems. A written policy is no longer enough.</span></div>
+          <div><b>Standards win early or not at all.</b><span>The web settled on one encryption protocol instead of thousands. Privacy for AI needs the same shared layer before every vendor locks in its own.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ Vision and mission ============ -->
   <section class="opp-vmband">
     <div class="opp-wrap opp-vmband__grid">
@@ -410,7 +448,7 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
       <div class="opp-reveal" data-delay="1"><h3>Nothing leaves</h3><p>Generators read sample values only to classify them and never write a value anywhere.</p></div>
       <div class="opp-reveal" data-delay="2"><h3>Stricter wins</h3><p>When several entries apply, the strictest action applies. Models tighten, never loosen.</p></div>
       <div class="opp-reveal" data-delay="3"><h3>Tool-independent</h3><p>The standard does not depend on any implementation. Anyone can build a generator or engine.</p></div>
-      <div class="opp-reveal" data-delay="4"><h3>Open governance</h3><p>Apache-licensed, developed in the open, intended for the Apache Software Foundation Incubator.</p></div>
+      <div class="opp-reveal" data-delay="4"><h3>Open governance</h3><p>Open source under the Apache License 2.0, developed in the open with public review.</p></div>
     </div>
   </section>
 

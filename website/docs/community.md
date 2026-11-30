@@ -29,11 +29,6 @@ Changes to the standard start as an issue, are discussed until there is rough co
 a pull request that updates the specification, schemas, catalog and examples together. While the
 specification is below `1.0`, breaking changes are batched into the next minor version.
 
-## Path to the Apache Software Foundation
-
-OPP is intended for proposal to the Apache Software Foundation Incubator. Before a proposal the
-project needs a trademark search on the name, public repositories, and a diverse group of outside
-contributors. It is not an ASF project and is not endorsed by the ASF.
 
 ## Code of conduct and security
 

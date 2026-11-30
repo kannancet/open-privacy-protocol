@@ -337,3 +337,25 @@ img.opp-founder__photo { background: none; }
 @media (max-width: 44.984375em) { .opp-fit { grid-template-columns: 1fr; } }
 .opp-contact { border: 1px solid color-mix(in srgb, #8964F4 45%, transparent); background: color-mix(in srgb, #8964F4 8%, transparent); border-radius: 14px; padding: 1rem 1.3rem; }
 .md-typeset .opp-contact p { margin: 0; font-size: .8rem; }
+
+/* ---------- Problem and solution ---------- */
+.opp-ps__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 2.4rem; }
+.opp-ps__col { padding: 1.6rem 1.7rem; border-radius: 18px; border: 1px solid var(--opp-border); background: var(--opp-surface); }
+.opp-ps__col--problem { border-color: rgba(240, 100, 110, .28); background: linear-gradient(180deg, rgba(240, 100, 110, .06), transparent 40%), var(--opp-surface); }
+.opp-ps__col--solution { border-color: rgba(137, 100, 244, .45); background: linear-gradient(180deg, rgba(137, 100, 244, .1), transparent 40%), var(--opp-surface); }
+.opp-ps__label { margin: 0 0 1rem !important; font-size: .58rem !important; font-weight: 650; letter-spacing: .18em; text-transform: uppercase; }
+.opp-ps__col--problem .opp-ps__label { color: #F59AA2 !important; }
+.opp-ps__col--solution .opp-ps__label, .opp-ps__now .opp-ps__label { color: #B9A6FF !important; }
+.opp-ps__col ul { list-style: none; margin: 0; padding: 0; }
+.opp-ps__col li { position: relative; margin: 0 0 .9rem; padding-left: 1.4rem; font-size: .78rem; line-height: 1.65; color: var(--opp-muted); }
+.opp-ps__col li::before { content: ""; position: absolute; left: 0; top: .5rem; width: .5rem; height: .5rem; border-radius: 2px; }
+.opp-ps__col--problem li::before { background: #F0646E; }
+.opp-ps__col--solution li::before { background: #8964F4; }
+.opp-ps__col b { color: var(--md-default-fg-color); font-weight: 620; }
+.opp-ps__col code { font-size: .68rem; }
+.opp-ps__result { margin: 1.1rem 0 0 !important; padding-top: 1rem; border-top: 1px dashed var(--opp-border); font-size: .8rem !important; color: var(--md-default-fg-color) !important; font-weight: 500; }
+.opp-ps__now { margin-top: 1.2rem; padding: 1.5rem 1.7rem; border-radius: 18px; border: 1px solid var(--opp-border); background: var(--opp-surface-2); }
+.opp-ps__now-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.opp-ps__now-grid b { display: block; margin-bottom: .4rem; font-size: .82rem; font-weight: 680; color: var(--md-default-fg-color); }
+.opp-ps__now-grid span { display: block; font-size: .74rem; line-height: 1.6; color: var(--opp-muted); }
+@media (max-width: 60em) { .opp-ps__grid, .opp-ps__now-grid { grid-template-columns: 1fr; } }

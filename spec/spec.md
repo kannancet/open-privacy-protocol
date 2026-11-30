@@ -276,7 +276,7 @@ Resolution for one piece of content:
 
 ## 6. Ossie interoperability
 
-A privacy model can describe data that an Apache Ossie semantic model already describes:
+A privacy model can describe data that an Ossie semantic model already describes:
 
 - `Source.ossie` holds `name` and an optional `url` of the Ossie model.
 - `Field.ossie_field` holds the Ossie `dataset.field` name.

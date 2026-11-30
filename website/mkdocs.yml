@@ -87,10 +87,10 @@ nav:
       - Your first privacy model: get-started/first-model.md
   - Specification:
       - spec/index.md
+      - Architecture: architecture.md
       - Baseline catalog: catalog.md
       - Industry presets: presets.md
       - JSON Schemas: schemas.md
-      - Architecture: architecture.md
   - Use cases:
       - use-cases/index.md
       - By need:

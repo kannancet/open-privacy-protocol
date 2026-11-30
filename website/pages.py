@@ -508,17 +508,11 @@ related standards. To add yours, open a pull request against
 | [OPP Model]({MODEL}) | Reference open-weight detector (ONNX) |
 | [`opp` Python package]({GH}) | Reference loader, validator and rule resolution |
 
-## Adopters
-
-| Product | How it uses OPP |
-|---|---|
-| **Shadow** | An endpoint privacy layer for AI traffic. It reports findings as OPP class ids, loads OPP Model as an on-device detector, and imports an organization's privacy model as policy. |
-
 ## Related standards
 
 | Standard | Relation |
 |---|---|
-| [Apache Ossie](https://ossie.apache.org/) | Ossie describes what data means; OPP describes what in it is private. A privacy model can point at Ossie fields or travel inside an Ossie document as an extension. |
+| Ossie semantic models | Ossie describes what data means; OPP describes what in it is private. A privacy model can point at Ossie fields or travel inside an Ossie document as an extension. |
 | [Model Context Protocol](https://modelcontextprotocol.io/) | OPP Engine serves privacy models to agents as an MCP server. |
 | [JSON Schema](https://json-schema.org/) | All OPP documents are defined by JSON Schemas (draft 2020-12). |
 """
@@ -554,11 +548,6 @@ Changes to the standard start as an issue, are discussed until there is rough co
 a pull request that updates the specification, schemas, catalog and examples together. While the
 specification is below `1.0`, breaking changes are batched into the next minor version.
 
-## Path to the Apache Software Foundation
-
-OPP is intended for proposal to the Apache Software Foundation Incubator. Before a proposal the
-project needs a trademark search on the name, public repositories, and a diverse group of outside
-contributors. It is not an ASF project and is not endorsed by the ASF.
 
 ## Code of conduct and security
 
@@ -589,7 +578,7 @@ title: FAQ
     No. A conforming generator reads sample values only to classify them and never writes a value into
     a model, report or log. The query engine runs next to the agent.
 
-??? question "How does OPP relate to Apache Ossie?"
+??? question "How does OPP relate to Ossie semantic models?"
     Ossie standardizes what data means; OPP standardizes what in it is private. A privacy model can
     reference the fields of an Ossie semantic model, so organizations do not describe their data twice.
 

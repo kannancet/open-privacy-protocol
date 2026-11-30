@@ -2,17 +2,16 @@
 
 OPP is an open standard for describing what a company treats as private or confidential, and
 an open toolkit that builds that description from the company's own data and answers agents'
-questions about it. It is to privacy what Apache Ossie is to metrics: a vendor-neutral
-representation that any tool can read.
+questions about it: a vendor-neutral representation that any tool can read.
 
 ## The problem
 
 Agents and AI tools move company data around: they query databases, read documents and send text
 to cloud models. None of them knows what this particular company considers confidential. Privacy
 rules live in people's heads, policies written in prose, and scattered catalog tags. Existing
-semantic standards (Apache Ossie) and ontology generators (NVIDIA Auto Ontology) describe what
-data *means*; they carry at most a yes/no PII flag, and Ossie's own issue tracker (#55, #58, #59,
-#87) asks for a privacy representation that does not exist yet.
+semantic standards and ontology generators describe what data *means*; at most they carry a yes/no
+PII flag. No shared, machine-readable way exists to say what an organization treats as private and
+where that data may go.
 
 ## Three parts
 
@@ -75,22 +74,3 @@ The kit works without the model (rules only) and uses OPP Model when it is insta
 (`open-privacy-protocol-engine[model]`): names, addresses and organizations in free text, confidential topics without
 cue words, and the organization's own concepts matched by meaning. The model is trained only on
 synthetic and openly licensed data, never on any organization's data.
-
-## How Shadow uses it
-
-Shadow is one product built on the standard, not part of it:
-
-- **Hub onboarding** runs the generator (or imports a company's existing privacy model) and turns
-  the model into a Shadow policy: classes become kinds and categories, concepts become company
-  categories, identifiers and terms carry over.
-- **Shadow Core** loads OPP Model like any other adopter and reports its findings as OPP
-  class ids.
-- **Shadow Core** enforces. The query engine is for agents that ask; the proxy covers the ones that
-  do not.
-
-## Path to Apache
-
-The repositories start private under one account. Before any announcement: a trademark search
-on the name, a public repository with the Apache License 2.0, and two or three outside
-contributors. An Apache Incubator proposal then needs a champion and mentors from the ASF; the
-project may only call itself "Apache Open Privacy Protocol" once the incubator accepts it.

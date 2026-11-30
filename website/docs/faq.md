@@ -21,7 +21,7 @@ title: FAQ
     No. A conforming generator reads sample values only to classify them and never writes a value into
     a model, report or log. The query engine runs next to the agent.
 
-??? question "How does OPP relate to Apache Ossie?"
+??? question "How does OPP relate to Ossie semantic models?"
     Ossie standardizes what data means; OPP standardizes what in it is private. A privacy model can
     reference the fields of an Ossie semantic model, so organizations do not describe their data twice.
 
