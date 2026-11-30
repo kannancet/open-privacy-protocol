@@ -38,16 +38,12 @@ theme:
       accent: custom
       toggle: {icon: material/weather-sunny, name: Switch to light mode}
   features:
-    - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.footer
     - navigation.indexes
     - navigation.instant
     - toc.follow
-    - search.suggest
-    - search.highlight
     - content.code.copy
     - content.tabs.link
   icon:
@@ -60,8 +56,7 @@ extra_css:
 hooks:
   - hooks.py
 
-plugins:
-  - search
+plugins: []
 
 markdown_extensions:
   - admonition

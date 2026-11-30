@@ -1,0 +1,86 @@
+{#- Footer: previous/next on documentation pages, then the site map, then the legal line. -#}
+{% set gh = "https://github.com/kannancet/" %}
+<footer class="md-footer opp-footer">
+  {% if page.previous_page or page.next_page %}
+    {% if not (page.meta and page.meta.hide and "footer" in page.meta.hide) %}
+      <nav class="md-footer__inner md-grid opp-footer__pager" aria-label="{{ lang.t('footer') }}">
+        {% if page.previous_page %}
+          <a href="{{ page.previous_page.url | url }}" class="opp-pager opp-pager--prev">
+            <span>Previous</span><b>{{ page.previous_page.title }}</b>
+          </a>
+        {% endif %}
+        {% if page.next_page %}
+          <a href="{{ page.next_page.url | url }}" class="opp-pager opp-pager--next">
+            <span>Next</span><b>{{ page.next_page.title }}</b>
+          </a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% endif %}
+
+  <div class="opp-footer__main">
+    <div class="md-grid opp-footer__grid">
+      <div class="opp-footer__brand">
+        <a href="{{ nav.homepage.url | url }}"><img src="{{ 'assets/logo-transparent-white.png' | url }}" alt="Open Privacy Protocol" width="1800" height="495"></a>
+        <p>The open, vendor-neutral standard for representing what is private and confidential in any data.</p>
+        <a class="opp-footer__gh" href="{{ gh }}open-privacy-protocol">{% include ".icons/fontawesome/brands/github.svg" %}<span>Star on GitHub</span></a>
+      </div>
+      <div>
+        <h4>Specification</h4>
+        <ul>
+          <li><a href="{{ 'spec/' | url }}">Specification</a></li>
+          <li><a href="{{ 'catalog/' | url }}">Baseline catalog</a></li>
+          <li><a href="{{ 'presets/' | url }}">Industry presets</a></li>
+          <li><a href="{{ 'schemas/' | url }}">JSON Schemas</a></li>
+          <li><a href="{{ 'architecture/' | url }}">Architecture</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Implementations</h4>
+        <ul>
+          <li><a href="{{ 'engine/' | url }}">OPP Engine</a></li>
+          <li><a href="{{ 'engine/agents/' | url }}">Connecting agents</a></li>
+          <li><a href="{{ 'engine/detectors/' | url }}">Detectors</a></li>
+          <li><a href="{{ 'model/' | url }}">OPP Model</a></li>
+          <li><a href="{{ 'ecosystem/' | url }}">Ecosystem</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="{{ 'get-started/' | url }}">Get started</a></li>
+          <li><a href="{{ 'get-started/concepts/' | url }}">Core concepts</a></li>
+          <li><a href="{{ 'get-started/first-model/' | url }}">Your first privacy model</a></li>
+          <li><a href="{{ 'faq/' | url }}">FAQ</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol/blob/main/examples/northwind-coaching.opp.yaml">Example model</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="{{ gh }}open-privacy-protocol">open-privacy-protocol</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol-engine">open-privacy-protocol-engine</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol-model">open-privacy-protocol-model</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol-model/releases">Model releases</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="{{ 'community/' | url }}">Get involved</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol/issues">Issues</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+          <li><a href="{{ gh }}open-privacy-protocol/security/policy">Security policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="opp-footer__legal">
+    <div class="md-grid opp-footer__legal-inner">
+      <span>&copy; 2026 The Open Privacy Protocol Authors. Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</span>
+      <span>Intended for proposal to the Apache Software Foundation Incubator; not an ASF project.</span>
+    </div>
+  </div>
+</footer>

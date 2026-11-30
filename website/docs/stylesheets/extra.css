@@ -118,3 +118,62 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 .md-typeset h2 { font-weight: 680; letter-spacing: -0.024em; }
 .md-typeset h3 { font-weight: 640; letter-spacing: -0.014em; }
 .md-typeset code, .md-typeset pre { font-feature-settings: "calt" 0, "zero"; }
+
+/* ---------- One-line header ---------- */
+.opp-header { height: 3.6rem; }
+.opp-header__inner { height: 3.6rem; display: flex; align-items: center; gap: 1.6rem; padding: 0 1rem; }
+.opp-header__logo { display: flex; align-items: center; flex: none; }
+.opp-header__logo img { height: 2rem; width: auto; display: block; }
+.opp-header__links { list-style: none; display: flex; align-items: center; gap: .15rem; margin: 0 0 0 .6rem; padding: 0; flex: 1; }
+.opp-header__links li { margin: 0; }
+.opp-header__links a { display: block; padding: .42rem .7rem; border-radius: 8px; font-size: .72rem; font-weight: 520; letter-spacing: -.005em;
+  color: rgba(245, 247, 255, .72); transition: color .15s, background-color .15s; }
+.opp-header__links a:hover { color: #FFFFFF; background: rgba(245, 247, 255, .06); }
+.opp-header__links a.is-active { color: #FFFFFF; background: rgba(137, 100, 244, .16); }
+.opp-header__end { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
+.opp-header__end .md-header__option { margin: 0; }
+.opp-header__end .md-header__button { margin: 0; padding: .4rem; color: rgba(245, 247, 255, .72); }
+.opp-header__gh { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: 8px; font-size: .72rem; font-weight: 560;
+  color: #F5F7FF !important; border: 1px solid rgba(245, 247, 255, .16); transition: border-color .15s, background-color .15s; }
+.opp-header__gh:hover { border-color: rgba(245, 247, 255, .4); background: rgba(245, 247, 255, .05); }
+.opp-header__gh svg, .opp-footer__gh svg { width: .9rem; height: .9rem; fill: currentColor; }
+.opp-header__menu { display: none; color: #F5F7FF; margin: 0; }
+@media screen and (max-width: 76.234375em) {
+  .opp-header__links { display: none; }
+  .opp-header__menu { display: inline-flex; }
+  .opp-header__inner { gap: .6rem; }
+}
+/* Docs pages: the header is shorter than Material's default + tabs, so pull the sidebars up. */
+.md-main__inner { margin-top: 1.2rem; }
+
+/* ---------- Footer ---------- */
+.opp-footer { background: #070A1A; color: rgba(245, 247, 255, .7); }
+.opp-footer__pager { display: flex; gap: 1rem; padding: 1.6rem 1rem; border-bottom: 1px solid rgba(245, 247, 255, .06); }
+.opp-pager { flex: 1; display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1.1rem; border: 1px solid rgba(245, 247, 255, .1); border-radius: 12px;
+  color: #F5F7FF; transition: border-color .15s; }
+.opp-pager:hover { border-color: rgba(137, 100, 244, .6); color: #FFFFFF; }
+.opp-pager span { font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(245, 247, 255, .5); }
+.opp-pager b { font-size: .82rem; font-weight: 620; }
+.opp-pager--next { text-align: right; }
+.opp-footer__main { padding: 3.6rem 0 2.6rem; }
+.opp-footer__grid { display: grid; grid-template-columns: 1.6fr repeat(5, 1fr); gap: 2rem; padding: 0 1rem; }
+.opp-footer__brand img { height: 2.3rem; width: auto; display: block; }
+.opp-footer__brand p { margin: 1rem 0 1.2rem; font-size: .7rem; line-height: 1.65; max-width: 16rem; color: rgba(245, 247, 255, .55); }
+.opp-footer__gh { display: inline-flex; align-items: center; gap: .45rem; font-size: .66rem; font-weight: 560; padding: .4rem .75rem; border-radius: 8px;
+  color: #F5F7FF !important; border: 1px solid rgba(245, 247, 255, .16); }
+.opp-footer__gh:hover { border-color: rgba(137, 100, 244, .7); }
+.opp-footer h4 { margin: .2rem 0 .9rem; font-size: .6rem; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: #FFFFFF; }
+.opp-footer ul { list-style: none; margin: 0; padding: 0; }
+.opp-footer li { margin: 0 0 .55rem; }
+.opp-footer li a { font-size: .68rem; color: rgba(245, 247, 255, .6); transition: color .15s; word-break: break-word; }
+.opp-footer li a:hover { color: #FFFFFF; }
+.opp-footer__legal { border-top: 1px solid rgba(245, 247, 255, .06); }
+.opp-footer__legal-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; padding: 1.2rem 1rem; font-size: .6rem; color: rgba(245, 247, 255, .45); }
+.opp-footer__legal a { color: rgba(245, 247, 255, .7); }
+@media screen and (max-width: 60em) { .opp-footer__grid { grid-template-columns: repeat(2, 1fr); } .opp-footer__brand { grid-column: 1 / -1; } }
+@media screen and (max-width: 44.984375em) {
+  .opp-header__inner { padding: 0 .6rem; gap: .3rem; }
+  .opp-header__logo img { height: 1.7rem; }
+  .opp-header__gh { padding: .4rem; border-color: transparent; }
+  .opp-header__gh span { display: none; }
+}

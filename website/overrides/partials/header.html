@@ -1,0 +1,31 @@
+{#- One-line header: logo, the top-level sections, theme toggle and a GitHub link. -#}
+<header class="md-header md-header--shadow opp-header" data-md-component="header">
+  <nav class="md-header__inner md-grid opp-header__inner" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon opp-header__menu" for="__drawer" aria-label="Open navigation">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a href="{{ nav.homepage.url | url }}" title="{{ config.site_name | e }}" class="opp-header__logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+      <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}" width="1800" height="495">
+    </a>
+    <ul class="opp-header__links">
+      {% for item in nav %}
+        {% if not item.is_homepage %}
+          {% set first = item.children | first if item.children else none %}
+          {% set target = item.url or (first.url if first else "") %}
+          <li><a href="{{ target | url }}" class="{% if item.active %}is-active{% endif %}">{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    <div class="opp-header__end">
+      {% if config.theme.palette and not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+      <a class="opp-header__gh" href="{{ config.repo_url }}" aria-label="Open Privacy Protocol on GitHub">
+        {% include ".icons/fontawesome/brands/github.svg" %}<span>GitHub</span>
+      </a>
+    </div>
+  </nav>
+  {% if not config.theme.palette is mapping %}
+    {% include "partials/javascripts/palette.html" %}
+  {% endif %}
+</header>
