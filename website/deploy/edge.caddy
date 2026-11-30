@@ -1,5 +1,9 @@
-# Block for the shared edge Caddyfile (/opt/euronium/website/deploy/Caddyfile).
-opp.getshadow.dev {
+# Blocks for the shared edge Caddyfile (/opt/euronium/website/deploy/Caddyfile).
+www.openprivacyprotocol.com {
+	redir https://openprivacyprotocol.com{uri} permanent
+}
+
+openprivacyprotocol.com {
 	encode zstd gzip
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"

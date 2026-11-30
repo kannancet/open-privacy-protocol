@@ -254,7 +254,7 @@ Add a modeline to the top of a YAML document to get completion and validation in
 the YAML language server:
 
 ```yaml
-# yaml-language-server: $schema=https://opp.getshadow.dev/schema/0.1/model.schema.json
+# yaml-language-server: $schema=https://openprivacyprotocol.com/schema/0.1/model.schema.json
 opp: "0.1.0.dev0"
 ```
 

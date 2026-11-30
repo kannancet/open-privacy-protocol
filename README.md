@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://opp.getshadow.dev/">
+  <a href="https://openprivacyprotocol.com/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-transparent-white.png">
       <img src="assets/brand/logo-transparent-dark.png" alt="Open Privacy Protocol" width="440">
@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <a href="https://opp.getshadow.dev/"><b>Website</b></a> ·
+  <a href="https://openprivacyprotocol.com/"><b>Website</b></a> ·
   <a href="spec/spec.md"><b>Specification</b></a> ·
-  <a href="https://opp.getshadow.dev/catalog/"><b>Catalog</b></a> ·
+  <a href="https://openprivacyprotocol.com/catalog/"><b>Catalog</b></a> ·
   <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>Engine</b></a> ·
   <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>Model</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
@@ -25,7 +25,7 @@
 
 <!-- opp-nav:start -->
 <p align="center">
-  <a href="https://opp.getshadow.dev/">opp.getshadow.dev</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a>
+  <a href="https://openprivacyprotocol.com/">openprivacyprotocol.com</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a>
 </p>
 <!-- opp-nav:end -->
 
@@ -126,7 +126,7 @@ A complete, annotated example is in [`examples/`](examples/northwind-coaching.op
 | [`examples/`](examples/) | Annotated example privacy models |
 | [`src/opp/`](src/opp/) | Reference implementation: loader, validator, rule resolution, `opp` CLI |
 | [`docs/architecture.md`](docs/architecture.md) | Architecture and design rules |
-| [`website/`](website/) | Source of [opp.getshadow.dev](https://opp.getshadow.dev/) |
+| [`website/`](website/) | Source of [openprivacyprotocol.com](https://openprivacyprotocol.com/) |
 
 ## Quick start
 
@@ -182,9 +182,9 @@ Open Privacy Protocol is developed as three repositories that version together. 
 
 | Part | Repository | What it is | Docs |
 |---|---|---|---|
-| **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) **(this repository)** | The standard: specification, JSON Schemas, baseline catalog, industry presets, reference validator | [Docs](https://opp.getshadow.dev/spec/) |
-| **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Generates a privacy model from your sources and serves it to agents over MCP and HTTP | [Docs](https://opp.getshadow.dev/engine/) |
-| **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model that finds private values and confidential topics in text, on CPU | [Docs](https://opp.getshadow.dev/model/) |
+| **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) **(this repository)** | The standard: specification, JSON Schemas, baseline catalog, industry presets, reference validator | [Docs](https://openprivacyprotocol.com/spec/) |
+| **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Generates a privacy model from your sources and serves it to agents over MCP and HTTP | [Docs](https://openprivacyprotocol.com/engine/) |
+| **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model that finds private values and confidential topics in text, on CPU | [Docs](https://openprivacyprotocol.com/model/) |
 
 ```
   your sources ──► OPP Engine ──► acme.opp.yaml ──► OPP Engine ──► any agent
@@ -193,7 +193,7 @@ Open Privacy Protocol is developed as three repositories that version together. 
                        └────────── OPP Model ──────────┘
 ```
 
-Website and documentation: **[opp.getshadow.dev](https://opp.getshadow.dev/)**
+Website and documentation: **[openprivacyprotocol.com](https://openprivacyprotocol.com/)**
 <!-- opp-project:end -->
 
 ## Community

@@ -1,4 +1,4 @@
-# Website for the Open Privacy Protocol, published at https://opp.getshadow.dev/
+# Website for the Open Privacy Protocol, published at https://openprivacyprotocol.com/
 #   pip install -r website/requirements.txt
 #   mkdocs serve -f website/mkdocs.yml      # preview on http://127.0.0.1:8000
 #   mkdocs build -f website/mkdocs.yml      # static site in website/site/
@@ -6,7 +6,7 @@
 # files by website/hooks.py, so the site always matches the standard it describes.
 
 site_name: Open Privacy Protocol
-site_url: https://opp.getshadow.dev/
+site_url: https://openprivacyprotocol.com/
 site_description: >-
   Open Privacy Protocol (OPP) is the open, vendor-neutral standard for representing what is private
   and confidential in any data, so every agent and tool knows before it shares.

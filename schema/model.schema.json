@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://opp.getshadow.dev/schema/0.1/model.schema.json",
+  "$id": "https://openprivacyprotocol.com/schema/0.1/model.schema.json",
   "title": "OPP privacy model",
   "type": "object",
   "properties": {
