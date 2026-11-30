@@ -94,6 +94,12 @@ nav:
       - Baseline catalog: catalog.md
       - Industry presets: presets.md
       - JSON Schemas: schemas.md
+  - Engine:
+      - engine/index.md
+      - Data sources: engine/data-sources.md
+      - Connecting agents: engine/agents.md
+      - Detectors: engine/detectors.md
+  - Model: model/index.md
   - Use cases:
       - use-cases/index.md
       - By need:
@@ -117,12 +123,6 @@ nav:
           - Real estate and construction: use-cases/real-estate.md
           - Agriculture and natural resources: use-cases/natural-resources.md
           - Every organization: use-cases/every-organization.md
-  - Engine:
-      - engine/index.md
-      - Data sources: engine/data-sources.md
-      - Connecting agents: engine/agents.md
-      - Detectors: engine/detectors.md
-  - Model: model/index.md
   - Community:
       - community.md
       - Ecosystem: ecosystem.md

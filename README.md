@@ -53,7 +53,7 @@ OPP fills that gap:
 
 | Without a standard | With OPP |
 |---|---|
-| Each tool ships its own PII regexes and guesses | One catalog of 33 classes shared by every tool |
+| Each tool ships its own PII regexes and guesses | One catalog of 87 classes shared by every tool |
 | "Confidential" is a word in a policy PDF | Sensitivity, handling and sharing rules are machine-readable |
 | An organization's own secrets (project names, client IDs) are invisible | Concepts, identifier formats and terms are part of the model |
 | Decisions are opaque | Every classification carries its evidence and review status |
@@ -132,7 +132,7 @@ A complete, annotated example is in [`examples/`](examples/northwind-coaching.op
 ## Quick start
 
 ```bash
-pip install "open-privacy-protocol @ git+https://github.com/kannancet/open-privacy-protocol.git"
+pip install open-privacy-protocol          # or: npm install open-privacy-protocol
 
 opp validate examples/northwind-coaching.opp.yaml     # validate any OPP document
 opp classes --group special                          # browse the baseline catalog

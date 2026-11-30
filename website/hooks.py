@@ -55,7 +55,7 @@ SENS_BADGE = {"public": "sens-public", "internal": "sens-internal", "confidentia
 def _catalog() -> None:
     cat = yaml.safe_load((REPO / "catalog" / "baseline.catalog.yaml").read_text())
     groups = {g["id"]: g for g in cat.get("groups", [])}
-    out = ["---\ntitle: Baseline catalog\ndescription: The 33 classes every OPP privacy model can use.\n---\n\n",
+    out = [f"---\ntitle: Baseline catalog\ndescription: The {len(cat['classes'])} classes every OPP privacy model can use, across personal, financial, special-category, credential and business-confidential data.\n---\n\n",
            GENERATED_NOTE.format(src="catalog/baseline.catalog.yaml"),
            "# Baseline catalog\n\n",
            f"The baseline catalog is the shared vocabulary of OPP: **{len(cat['classes'])} classes** in "

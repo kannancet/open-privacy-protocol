@@ -31,9 +31,9 @@ in memory, and the engine needs no network access of its own.
 ## Install
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+https://github.com/kannancet/open-privacy-protocol-engine.git"
+pip install "open-privacy-protocol-engine[server,mcp,documents]"
 # add the model detector
-pip install "open-privacy-protocol-engine[model] @ git+https://github.com/kannancet/open-privacy-protocol-engine.git"
+pip install "open-privacy-protocol-engine[model]"
 ```
 
 ## Generate, review, serve

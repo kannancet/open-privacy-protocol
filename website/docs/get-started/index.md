@@ -13,7 +13,8 @@ first `check` in a few minutes.
 The specification ships with a small Python package: a loader, a validator and rule resolution.
 
 ```bash
-pip install "open-privacy-protocol @ git+https://github.com/kannancet/open-privacy-protocol.git"
+pip install open-privacy-protocol        # Python
+npm install open-privacy-protocol        # JavaScript and TypeScript
 opp --help
 ```
 
@@ -43,7 +44,7 @@ opp.strictest_action(["allow", "redact", "review"])   # 'review'
 draft privacy model for people to review. Everything runs on your machines.
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+https://github.com/kannancet/open-privacy-protocol-engine.git"
+pip install "open-privacy-protocol-engine[server,mcp,documents]"
 opp-engine generate postgresql://readonly@db/crm ./exports --name acme --org "Acme" \
     -o acme.opp.yaml --report review.md
 ```

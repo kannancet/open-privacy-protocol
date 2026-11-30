@@ -359,3 +359,4 @@ img.opp-founder__photo { background: none; }
 .opp-ps__now-grid b { display: block; margin-bottom: .4rem; font-size: .82rem; font-weight: 680; color: var(--md-default-fg-color); }
 .opp-ps__now-grid span { display: block; font-size: .74rem; line-height: 1.6; color: var(--opp-muted); }
 @media (max-width: 60em) { .opp-ps__grid, .opp-ps__now-grid { grid-template-columns: 1fr; } }
+.opp-checks li b code { font-size: .7rem; margin-right: .3rem; }

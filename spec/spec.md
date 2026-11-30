@@ -319,4 +319,6 @@ names, and MUST NOT lower any class's sensitivity because of it.
 
 ## 9. Version history
 
-- **0.1.0.dev0**: first draft.
+- **0.1.0.dev0**: first draft. The baseline catalog was later expanded from 33 to 87 classes and gained the
+  `financial` group, with a `collection` dataset type and field paths for nested data; every earlier class id
+  is unchanged.
