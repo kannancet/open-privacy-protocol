@@ -23,9 +23,10 @@
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
 </p>
 
+
 <!-- opp-nav:start -->
 <p align="center">
-  <a href="https://openprivacyprotocol.com/">openprivacyprotocol.com</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a>
+  <a href="https://openprivacyprotocol.com/">openprivacyprotocol.com</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-python">OPP for Python</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-js">OPP for JavaScript</a>
 </p>
 <!-- opp-nav:end -->
 
@@ -175,16 +176,19 @@ OPP is a **draft** (`0.1.0.dev0`); documents and schemas may change before `0.1.
 - [ ] `0.1.0` with a public comment period
 - [ ] Proposal to the Apache Software Foundation Incubator
 
-<!-- opp-project:start -->
-## One project, three repositories
 
-Open Privacy Protocol is developed as three repositories that version together. This repository is the standard. The engine reads and writes the documents it defines, and the model's labels are its catalog classes.
+<!-- opp-project:start -->
+## One project, five repositories
+
+Open Privacy Protocol is developed as a set of repositories that version together. This repository is the standard. The engine reads and writes the documents it defines, and the model's labels are its catalog classes.
 
 | Part | Repository | What it is | Docs |
 |---|---|---|---|
 | **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) **(this repository)** | The standard: specification, JSON Schemas, baseline catalog, industry presets, reference validator | [Docs](https://openprivacyprotocol.com/spec/) |
 | **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Generates a privacy model from your sources and serves it to agents over MCP and HTTP | [Docs](https://openprivacyprotocol.com/engine/) |
 | **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model that finds private values and confidential topics in text, on CPU | [Docs](https://openprivacyprotocol.com/model/) |
+| **OPP for Python** | [`opp-python`](https://github.com/kannancet/opp-python) | `pip install open-privacy-protocol`: validate models, resolve rules, call the engine | [Docs](https://openprivacyprotocol.com/get-started/) |
+| **OPP for JavaScript** | [`opp-js`](https://github.com/kannancet/opp-js) | `npm install open-privacy-protocol`: the same API for Node.js, Bun and Deno | [Docs](https://openprivacyprotocol.com/get-started/) |
 
 ```
   your sources ──► OPP Engine ──► acme.opp.yaml ──► OPP Engine ──► any agent

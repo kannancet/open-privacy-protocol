@@ -9,6 +9,12 @@
 		-Server
 	}
 	header /assets/* Cache-Control "public, max-age=604800"
+	# Hashed file names: safe to cache for a year.
+	@hashed path_regexp \.[0-9a-f]{10}\.(css|js)$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	# Pages always revalidate, so a deploy is visible at once.
+	@pages path *.html */
+	header @pages Cache-Control "no-cache"
 	header /schema/* Access-Control-Allow-Origin "*"
 	file_server
 	handle_errors {

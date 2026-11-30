@@ -57,6 +57,7 @@ hooks:
   - hooks.py
   - usecase_hooks.py
   - seo_hooks.py
+  - fingerprint_hooks.py
 
 plugins: []
 
