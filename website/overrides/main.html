@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{#- SEO: titles, descriptions, social cards and structured data for every page. -#}
+{% set opp_home_title = "Open Privacy Protocol (OPP): Open Standard for PII Redaction, Confidential AI and Private LLMs" %}
+{% set opp_title = "" if not page else opp_home_title if page.is_homepage else ((page.meta.title or page.title) | striptags) ~ " | Open Privacy Protocol (OPP)" %}
+{% set opp_desc = ((page.meta.description if page else "") or config.site_description) | striptags | trim %}
+{% set opp_url = (page.canonical_url if page else "") or config.site_url %}
+{% set opp_image = config.site_url ~ "assets/social-card.png" %}
+{% set opp_keywords = (page.meta.keywords if page else "") or config.extra.keywords %}
+
+{% block htmltitle %}
+  {%- if page %}<title>{{ opp_title }}</title>{% else %}<title>Page not found | Open Privacy Protocol</title>{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  {%- if page %}
+  <meta name="keywords" content="{{ opp_keywords }}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#0B1025">
+  <meta name="application-name" content="Open Privacy Protocol">
+  <link rel="apple-touch-icon" href="{{ 'assets/icon-192.png' | url }}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ 'assets/icon-512.png' | url }}">
+  <link rel="alternate" type="text/plain" title="llms.txt" href="{{ 'llms.txt' | url }}">
+
+  <meta property="og:site_name" content="Open Privacy Protocol">
+  <meta property="og:type" content="{{ 'website' if page.is_homepage else 'article' }}">
+  <meta property="og:title" content="{{ opp_title }}">
+  <meta property="og:description" content="{{ opp_desc }}">
+  <meta property="og:url" content="{{ opp_url }}">
+  <meta property="og:image" content="{{ opp_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Open Privacy Protocol logo">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ opp_title }}">
+  <meta name="twitter:description" content="{{ opp_desc }}">
+  <meta name="twitter:image" content="{{ opp_image }}">
+  <meta name="twitter:image:alt" content="Open Privacy Protocol logo">
+
+  {%- set org = {
+    "@type": "Organization", "@id": config.site_url ~ "#organization",
+    "name": "Open Privacy Protocol", "alternateName": "OPP", "url": config.site_url,
+    "logo": config.site_url ~ "assets/icon-512.png",
+    "sameAs": ["https://github.com/kannancet/open-privacy-protocol", "https://github.com/kannancet/open-privacy-protocol-engine", "https://github.com/kannancet/open-privacy-protocol-model"]
+  } %}
+  {%- if page.is_homepage %}
+    {%- set graph = [org,
+      {"@type": "WebSite", "@id": config.site_url ~ "#website", "url": config.site_url, "name": "Open Privacy Protocol",
+       "description": opp_desc, "publisher": {"@id": config.site_url ~ "#organization"}, "inLanguage": "en"},
+      {"@type": "SoftwareSourceCode", "name": "Open Privacy Protocol specification", "description": opp_desc,
+       "codeRepository": "https://github.com/kannancet/open-privacy-protocol", "programmingLanguage": ["YAML", "JSON", "Python"],
+       "license": "https://www.apache.org/licenses/LICENSE-2.0", "author": {"@id": config.site_url ~ "#organization"},
+       "keywords": opp_keywords}] %}
+  {%- else %}
+    {%- set crumbs = [{"@type": "ListItem", "position": 1, "name": "Home", "item": config.site_url}] %}
+    {%- for anc in page.ancestors | reverse %}
+      {%- set first = anc.children | first if anc.children else None %}
+      {%- set crumbs = crumbs + [{"@type": "ListItem", "position": loop.index + 1, "name": anc.title, "item": config.site_url ~ ((anc.url or (first.url if first else "")) )}] %}
+    {%- endfor %}
+    {%- set crumbs = crumbs + [{"@type": "ListItem", "position": (crumbs | length) + 1, "name": (page.meta.title or page.title) | striptags, "item": opp_url}] %}
+    {%- set graph = [org,
+      {"@type": "TechArticle", "headline": (page.meta.title or page.title) | striptags, "description": opp_desc, "url": opp_url,
+       "image": opp_image, "inLanguage": "en", "publisher": {"@id": config.site_url ~ "#organization"},
+       "isPartOf": {"@type": "WebSite", "name": "Open Privacy Protocol", "url": config.site_url}},
+      {"@type": "BreadcrumbList", "itemListElement": crumbs}] %}
+    {%- if page.meta.opp_faq %}
+      {%- set qa = [] %}
+      {%- for q in page.meta.opp_faq %}{% set _ = qa.append({"@type": "Question", "name": q[0], "acceptedAnswer": {"@type": "Answer", "text": q[1]}}) %}{% endfor %}
+      {%- set graph = graph + [{"@type": "FAQPage", "mainEntity": qa}] %}
+    {%- endif %}
+  {%- endif %}
+  <script type="application/ld+json">{{ {"@context": "https://schema.org", "@graph": graph} | tojson }}</script>
+  {%- endif %}
+{% endblock %}

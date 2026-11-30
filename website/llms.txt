@@ -1,0 +1,27 @@
+# Open Privacy Protocol (OPP)
+
+> Open Privacy Protocol is an open, vendor-neutral standard (Apache-2.0) for describing what an organization treats as private or confidential, where that data lives and how it may be shared with each destination (internal, partner, external AI, public). One YAML or JSON "privacy model" lets every AI agent, LLM gateway and data platform apply the same PII redaction, pseudonymization and blocking rules.
+
+Use OPP for: PII redaction before prompts reach an LLM, confidential AI (protecting trade secrets and internal topics), routing between private/self-hosted LLMs and cloud model APIs, and AI data governance mapped to GDPR, HIPAA, PCI DSS and the CCPA.
+
+## Specification
+- [Specification]({{SITE}}/spec/): document kinds, sensitivity levels, handling, destinations, rules, conformance
+- [Baseline catalog]({{SITE}}/catalog/): 33 classes of personal, special-category, credential and business-confidential data
+- [Industry presets]({{SITE}}/presets/): 15 industries matched by NAICS 2022 code
+- [JSON Schemas]({{SITE}}/schemas/): {{SITE}}/schema/0.1/model.schema.json, catalog.schema.json, presets.schema.json
+
+## Implementations
+- [OPP Engine]({{SITE}}/engine/): generator and query engine; `check`, `explain`, `list_classes` over MCP and HTTP
+- [OPP Model]({{SITE}}/model/): open-weight ONNX detector for private values and confidential topics, runs on CPU
+
+## Solutions
+- [PII redaction for LLMs]({{SITE}}/solutions/pii-redaction/)
+- [Confidential AI]({{SITE}}/solutions/confidential-ai/)
+- [Private LLM deployments]({{SITE}}/solutions/private-llm/)
+- [AI data governance]({{SITE}}/solutions/ai-data-governance/)
+- [Use cases by industry]({{SITE}}/use-cases/)
+
+## Source
+- https://github.com/kannancet/open-privacy-protocol
+- https://github.com/kannancet/open-privacy-protocol-engine
+- https://github.com/kannancet/open-privacy-protocol-model

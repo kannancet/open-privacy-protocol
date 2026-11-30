@@ -8,8 +8,8 @@
 site_name: Open Privacy Protocol
 site_url: https://openprivacyprotocol.com/
 site_description: >-
-  Open Privacy Protocol (OPP) is the open, vendor-neutral standard for representing what is private
-  and confidential in any data, so every agent and tool knows before it shares.
+  Open Privacy Protocol (OPP) is the open standard for PII redaction, confidential AI and private LLM
+  workflows: one privacy model tells every AI agent what is private and where it may go.
 site_author: The Open Privacy Protocol Authors
 repo_url: https://github.com/kannancet/open-privacy-protocol
 repo_name: open-privacy-protocol
@@ -55,6 +55,8 @@ extra_css:
 
 hooks:
   - hooks.py
+  - usecase_hooks.py
+  - seo_hooks.py
 
 plugins: []
 
@@ -78,6 +80,7 @@ markdown_extensions:
 
 extra:
   generator: false
+  keywords: "open privacy protocol, OPP, PII redaction, PII detection, LLM data privacy, confidential AI, confidential LLM, private LLM, AI data governance, AI DLP, data loss prevention for AI, pseudonymization, data classification, sensitive data discovery, GDPR, HIPAA, PCI DSS, CCPA, MCP, AI agents, open standard"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/kannancet/open-privacy-protocol
@@ -95,11 +98,35 @@ nav:
       - Industry presets: presets.md
       - JSON Schemas: schemas.md
       - Architecture: architecture.md
+  - Use cases:
+      - use-cases/index.md
+      - By need:
+          - PII redaction for LLMs: solutions/pii-redaction.md
+          - Confidential AI: solutions/confidential-ai.md
+          - Private LLM deployments: solutions/private-llm.md
+          - AI data governance: solutions/ai-data-governance.md
+      - By industry:
+          - Healthcare: use-cases/healthcare.md
+          - Financial services: use-cases/financial-services.md
+          - Legal: use-cases/legal.md
+          - HR and staffing: use-cases/hr-staffing.md
+          - Software and technology: use-cases/software.md
+          - Manufacturing: use-cases/manufacturing.md
+          - Energy and utilities: use-cases/energy-utilities.md
+          - Public sector: use-cases/public-sector.md
+          - Retail and consumer: use-cases/retail.md
+          - Telecom and media: use-cases/telecom-media.md
+          - Education: use-cases/education.md
+          - Transport and logistics: use-cases/logistics.md
+          - Real estate and construction: use-cases/real-estate.md
+          - Agriculture and natural resources: use-cases/natural-resources.md
+          - Every organization: use-cases/every-organization.md
   - Engine:
       - engine/index.md
       - Connecting agents: engine/agents.md
       - Detectors: engine/detectors.md
   - Model: model/index.md
-  - Ecosystem: ecosystem.md
-  - Community: community.md
-  - FAQ: faq.md
+  - Community:
+      - community.md
+      - Ecosystem: ecosystem.md
+      - FAQ: faq.md

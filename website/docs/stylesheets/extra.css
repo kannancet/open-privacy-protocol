@@ -177,3 +177,26 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
   .opp-header__gh { padding: .4rem; border-color: transparent; }
   .opp-header__gh span { display: none; }
 }
+
+/* ---------- Header dropdowns ---------- */
+.opp-has-menu { position: relative; }
+.opp-has-menu > a { display: inline-flex !important; align-items: center; gap: .25rem; }
+.opp-caret-down { width: .6rem; height: .6rem; opacity: .7; transition: transform .2s; }
+.opp-has-menu:hover .opp-caret-down, .opp-has-menu:focus-within .opp-caret-down { transform: rotate(180deg); }
+.opp-menu { position: absolute; top: calc(100% + .5rem); left: -.4rem; min-width: 14rem; padding: .6rem; border-radius: 14px;
+  background: #121835; border: 1px solid rgba(245, 247, 255, .1); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7);
+  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s, transform .18s, visibility .18s; z-index: 10; }
+.opp-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -.6rem; height: .6rem; }
+.opp-has-menu:hover .opp-menu, .opp-has-menu:focus-within .opp-menu { opacity: 1; visibility: visible; transform: none; }
+.opp-menu ul { list-style: none; margin: 0; padding: 0; }
+.opp-menu li { margin: 0; }
+.opp-menu a { display: block; padding: .45rem .65rem; border-radius: 8px; font-size: .68rem; white-space: nowrap; color: rgba(245, 247, 255, .78) !important; }
+.opp-menu a:hover, .opp-menu a.is-active { background: rgba(137, 100, 244, .16); color: #FFFFFF !important; }
+.opp-menu--wide { display: grid; grid-template-columns: 14rem 26rem; gap: .4rem 1rem; padding: .9rem; }
+.opp-menu__label { margin: .1rem .65rem .4rem; font-size: .54rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: #9DB9FF; }
+.opp-menu__cols { display: grid; grid-template-columns: 1fr 1fr; }
+.opp-menu__all { grid-column: 1 / -1; border-top: 1px solid rgba(245, 247, 255, .08); border-radius: 0 0 8px 8px; margin-top: .3rem; padding-top: .7rem !important; color: #B9A6FF !important; font-weight: 600; }
+.opp-footer__grid { grid-template-columns: 1.5fr repeat(6, 1fr); gap: 1.6rem; }
+.opp-footer li { margin: 0 0 .5rem; }
+@media screen and (max-width: 76.234375em) { .opp-footer__grid { grid-template-columns: repeat(3, 1fr); } .opp-footer__brand { grid-column: 1 / -1; } }
+@media screen and (max-width: 44.984375em) { .opp-footer__grid { grid-template-columns: repeat(2, 1fr); } }

@@ -240,3 +240,9 @@
 .opp-brand + .opp-hero { border-top: 1px solid rgba(245, 247, 255, .06); padding-top: 5.6rem; }
 @media (max-width: 60em) { .opp-brand__points { grid-template-columns: repeat(2, 1fr); } .opp-brand__points li:nth-child(3) { border-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .opp-brand__scroll span { animation: none; } }
+
+/* ---------- Use-case and solution pages ---------- */
+.opp-uc-kicker { font-size: .6rem !important; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--md-typeset-a-color) !important; margin: 0 0 .4rem !important; }
+.opp-uc-lead { font-size: 1.02rem !important; line-height: 1.55 !important; color: var(--md-default-fg-color) !important; font-weight: 450; letter-spacing: -.01em; margin-top: -.4rem !important; }
+.md-typeset .grid.cards > ul > li { border-radius: 12px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.md-typeset .grid.cards > ul > li:hover { border-color: color-mix(in srgb, #8964F4 55%, transparent); transform: translateY(-2px); }

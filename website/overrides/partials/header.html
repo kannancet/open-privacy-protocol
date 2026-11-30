@@ -8,13 +8,37 @@
       <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }}" width="1800" height="495">
     </a>
     <ul class="opp-header__links">
-      {% for item in nav %}
-        {% if not item.is_homepage %}
-          {% set first = item.children | first if item.children else none %}
-          {% set target = item.url or (first.url if first else "") %}
-          <li><a href="{{ target | url }}" class="{% if item.active %}is-active{% endif %}">{{ item.title }}</a></li>
-        {% endif %}
-      {% endfor %}
+      {%- for item in nav %}
+        {%- if not item.is_homepage %}
+          {%- set first = item.children | first if item.children else none %}
+          {%- set target = item.url or (first.url if first else "") %}
+          {%- if item.children and (item.children | length) > 1 %}
+            {%- set groups = item.children | selectattr("children") | list %}
+            <li class="opp-has-menu">
+              <a href="{{ target | url }}" class="{% if item.active %}is-active{% endif %}" aria-haspopup="true">{{ item.title }}<svg class="opp-caret-down" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <div class="opp-menu{% if groups %} opp-menu--wide{% endif %}">
+                {%- if groups %}
+                  {%- for g in groups %}
+                    <div class="opp-menu__group">
+                      <p class="opp-menu__label">{{ g.title }}</p>
+                      <ul class="{% if (g.children | length) > 6 %}opp-menu__cols{% endif %}">
+                        {%- for c in g.children %}<li><a href="{{ c.url | url }}" class="{% if c.active %}is-active{% endif %}">{{ c.title }}</a></li>{% endfor %}
+                      </ul>
+                    </div>
+                  {%- endfor %}
+                  <a class="opp-menu__all" href="{{ target | url }}">All {{ item.title | lower }} &rarr;</a>
+                {%- else %}
+                  <ul>
+                    {%- for c in item.children %}<li><a href="{{ c.url | url }}" class="{% if c.active %}is-active{% endif %}">{{ c.title }}</a></li>{% endfor %}
+                  </ul>
+                {%- endif %}
+              </div>
+            </li>
+          {%- else %}
+            <li><a href="{{ target | url }}" class="{% if item.active %}is-active{% endif %}">{{ item.title }}</a></li>
+          {%- endif %}
+        {%- endif %}
+      {%- endfor %}
     </ul>
     <div class="opp-header__end">
       {% if config.theme.palette and not config.theme.palette is mapping %}
