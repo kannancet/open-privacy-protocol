@@ -65,9 +65,9 @@ The web faced the same problem once. Before SSL, every site invented its own way
 
 <p class="opp-founder__role">Founder, Open Privacy Protocol · Berlin, Germany</p>
 
-Kannan has spent his career building and securing products that handle other people's data at scale. He was part of the teams that launched **Circles.Life** and **Grover**, and has taken a company through to a successful exit.
+Kannan is a seasoned CTO with 18 years of industry experience. He was part of the teams that launched two unicorns, **Circles.Life** and **Grover**, bootstrapped **BetterCoach** into a profitable business serving large enterprises, and built and sold his own startup, **Playback**, in the United States.
 
-As **CISO of BetterCoach**, he was responsible for information security and governance, risk and compliance (GRC) for large enterprise clients, including **Deutsche Telekom**, **Lanxess**, **BCG**, **CISCO** and **ASML**: the security reviews, data-processing agreements and audits that decide whether a vendor is trusted with an enterprise's people data.
+As **CTO and CISO of BetterCoach**, he was responsible for information security and governance, risk and compliance (GRC) for large enterprise clients, including **Deutsche Telekom**, **Lanxess**, **BCG**, **CISCO** and **ASML**: the security reviews, data-processing agreements and audits that decide whether a vendor is trusted with an enterprise's people data.
 
 For the past five years he has also worked as an **ISO certification consultant**, guiding clients successfully through ISO 27001 and related certifications.
 
