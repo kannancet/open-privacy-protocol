@@ -5,6 +5,7 @@
 # It never restarts the shared edge Caddy; adding the domain to it is a one-time step (edge.caddy).
 set -eu
 HOST="${1:?usage: deploy.sh user@host}"
+: "${OPP_CONTACT_EMAIL:?set OPP_CONTACT_EMAIL (public contact address shown on the About page)}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/../.."
 rm -rf website/__pycache__   # hooks must run from source, never a stale cache

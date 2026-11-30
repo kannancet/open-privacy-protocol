@@ -335,3 +335,5 @@ img.opp-founder__photo { background: none; }
 .opp-quick__more a { font-weight: 600; }
 @media (max-width: 60em) { .opp-fit { grid-template-columns: repeat(2, 1fr); } .opp-steps3 { grid-template-columns: 1fr; } }
 @media (max-width: 44.984375em) { .opp-fit { grid-template-columns: 1fr; } }
+.opp-contact { border: 1px solid color-mix(in srgb, #8964F4 45%, transparent); background: color-mix(in srgb, #8964F4 8%, transparent); border-radius: 14px; padding: 1rem 1.3rem; }
+.md-typeset .opp-contact p { margin: 0; font-size: .8rem; }

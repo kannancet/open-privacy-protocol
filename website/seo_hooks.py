@@ -28,6 +28,14 @@ def _first_paragraph(md: str) -> str:
 
 
 def on_page_markdown(markdown, page, config, files, **kwargs):
+    if "__OPP_CONTACT_EMAIL__" in markdown:
+        import os
+        email = os.environ.get("OPP_CONTACT_EMAIL", "").strip()
+        if not email and os.environ.get("CI"):
+            email = "contact@example.invalid"   # CI only checks that the site builds
+        if not email:
+            raise SystemExit("Set OPP_CONTACT_EMAIL to the public contact address before building the site.")
+        markdown = markdown.replace("__OPP_CONTACT_EMAIL__", email)
     if not page.meta.get("description"):
         d = _first_paragraph(markdown)
         if d:

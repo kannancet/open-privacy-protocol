@@ -75,10 +75,19 @@ For the past five years he has also worked as an **ISO certification consultant*
 
 <p class="opp-founder__links">
   <a href="https://github.com/kannancet">GitHub</a>
+  <a href="mailto:__OPP_CONTACT_EMAIL__">Email</a>
   <a href="https://www.linkedin.com/in/kannanreghu/">LinkedIn</a>
 </p>
 
 </div>
+</div>
+
+## Contact
+
+<div class="opp-contact" markdown>
+
+**Implementing Open Privacy Protocol at your company, or have a question?** Write to me directly at <a href="mailto:__OPP_CONTACT_EMAIL__">__OPP_CONTACT_EMAIL__</a>. I am happy to help you map your data, write your first privacy model and connect your agents.
+
 </div>
 
 ## Get involved
