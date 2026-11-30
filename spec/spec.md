@@ -142,6 +142,7 @@ One organization's representation.
 | `description` | string | no | |
 | `catalog` | Catalog reference | yes | The catalog whose classes this model uses |
 | `sources` | list of Source | yes | Where the data lives |
+| `classifications` | list of Classification setting | no | How the organization classifies catalog classes: stricter levels and its own field names and phrases (4.9) |
 | `concepts` | list of Concept | no | The organization's own confidential concepts |
 | `identifiers` | list of Identifier | no | The organization's identifier formats |
 | `terms` | list of Term | no | Names that are confidential in themselves: codenames, unreleased products |
@@ -223,6 +224,7 @@ Something the organization calls confidential in its own words.
 | `handling` | Handling | no | Defaults to the class's; MUST NOT be less protective |
 | `synonyms` | list of string | no | |
 | `cues` | list of string | no | Phrases that suggest it in text |
+| `name_hints` | list of string | no | Field or column names that hold it: `pricing_exception`, `special_discount` |
 | `status` | Status | yes | |
 
 ### 4.6 Identifier
@@ -248,6 +250,51 @@ Something the organization calls confidential in its own words.
 
 `generator` (name and version), `generated_at` (RFC 3339 time), `reviewed_by` (list of names)
 and `notes`.
+
+### 4.9 Classification setting
+
+How an organization classifies a catalog class across all of its data. Use it when a class matters more to
+this organization than the catalog's default, or when the organization names it in its own way. A public
+company before results day, for example, treats revenue as restricted, and its finance team calls the
+column `net_sales`.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `class` | string | yes | A catalog class id: `confidential.revenue` |
+| `sensitivity` | Sensitivity | no | Replaces the class's default; MUST NOT be lower |
+| `handling` | Handling | no | Replaces the class's default; MUST NOT be less protective |
+| `name_hints` | list of string | no | The organization's field names for this class, added to the catalog's |
+| `cues` | list of string | no | The organization's phrases for this class, added to the catalog's |
+| `reason` | string | yes | Why, in the words of whoever decided it |
+| `status` | Status | yes | |
+
+A class appears at most once. Concepts that extend the class inherit the new levels, and a concept's own
+`sensitivity` and `handling` MUST NOT be lower than them.
+
+```yaml
+classifications:
+  - class: confidential.revenue
+    sensitivity: restricted
+    handling: block
+    name_hints: [net_sales, gross_bookings]
+    cues: [quarterly sales, bookings number]
+    reason: Revenue is inside information until results are published.
+    status: certified
+```
+
+### 4.10 Customizing for an organization
+
+An organization describes its own data with five tools, from broadest to narrowest. None of them can lower
+the protection the catalog gives a class; to share something more freely with one destination, use a rule
+override with a `reason` (section 5).
+
+| To... | Use | example |
+|---|---|---|
+| Make a catalog class stricter, or give it the organization's field names and phrases | `classifications` (4.9) | Revenue is restricted; it lives in `net_sales` |
+| Define a confidential topic the catalog does not have | `concepts` (4.5) | `org.pricing_exceptions` extends `confidential.pricing` |
+| Teach tools an identifier format | `identifiers` (4.6) | Matter numbers `M-[0-9]{4}-[0-9]{4}` |
+| Mark a word as confidential in itself | `terms` (4.7) | `Project Juniper` is `confidential.deals` |
+| Say what one field holds, or set its level | `sources` → `fields` (4.3) | `crm.accounts.arr` is `confidential.revenue`, restricted |
 
 ## 5. Rules
 
@@ -319,6 +366,7 @@ names, and MUST NOT lower any class's sensitivity because of it.
 
 ## 9. Version history
 
-- **0.1.0.dev0**: first draft. The baseline catalog was later expanded from 33 to 87 classes and gained the
-  `financial` group, with a `collection` dataset type and field paths for nested data; every earlier class id
+- **0.1.0.dev0**: first draft. The baseline catalog was later expanded from 33 to 179 classes and gained the
+  `financial` and `national_id` groups and references to 30 laws and standards; privacy models gained
+  `classifications` (4.9) and concept `name_hints`; with a `collection` dataset type and field paths for nested data; every earlier class id
   is unchanged.

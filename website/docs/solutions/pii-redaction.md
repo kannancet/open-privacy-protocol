@@ -18,7 +18,7 @@ tools exist, but each one decides on its own what counts as PII and what to do w
 
 | Common approach | The problem | What OPP adds |
 |---|---|---|
-| Regex lists per tool | Every tool redacts differently; gaps between tools | One catalog of 87 classes shared by every tool |
+| Regex lists per tool | Every tool redacts differently; gaps between tools | One catalog of 179 classes shared by every tool |
 | Redact everything | The model loses meaning: it cannot tell two people apart | Per-class handling: `pseudonymize`, `generalize`, `redact` or `block` |
 | Generic PII detectors | Miss your own identifiers (client IDs, matter numbers) | Your identifier formats and terms are part of the model |
 | Opaque decisions | Hard to audit or explain to a regulator | Every finding carries its class, sensitivity, action and reason |

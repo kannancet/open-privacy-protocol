@@ -105,7 +105,45 @@ def _data_sources() -> None:
                "---\ntitle: Connecting data sources\ndescription: \"Connect OPP Engine to PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, BigQuery, MongoDB, files and web pages to generate a privacy model.\"\n---\n\n" + text)
 
 
+def _compliance() -> None:
+    cat = yaml.safe_load((REPO / "catalog" / "baseline.catalog.yaml").read_text())
+    by_ref = {r["id"]: [] for r in cat["references"]}
+    for c in cat["classes"]:
+        for r in c.get("refs", []):
+            by_ref.setdefault(r["source"], []).append((c["id"], c["label"], r["item"]))
+    out = ["---\ntitle: Compliance coverage\ndescription: \"Which Open Privacy Protocol classes each privacy law and security standard names: GDPR, UK GDPR, CCPA, HIPAA, GLBA, PCI DSS, LGPD, PIPL, APPI, PIPEDA, DPDP, POPIA and more.\"\n---\n\n",
+           GENERATED_NOTE.format(src="catalog/baseline.catalog.yaml"),
+           "# Compliance coverage\n\n",
+           f"The baseline catalog maps its {len(cat['classes'])} classes to the provisions of {len(by_ref)} privacy laws and "
+           "security standards that define them. Use this page to see which classes matter for a regulation, then make sure "
+           "your privacy model covers them.\n\n",
+           "!!! warning \"Not legal advice\"\n    References cite each source's own numbering as a starting point. Check them "
+           "against the official text, and with counsel, before relying on them.\n\n",
+           "| Law or standard | Classes |\n|---|---|\n"]
+    for r in cat["references"]:
+        out.append(f"| [{r['title']}](#{r['id'].replace('_', '-')}) | {len(by_ref[r['id']])} |\n")
+    out.append("\n")
+    for r in cat["references"]:
+        rows = by_ref[r["id"]]
+        title = f"[{r['title']}]({r['url']})" if r.get("url") else r["title"]
+        out.append(f"## {r['title']} {{#{r['id'].replace('_', '-')}}}\n\nSource: {title}\n\n")
+        out.append("| Class | Provision |\n|---|---|\n")
+        for cid, label, item in sorted(rows):
+            out.append(f"| `{cid}`<br>{label} | {item} |\n")
+        out.append("\n")
+    _write(DOCS / "compliance.md", "".join(out))
+
+
+def on_config(config, **kwargs):
+    cat = yaml.safe_load((REPO / "catalog" / "baseline.catalog.yaml").read_text())
+    config["extra"]["catalog_classes"] = len(cat["classes"])
+    config["extra"]["catalog_groups"] = len(cat["groups"])
+    config["extra"]["catalog_laws"] = len(cat["references"])
+    return config
+
+
 def on_pre_build(config, **kwargs):
+    _compliance()
     _data_sources()
     _spec()
     _architecture()

@@ -115,7 +115,7 @@
           <span class="opp-explain__num">2</span>
           <p class="opp-explain__tag">The standard</p>
           <h3>OPP Spec</h3>
-          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain and how its rules are applied, plus a shared list of 87 kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
+          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain and how its rules are applied, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
           <p class="opp-explain__why"><b>Think of it as</b> the grammar that lets every tool read the same model the same way.</p>
           <p class="opp-explain__how"><b>How to use it:</b> you rarely touch it directly. Tool builders read it; everyone else validates with <code>opp validate</code>.</p>
           <a href="{{ 'spec/' | url }}">Read the specification &rarr;</a>
@@ -235,7 +235,7 @@
 
     <div class="opp-wrap">
       <dl class="opp-stats opp-reveal" data-delay="3">
-        <div><dt data-count="87">87</dt><dd>baseline classes</dd></div>
+        <div><dt data-count="{{ config.extra.catalog_classes }}">{{ config.extra.catalog_classes }}</dt><dd>baseline classes</dd></div>
         <div><dt data-count="15">15</dt><dd>industry presets</dd></div>
         <div><dt data-count="4">4</dt><dd>destinations</dd></div>
         <div><dt data-count="6">6</dt><dd>actions, one verdict</dd></div>
@@ -358,11 +358,12 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
         <h2 class="opp-h2 opp-reveal" data-delay="1">What a privacy model contains</h2>
         <p class="opp-reveal" data-delay="2">
           One YAML or JSON file per organization, usually kept in git. OPP Engine writes the first draft from your
-          sources; people review it and add what only they know. Five blocks, all optional except the first two:
+          sources; people review it and add what only they know. Its blocks, all optional except the first two:
         </p>
         <ul class="opp-checks">
-          <li class="opp-reveal" data-delay="2"><b><code>catalog</code></b> The shared list of 87 data classes the file builds on, such as <code>personal.email</code> or <code>special.health</code>.</li>
+          <li class="opp-reveal" data-delay="2"><b><code>catalog</code></b> The shared list of {{ config.extra.catalog_classes }} data classes the file builds on, such as <code>personal.email</code> or <code>special.health</code>.</li>
           <li class="opp-reveal" data-delay="2"><b><code>sources</code></b> Your databases, files and pages, down to each field and the classes it holds.</li>
+          <li class="opp-reveal" data-delay="3"><b><code>classifications</code></b> How your company classifies catalog classes, for example revenue as restricted, under your own field names.</li>
           <li class="opp-reveal" data-delay="3"><b><code>concepts</code></b> Your own confidential topics, with the cue phrases that reveal them.</li>
           <li class="opp-reveal" data-delay="4"><b><code>identifiers</code> and <code>terms</code></b> Your ID formats and code names, so they are recognized anywhere.</li>
           <li class="opp-reveal" data-delay="5"><b><code>rules</code></b> Exceptions to the default sharing rules, per destination.</li>

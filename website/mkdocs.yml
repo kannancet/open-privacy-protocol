@@ -88,10 +88,12 @@ nav:
       - get-started/index.md
       - Core concepts: get-started/concepts.md
       - Your first privacy model: get-started/first-model.md
+      - Customize for your company: get-started/customize.md
   - Specification:
       - spec/index.md
       - Architecture: architecture.md
       - Baseline catalog: catalog.md
+      - Compliance coverage: compliance.md
       - Industry presets: presets.md
       - JSON Schemas: schemas.md
   - Engine:

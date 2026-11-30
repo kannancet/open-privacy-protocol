@@ -6,7 +6,9 @@ Use OPP for: PII redaction before prompts reach an LLM, confidential AI (protect
 
 ## Specification
 - [Specification]({{SITE}}/spec/): document kinds, sensitivity levels, handling, destinations, rules, conformance
-- [Baseline catalog]({{SITE}}/catalog/): 87 classes of personal, financial, special-category, credential and business-confidential data
+- [Baseline catalog]({{SITE}}/catalog/): 179 classes of personal, financial, special-category, credential, business-confidential data and national identifiers for 45+ countries, mapped to 30 privacy laws and standards
+- [Compliance coverage]({{SITE}}/compliance/): which classes GDPR, CCPA, HIPAA, GLBA, PCI DSS, LGPD, PIPL, APPI, PIPEDA, DPDP, POPIA and other laws name
+- [Customize for your company]({{SITE}}/get-started/customize/): make classes stricter, add your own field names, concepts, identifiers and terms
 - [Industry presets]({{SITE}}/presets/): 15 industries matched by NAICS 2022 code
 - [JSON Schemas]({{SITE}}/schemas/): {{SITE}}/schema/0.1/model.schema.json, catalog.schema.json, presets.schema.json
 

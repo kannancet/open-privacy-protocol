@@ -22,6 +22,9 @@ A **class** is a kind of private or confidential content defined in a catalog, s
 `personal.email`, `special.health` or `confidential.financial`. Each class has a default
 sensitivity, a default handling, and references to the laws and standards that define it.
 
+Organizations can also make any catalog class stricter company-wide, and give it their own field names and
+phrases, with a **classification setting**; see [Customize for your company](customize.md).
+
 A **concept** is an organization's own confidential topic, such as *coachee session notes* or *pricing
 exceptions*. A concept extends a class, can only make it stricter, and carries cue phrases and a
 description that detectors use to recognize it.
