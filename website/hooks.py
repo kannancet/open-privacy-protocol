@@ -97,7 +97,16 @@ def _presets() -> None:
     _write(DOCS / "presets.md", "".join(out))
 
 
+def _data_sources() -> None:
+    src = REPO.parent / "open-privacy-protocol-engine" / "docs" / "data-sources.md"
+    if src.exists():
+        text = src.read_text()
+        _write(DOCS / "engine" / "data-sources.md",
+               "---\ntitle: Connecting data sources\ndescription: \"Connect OPP Engine to PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, BigQuery, MongoDB, files and web pages to generate a privacy model.\"\n---\n\n" + text)
+
+
 def on_pre_build(config, **kwargs):
+    _data_sources()
     _spec()
     _architecture()
     _catalog()

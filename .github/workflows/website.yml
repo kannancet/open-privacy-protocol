@@ -25,6 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The engine's data-sources guide is published on the site; check it out next to this repo.
+      - uses: actions/checkout@v4
+        with:
+          repository: kannancet/open-privacy-protocol-engine
+          path: ../open-privacy-protocol-engine
+        continue-on-error: true
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
