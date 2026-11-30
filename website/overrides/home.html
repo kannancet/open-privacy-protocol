@@ -55,6 +55,109 @@
     </div>
   </section>
 
+  <!-- ============ The four parts, in plain language ============ -->
+  <section class="opp-section opp-explain">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">How OPP fits together</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Four pieces, one job: keep private data private</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">You do not need all four. Most teams start with a privacy model and the engine; the spec and the model work in the background.</p>
+      <div class="opp-explain__grid">
+
+        <article class="opp-explain__card opp-reveal" data-delay="1">
+          <span class="opp-explain__num">1</span>
+          <p class="opp-explain__tag">The document</p>
+          <h3>The privacy model</h3>
+          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which databases and documents hold personal or confidential information, your own secret topics and ID formats, and who may see what.</p>
+          <p class="opp-explain__why"><b>Think of it as</b> a privacy policy written for machines instead of lawyers.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> generate a first draft with OPP Engine, review it, then keep it next to your agents.</p>
+          <a href="{{ 'get-started/first-model/' | url }}">Write your first model &rarr;</a>
+        </article>
+
+        <article class="opp-explain__card opp-reveal" data-delay="2">
+          <span class="opp-explain__num">2</span>
+          <p class="opp-explain__tag">The standard</p>
+          <h3>OPP Spec</h3>
+          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain and how its rules are applied, plus a shared list of 33 kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
+          <p class="opp-explain__why"><b>Think of it as</b> the grammar that lets every tool read the same model the same way.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> you rarely touch it directly. Tool builders read it; everyone else validates with <code>opp validate</code>.</p>
+          <a href="{{ 'spec/' | url }}">Read the specification &rarr;</a>
+        </article>
+
+        <article class="opp-explain__card opp-reveal" data-delay="3">
+          <span class="opp-explain__num">3</span>
+          <p class="opp-explain__tag">The tool</p>
+          <h3>OPP Engine</h3>
+          <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"Is this safe to send there?"</i></p>
+          <p class="opp-explain__why"><b>Think of it as</b> a privacy checkpoint every agent passes before it shares.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install</code>, run <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
+          <a href="{{ 'engine/' | url }}">Explore the engine &rarr;</a>
+        </article>
+
+        <article class="opp-explain__card opp-reveal" data-delay="4">
+          <span class="opp-explain__num">4</span>
+          <p class="opp-explain__tag">The AI</p>
+          <h3>OPP Model</h3>
+          <p class="opp-explain__what"><b>What it is:</b> a small, free AI model that reads text and spots private details rules alone miss: people's names, addresses, health topics, and your own confidential subjects.</p>
+          <p class="opp-explain__why"><b>Think of it as</b> the engine's eyes for free text, running on a laptop, with nothing sent to a cloud.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> optional. Download a release and start the engine with <code>--opp-model</code>.</p>
+          <a href="{{ 'model/' | url }}">Meet the model &rarr;</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Flow ============ -->
+  <section class="opp-section">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">How it works</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From scattered data to one verdict</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">
+        Sources are described once, on your own machines. Every agent then asks the same model before it shares.
+      </p>
+      <figure class="opp-flow opp-reveal" data-delay="2">
+        <svg viewBox="0 0 1000 300" role="img" aria-labelledby="flow-t">
+          <title id="flow-t">Sources flow through OPP Engine into a privacy model, which agents query before sharing</title>
+          <defs>
+            <linearGradient id="fl-a" x1="0" x2="1"><stop offset="0" stop-color="#5689F5"/><stop offset="1" stop-color="#8964F4"/></linearGradient>
+          </defs>
+          <!-- links -->
+          <g class="opp-flow__links" fill="none" stroke-width="1.5">
+            <path id="l1" d="M170 70 C 270 70, 270 150, 360 150"/>
+            <path id="l2" d="M170 150 L 360 150"/>
+            <path id="l3" d="M170 230 C 270 230, 270 150, 360 150"/>
+            <path id="l4" d="M520 150 L 610 150"/>
+            <path id="l5" d="M770 150 C 840 150, 840 70, 900 70"/>
+            <path id="l6" d="M770 150 L 900 150"/>
+            <path id="l7" d="M770 150 C 840 150, 840 230, 900 230"/>
+          </g>
+          <!-- packets -->
+          <g class="opp-flow__packets">
+            <circle r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="3.2s" begin="2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
+            <circle r="3.5"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
+            <circle r="3.5" class="p-ok"><animateMotion dur="2.4s" begin=".2s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
+            <circle r="3.5" class="p-mid"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
+            <circle r="3.5" class="p-stop"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#l7"/></animateMotion></circle>
+          </g>
+          <!-- source nodes -->
+          <g class="opp-flow__node"><rect x="30" y="48" width="140" height="44" rx="10"/><text x="100" y="75">Databases</text></g>
+          <g class="opp-flow__node"><rect x="30" y="128" width="140" height="44" rx="10"/><text x="100" y="155">Files &amp; docs</text></g>
+          <g class="opp-flow__node"><rect x="30" y="208" width="140" height="44" rx="10"/><text x="100" y="235">Web pages</text></g>
+          <!-- engine -->
+          <g class="opp-flow__node opp-flow__node--engine"><rect x="360" y="112" width="160" height="76" rx="14"/><text x="440" y="146">OPP Engine</text><text x="440" y="166" class="sub">generate &middot; review</text></g>
+          <!-- model -->
+          <g class="opp-flow__node opp-flow__node--model"><rect x="610" y="104" width="160" height="92" rx="14" stroke="url(#fl-a)"/><text x="690" y="142" class="mono">acme.opp.yaml</text><text x="690" y="164" class="sub">privacy model</text></g>
+          <!-- outcomes -->
+          <g class="opp-flow__out o-ok"><rect x="900" y="52" width="90" height="36" rx="18"/><text x="945" y="75">allow</text></g>
+          <g class="opp-flow__out o-mid"><rect x="900" y="132" width="90" height="36" rx="18"/><text x="945" y="155">redact</text></g>
+          <g class="opp-flow__out o-stop"><rect x="900" y="212" width="90" height="36" rx="18"/><text x="945" y="235">block</text></g>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
   <!-- ============ Second section: the live check ============ -->
   <section class="opp-hero" id="how-opp-works">
     <canvas class="opp-hero__field" aria-hidden="true"></canvas>
@@ -109,57 +212,6 @@
       <a href="https://github.com/kannancet/open-privacy-protocol"><b>open-privacy-protocol</b> Spec</a>
       <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>open-privacy-protocol-engine</b> Engine</a>
       <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>open-privacy-protocol-model</b> Model</a>
-    </div>
-  </section>
-
-  <!-- ============ Flow ============ -->
-  <section class="opp-section">
-    <div class="opp-wrap">
-      <p class="opp-kicker opp-center opp-reveal">How it works</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From scattered data to one verdict</h2>
-      <p class="opp-center opp-sub opp-reveal" data-delay="2">
-        Sources are described once, on your own machines. Every agent then asks the same model before it shares.
-      </p>
-      <figure class="opp-flow opp-reveal" data-delay="2">
-        <svg viewBox="0 0 1000 300" role="img" aria-labelledby="flow-t">
-          <title id="flow-t">Sources flow through OPP Engine into a privacy model, which agents query before sharing</title>
-          <defs>
-            <linearGradient id="fl-a" x1="0" x2="1"><stop offset="0" stop-color="#5689F5"/><stop offset="1" stop-color="#8964F4"/></linearGradient>
-          </defs>
-          <!-- links -->
-          <g class="opp-flow__links" fill="none" stroke-width="1.5">
-            <path id="l1" d="M170 70 C 270 70, 270 150, 360 150"/>
-            <path id="l2" d="M170 150 L 360 150"/>
-            <path id="l3" d="M170 230 C 270 230, 270 150, 360 150"/>
-            <path id="l4" d="M520 150 L 610 150"/>
-            <path id="l5" d="M770 150 C 840 150, 840 70, 900 70"/>
-            <path id="l6" d="M770 150 L 900 150"/>
-            <path id="l7" d="M770 150 C 840 150, 840 230, 900 230"/>
-          </g>
-          <!-- packets -->
-          <g class="opp-flow__packets">
-            <circle r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="3.2s" begin="2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
-            <circle r="3.5" class="p-ok"><animateMotion dur="2.4s" begin=".2s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
-            <circle r="3.5" class="p-mid"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
-            <circle r="3.5" class="p-stop"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#l7"/></animateMotion></circle>
-          </g>
-          <!-- source nodes -->
-          <g class="opp-flow__node"><rect x="30" y="48" width="140" height="44" rx="10"/><text x="100" y="75">Databases</text></g>
-          <g class="opp-flow__node"><rect x="30" y="128" width="140" height="44" rx="10"/><text x="100" y="155">Files &amp; docs</text></g>
-          <g class="opp-flow__node"><rect x="30" y="208" width="140" height="44" rx="10"/><text x="100" y="235">Web pages</text></g>
-          <!-- engine -->
-          <g class="opp-flow__node opp-flow__node--engine"><rect x="360" y="112" width="160" height="76" rx="14"/><text x="440" y="146">OPP Engine</text><text x="440" y="166" class="sub">generate &middot; review</text></g>
-          <!-- model -->
-          <g class="opp-flow__node opp-flow__node--model"><rect x="610" y="104" width="160" height="92" rx="14" stroke="url(#fl-a)"/><text x="690" y="142" class="mono">acme.opp.yaml</text><text x="690" y="164" class="sub">privacy model</text></g>
-          <!-- outcomes -->
-          <g class="opp-flow__out o-ok"><rect x="900" y="52" width="90" height="36" rx="18"/><text x="945" y="75">allow</text></g>
-          <g class="opp-flow__out o-mid"><rect x="900" y="132" width="90" height="36" rx="18"/><text x="945" y="155">redact</text></g>
-          <g class="opp-flow__out o-stop"><rect x="900" y="212" width="90" height="36" rx="18"/><text x="945" y="235">block</text></g>
-        </svg>
-      </figure>
     </div>
   </section>
 
@@ -239,31 +291,6 @@
           </ol>
           <p class="opp-scale__cap">least protective &rarr; most protective</p>
         </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ Parts ============ -->
-  <section class="opp-section opp-section--tint">
-    <div class="opp-wrap">
-      <p class="opp-kicker opp-center opp-reveal">The project</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">A specification, a reference engine and an open model</h2>
-      <div class="opp-parts">
-        <a class="opp-part opp-reveal" data-delay="1" href="{{ 'spec/' | url }}">
-          <small>Standard</small><h3>OPP Spec</h3>
-          <p>The specification, JSON Schemas, baseline catalog, industry presets and a reference validator.</p>
-          <code>open-privacy-protocol</code><em>Read the specification &rarr;</em>
-        </a>
-        <a class="opp-part opp-reveal" data-delay="2" href="{{ 'engine/' | url }}">
-          <small>Reference implementation</small><h3>OPP Engine</h3>
-          <p>Connectors, the privacy-model generator, and the query engine agents call over MCP or HTTP.</p>
-          <code>open-privacy-protocol-engine</code><em>Explore the engine &rarr;</em>
-        </a>
-        <a class="opp-part opp-reveal" data-delay="3" href="{{ 'model/' | url }}">
-          <small>Open weights</small><h3>OPP Model</h3>
-          <p>A small open-weight model that finds private values and confidential topics on a laptop CPU.</p>
-          <code>open-privacy-protocol-model</code><em>Meet the model &rarr;</em>
-        </a>
       </div>
     </div>
   </section>
