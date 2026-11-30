@@ -37,7 +37,9 @@ New catalog classes need a description, a default sensitivity and handling, and 
 reference (GDPR, HIPAA, PCI DSS, CCPA or another named source).
 
 Changes to the website live in `website/`; preview them with
-`pip install -r website/requirements.txt && mkdocs serve -f website/mkdocs.yml`.
+`pip install -r website/requirements.txt && mkdocs serve -f website/mkdocs.yml`. Maintainers publish
+the site with `website/deploy/deploy.sh`. The home page demo replays real engine output; regenerate it with
+`python website/tools/demo.py` after changing the example model.
 
 ## Pull requests
 

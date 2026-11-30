@@ -1,0 +1,93 @@
+[
+ {
+  "text": "Write a welcome email to jane.doe@example.com about client CE-204817's plan upgrade.",
+  "destination": "external_ai",
+  "verdict": "pseudonymize",
+  "summary": "Send to external_ai only as safe_content (pseudonymize): contains Email address, Record identifier.",
+  "safe_content": "Write a welcome email to <EMAIL_1> about client <RECORD_IDENTIFIER_1>'s plan upgrade.",
+  "findings": [
+   {
+    "class": "personal.email",
+    "sensitivity": "confidential",
+    "action": "pseudonymize",
+    "reason": "EMAIL value",
+    "start": 25,
+    "end": 45
+   },
+   {
+    "class": "personal.record_identifier",
+    "sensitivity": "confidential",
+    "action": "pseudonymize",
+    "reason": "matches Coachee ID",
+    "start": 59,
+    "end": 68
+   }
+  ]
+ },
+ {
+  "text": "Summarise the coaching session notes for CE-204817 before the CoachMatch AI launch.",
+  "destination": "external_ai",
+  "verdict": "block",
+  "summary": "Do not send to external_ai: contains Coachee session notes, Record identifier, Unreleased product and source.",
+  "safe_content": null,
+  "findings": [
+   {
+    "class": "personal.record_identifier",
+    "sensitivity": "confidential",
+    "action": "pseudonymize",
+    "reason": "matches Coachee ID",
+    "start": 41,
+    "end": 50
+   },
+   {
+    "class": "confidential.product",
+    "sensitivity": "confidential",
+    "action": "block",
+    "reason": "names 'CoachMatch AI'",
+    "start": 62,
+    "end": 75
+   },
+   {
+    "class": "org.coachee_notes",
+    "sensitivity": "restricted",
+    "action": "block",
+    "reason": "cues: coaching session, session notes",
+    "start": null,
+    "end": null
+   }
+  ]
+ },
+ {
+  "text": "Summarise the coaching session notes for CE-204817.",
+  "destination": "internal",
+  "verdict": "pseudonymize",
+  "summary": "Send to internal only as safe_content (pseudonymize): contains Coachee session notes.",
+  "safe_content": "Summarise the coaching session notes for CE-204817.",
+  "findings": [
+   {
+    "class": "personal.record_identifier",
+    "sensitivity": "confidential",
+    "action": "allow",
+    "reason": "matches Coachee ID",
+    "start": 41,
+    "end": 50
+   },
+   {
+    "class": "org.coachee_notes",
+    "sensitivity": "restricted",
+    "action": "pseudonymize",
+    "reason": "cues: coaching session, session notes",
+    "start": null,
+    "end": null
+   }
+  ]
+ },
+ {
+  "text": "Translate our public pricing page into German.",
+  "destination": "external_ai",
+  "verdict": "allow",
+  "summary": "Nothing private found; allowed to external_ai.",
+  "safe_content": "Translate our public pricing page into German.",
+  "findings": []
+ }
+]

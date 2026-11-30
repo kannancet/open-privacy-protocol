@@ -23,6 +23,12 @@
   <a href="CONTRIBUTING.md"><b>Contributing</b></a>
 </p>
 
+<!-- opp-nav:start -->
+<p align="center">
+  <a href="https://opp.getshadow.dev/">opp.getshadow.dev</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a>
+</p>
+<!-- opp-nav:end -->
+
 ---
 
 **Open Privacy Protocol (OPP)** is an open, vendor-neutral standard for describing what an
@@ -73,16 +79,6 @@ OPP fills that gap:
 3. **Enforce.** Before an agent shares content, it asks: *"I am about to send this to an external
    AI. Is it safe?"* It gets a verdict (`allow`, `generalize`, `pseudonymize`, `redact`, `review`
    or `block`), the findings with their reasons, and a version that is safe to send.
-
-## The project
-
-Open Privacy Protocol has three parts, all under the Apache License 2.0.
-
-| Part | Repository | What it is |
-|---|---|---|
-| **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) (this repository) | The standard: specification, JSON Schemas, baseline catalog, industry presets and a reference validator |
-| **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Connectors, the generator that writes a privacy model from any source, and the query engine agents call over MCP or HTTP |
-| **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | The open-weight model that recognizes private values and confidential topics in any text, and its training pipeline |
 
 ## A privacy model at a glance
 
@@ -178,6 +174,27 @@ OPP is a **draft** (`0.1.0.dev0`); documents and schemas may change before `0.1.
 - [ ] Conformance test suite for third-party generators and engines
 - [ ] `0.1.0` with a public comment period
 - [ ] Proposal to the Apache Software Foundation Incubator
+
+<!-- opp-project:start -->
+## One project, three repositories
+
+Open Privacy Protocol is developed as three repositories that version together. This repository is the standard. The engine reads and writes the documents it defines, and the model's labels are its catalog classes.
+
+| Part | Repository | What it is | Docs |
+|---|---|---|---|
+| **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) **(this repository)** | The standard: specification, JSON Schemas, baseline catalog, industry presets, reference validator | [Docs](https://opp.getshadow.dev/spec/) |
+| **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Generates a privacy model from your sources and serves it to agents over MCP and HTTP | [Docs](https://opp.getshadow.dev/engine/) |
+| **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model that finds private values and confidential topics in text, on CPU | [Docs](https://opp.getshadow.dev/model/) |
+
+```
+  your sources ──► OPP Engine ──► acme.opp.yaml ──► OPP Engine ──► any agent
+                   generate       (OPP Spec)        serve          MCP / HTTP
+                       ▲                               ▲
+                       └────────── OPP Model ──────────┘
+```
+
+Website and documentation: **[opp.getshadow.dev](https://opp.getshadow.dev/)**
+<!-- opp-project:end -->
 
 ## Community
 
