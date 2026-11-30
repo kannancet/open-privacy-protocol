@@ -10,7 +10,7 @@ hide: [navigation, toc]
 
 # The privacy layer for the AI era
 
-<p class="opp-uc-lead">In the 1990s, SSL made it safe to send a credit card across the internet, and commerce followed. AI agents need the same kind of trust layer for the data they read, move and share. Open Privacy Protocol is our attempt to build it, in the open.</p>
+<p class="opp-uc-lead">In the early days of the web, people were afraid to type their credit card number into a website, and with good reason: the number travelled across the network in plain text, readable by anyone sitting in between. SSL fixed that by encrypting the connection, and online shopping took off. AI agents now face the same moment. Every prompt, document and tool call they send can carry personal data and company secrets, and nothing tells them which parts are private or where they may go. Open Privacy Protocol is that missing layer, built in the open.</p>
 
 <div class="opp-vm" markdown>
 
@@ -57,7 +57,7 @@ The web faced the same problem once. Before SSL, every site invented its own way
 
 <div class="opp-founder" markdown>
 
-<div class="opp-founder__photo" aria-hidden="true">KR</div>
+<img class="opp-founder__photo" src="../assets/founder.jpg" alt="Kannan Reghu, founder of Open Privacy Protocol" width="400" height="400">
 
 <div class="opp-founder__body" markdown>
 
@@ -75,7 +75,7 @@ For the past five years he has also worked as an **ISO certification consultant*
 
 <p class="opp-founder__links">
   <a href="https://github.com/kannancet">GitHub</a>
-  <!-- opp:linkedin -->
+  <a href="https://www.linkedin.com/in/kannanreghu/">LinkedIn</a>
 </p>
 
 </div>
