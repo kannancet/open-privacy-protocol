@@ -216,3 +216,27 @@
   .opp-flow__packets { display: none; }
 }
 .opp-matrix th { vertical-align: middle; }
+
+/* ---------- Brand hero: the protocol's name, big ---------- */
+.opp-brand { position: relative; overflow: hidden; color: #F5F7FF; min-height: calc(100vh - 4.8rem); display: flex; align-items: center; padding: 5rem 0 6rem;
+  background: radial-gradient(56rem 32rem at 50% 18%, rgba(137, 100, 244, .22), transparent 62%),
+              radial-gradient(44rem 26rem at 50% 110%, rgba(86, 137, 245, .16), transparent 60%), #0B1025; }
+.opp-brand__inner { text-align: center; width: 100%; }
+.opp-brand__title { margin: 0 0 2.2rem; line-height: 0; }
+.opp-brand__logo { width: min(48rem, 92%); height: auto; filter: drop-shadow(0 24px 60px rgba(137, 100, 244, .28)); }
+.opp-brand__tagline { font-size: clamp(1.25rem, 2.6vw, 1.9rem); font-weight: 650; letter-spacing: -.028em; line-height: 1.2; margin: 0 auto .9rem; max-width: 40rem;
+  color: transparent; background: linear-gradient(92deg, #FFFFFF 0%, #C9BBFF 55%, #9DC4FF 100%); -webkit-background-clip: text; background-clip: text; }
+.opp-brand__sub { max-width: 42rem; margin: 0 auto; font-size: .9rem; line-height: 1.75; color: rgba(245, 247, 255, .68); }
+.opp-brand .opp-actions { justify-content: center; margin-top: 2.2rem; }
+.opp-brand__points { list-style: none; margin: 3.4rem auto 0; padding: 0; max-width: 46rem; display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(245, 247, 255, .1); }
+.opp-brand__points li { margin: 0; padding: 1.2rem .6rem 0; border-left: 1px solid rgba(245, 247, 255, .08); }
+.opp-brand__points li:first-child { border-left: 0; }
+.opp-brand__points strong { display: block; font-size: .92rem; font-weight: 680; letter-spacing: -.02em; color: #FFFFFF; }
+.opp-brand__points span { display: block; margin-top: .25rem; font-size: .56rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(245, 247, 255, .5); }
+.opp-brand__scroll { position: absolute; left: 50%; bottom: 1.6rem; transform: translateX(-50%); width: 1.3rem; height: 2.1rem; border: 1.5px solid rgba(245, 247, 255, .35); border-radius: 1rem; }
+.opp-brand__scroll span { position: absolute; left: 50%; top: .4rem; width: 3px; height: .4rem; margin-left: -1.5px; border-radius: 2px; background: #B9A6FF; animation: opp-scroll 1.8s infinite; }
+@keyframes opp-scroll { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(.7rem); } }
+.opp-brand + .opp-hero { border-top: 1px solid rgba(245, 247, 255, .06); padding-top: 5.6rem; }
+@media (max-width: 60em) { .opp-brand__points { grid-template-columns: repeat(2, 1fr); } .opp-brand__points li:nth-child(3) { border-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .opp-brand__scroll span { animation: none; } }

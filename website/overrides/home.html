@@ -14,18 +14,46 @@
 {{ super() }}
 <div class="opp-home" data-demo="{{ 'assets/demo.json' | url }}">
 
-  <!-- ============ Hero ============ -->
-  <section class="opp-hero">
+  <!-- ============ Brand hero: the name, big ============ -->
+  <section class="opp-brand">
+    <canvas class="opp-hero__field" aria-hidden="true"></canvas>
+    <div class="opp-wrap opp-brand__inner">
+      <h1 class="opp-brand__title opp-reveal">
+        <img class="opp-brand__logo" src="{{ 'assets/logo-transparent-white.png' | url }}" alt="Open Privacy Protocol" width="1800" height="495">
+      </h1>
+      <p class="opp-brand__tagline opp-reveal" data-delay="1">The universal standard for private and confidential data</p>
+      <p class="opp-brand__sub opp-reveal" data-delay="2">
+        OPP is an open, vendor-neutral specification for describing what an organization treats as private,
+        so every agent, AI tool and data platform knows before it shares. It is to privacy what TLS is to transport:
+        one shared layer instead of every tool inventing its own.
+      </p>
+      <div class="opp-actions opp-reveal" data-delay="3">
+        <a class="opp-btn opp-btn--primary" href="{{ 'spec/' | url }}">View the specification</a>
+        <a class="opp-btn opp-btn--ghost" href="https://github.com/kannancet/open-privacy-protocol">GitHub</a>
+        <a class="opp-btn opp-btn--ghost" href="{{ 'community/' | url }}">Get involved</a>
+      </div>
+      <ul class="opp-brand__points opp-reveal" data-delay="4">
+        <li><strong>Vendor-neutral</strong><span>Open standard</span></li>
+        <li><strong>YAML &middot; JSON</strong><span>One document</span></li>
+        <li><strong>Apache 2.0</strong><span>Open source</span></li>
+        <li><strong>MCP &middot; HTTP</strong><span>Agent ready</span></li>
+      </ul>
+    </div>
+    <a class="opp-brand__scroll" href="#how-opp-works" aria-label="Scroll to the next section"><span></span></a>
+  </section>
+
+  <!-- ============ Second section: the live check ============ -->
+  <section class="opp-hero" id="how-opp-works">
     <canvas class="opp-hero__field" aria-hidden="true"></canvas>
     <div class="opp-wrap opp-hero__grid">
       <div class="opp-hero__copy">
-        <p class="opp-eyebrow opp-reveal"><span class="opp-dot"></span>Open standard &middot; Draft 0.1</p>
-        <h1 class="opp-display opp-reveal" data-delay="1">
+        <p class="opp-eyebrow opp-reveal"><span class="opp-dot"></span>See it work</p>
+        <h2 class="opp-display opp-reveal" data-delay="1">
           Know what is private<br>
           <span class="opp-rotator" aria-live="polite">
             <span class="opp-rotator__word" data-words="before any agent shares it.|before it reaches a model.|across every tool you use.|in one open document.">before any agent shares it.</span>
           </span>
-        </h1>
+        </h2>
         <p class="opp-lead opp-reveal" data-delay="2">
           Open Privacy Protocol is a vendor-neutral standard for describing what an organization treats as
           private or confidential, where it lives, and where it may go. One document, read by every agent,
