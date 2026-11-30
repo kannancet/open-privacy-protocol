@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://privet.dev/schema/0.1/catalog.schema.json",
-  "title": "Privet catalog",
+  "$id": "https://opp.getshadow.dev/schema/0.1/catalog.schema.json",
+  "title": "OPP catalog",
   "type": "object",
   "properties": {
-    "privet": {
+    "opp": {
       "type": "string",
       "minLength": 1
     },
@@ -47,7 +47,7 @@
     }
   },
   "required": [
-    "privet",
+    "opp",
     "name",
     "version",
     "groups",

@@ -1,0 +1,109 @@
+# Website for the Open Privacy Protocol, published at https://opp.getshadow.dev/
+#   pip install -r website/requirements.txt
+#   mkdocs serve -f website/mkdocs.yml      # preview on http://127.0.0.1:8000
+#   mkdocs build -f website/mkdocs.yml      # static site in website/site/
+# The specification, architecture, catalog and presets pages are generated from this repository's
+# files by website/hooks.py, so the site always matches the standard it describes.
+
+site_name: Open Privacy Protocol
+site_url: https://opp.getshadow.dev/
+site_description: >-
+  Open Privacy Protocol (OPP) is the open, vendor-neutral standard for representing what is private
+  and confidential in any data, so every agent and tool knows before it shares.
+site_author: The Open Privacy Protocol Authors
+repo_url: https://github.com/kannancet/open-privacy-protocol
+repo_name: open-privacy-protocol
+edit_uri: edit/main/website/docs/
+copyright: >-
+  Copyright &copy; 2026 The Open Privacy Protocol Authors. Licensed under the
+  <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0</a>.
+
+docs_dir: docs
+site_dir: site
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/logo-transparent-white.png
+  favicon: assets/favicon.ico
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-night, name: Switch to dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: {icon: material/weather-sunny, name: Switch to light mode}
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  icon:
+    repo: fontawesome/brands/github
+
+extra_css:
+  - stylesheets/extra.css
+
+hooks:
+  - hooks.py
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - def_list
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight: {anchor_linenums: true}
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.tasklist: {custom_checkbox: true}
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/kannancet/open-privacy-protocol
+      name: OPP on GitHub
+
+nav:
+  - Home: index.md
+  - Get started:
+      - get-started/index.md
+      - Core concepts: get-started/concepts.md
+      - Your first privacy model: get-started/first-model.md
+  - Specification:
+      - spec/index.md
+      - Baseline catalog: catalog.md
+      - Industry presets: presets.md
+      - JSON Schemas: schemas.md
+      - Architecture: architecture.md
+  - Engine:
+      - engine/index.md
+      - Connecting agents: engine/agents.md
+      - Detectors: engine/detectors.md
+  - Model: model/index.md
+  - Ecosystem: ecosystem.md
+  - Community: community.md
+  - FAQ: faq.md

@@ -1,14 +1,14 @@
-# Privet Specification
+# OPP Specification
 
 **Version:** 0.1.0.dev0 (draft; documents and schemas may change before 0.1.0)
 
-Privet describes what an organization treats as private or confidential, where that data lives,
+OPP describes what an organization treats as private or confidential, where that data lives,
 and how it may be shared, in a form any tool or agent can read. The key words MUST, MUST NOT,
 SHOULD and MAY are to be read as in RFC 2119.
 
 ## 1. Documents
 
-Privet has three document kinds, each a single YAML or JSON object:
+OPP has three document kinds, each a single YAML or JSON object:
 
 | Kind | Recognized by | Schema |
 |---|---|---|
@@ -16,8 +16,8 @@ Privet has three document kinds, each a single YAML or JSON object:
 | Privacy model | a root `catalog` reference | `schema/model.schema.json` |
 | Presets | a root `presets` list | `schema/presets.schema.json` |
 
-Documents SHOULD be named `<name>.catalog.yaml` and `<name>.privet.yaml`. Every document has a
-`privet` field holding the specification version it was written for.
+Documents SHOULD be named `<name>.catalog.yaml` and `<name>.opp.yaml`. Every document has an
+`opp` field holding the specification version it was written for.
 
 YAML documents MUST be representable as JSON. Quote scalars YAML might read as booleans, numbers
 or dates (`"yes"`, `"010"`, `"2026-01-01"`).
@@ -79,7 +79,7 @@ with this specification; organizations MAY publish catalogs that extend it.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `privet` | string | yes | Specification version |
+| `opp` | string | yes | Specification version |
 | `name` | string | yes | Catalog name, unique within its publisher |
 | `version` | string | yes | Catalog version |
 | `description` | string | no | |
@@ -136,7 +136,7 @@ One organization's representation.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `privet` | string | yes | Specification version |
+| `opp` | string | yes | Specification version |
 | `name` | string | yes | |
 | `organization` | string | yes | |
 | `description` | string | no | |
@@ -282,7 +282,7 @@ A privacy model can describe data that an Apache Ossie semantic model already de
 - `Field.ossie_field` holds the Ossie `dataset.field` name.
 
 A privacy model MAY instead be carried inside an Ossie document as a non-portable extension with
-`vendor_name: PRIVET` and the privacy model's fields under `data`, until Ossie defines a portable
+`vendor_name: OPP` and the privacy model's fields under `data`, until Ossie defines a portable
 place for privacy metadata.
 
 ## 7. Industry presets

@@ -1,7 +1,7 @@
-# Privet baseline catalog. Every privacy model can use these classes; organizations add their own
+# OPP baseline catalog. Every privacy model can use these classes; organizations add their own
 # concepts in their model. References cite the source's own numbering; check them against the
 # official text before relying on them in a legal context.
-privet: "0.1.0.dev0"
+opp: "0.1.0.dev0"
 name: baseline
 version: "0.1.0"
 description: >-

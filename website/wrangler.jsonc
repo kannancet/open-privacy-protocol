@@ -1,0 +1,13 @@
+// Cloudflare Worker serving the static site in site/ at https://opp.getshadow.dev/.
+// Deployed by .github/workflows/website.yml: mkdocs build, then `wrangler deploy`.
+{
+  "name": "open-privacy-protocol-site",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "opp.getshadow.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

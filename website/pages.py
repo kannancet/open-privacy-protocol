@@ -1,0 +1,614 @@
+"""Source of the hand-written website pages. Run once to (re)write website/docs/*.md:
+    python website/pages.py
+Kept as one file so the pages share wording and links."""
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parent / "docs"
+GH = "https://github.com/kannancet/open-privacy-protocol"
+ENGINE = "https://github.com/kannancet/open-privacy-protocol-engine"
+MODEL = "https://github.com/kannancet/open-privacy-protocol-model"
+
+PAGES = {}
+
+PAGES["index.md"] = """---
+template: home.html
+title: Open Privacy Protocol
+hide: [navigation, toc, footer]
+---
+"""
+
+PAGES["get-started/index.md"] = f"""---
+title: Get started
+---
+
+# Get started
+
+Open Privacy Protocol (OPP) gives an organization one machine-readable description of what it treats
+as private or confidential. This page takes you from nothing to a validated privacy model and a
+first `check` in a few minutes.
+
+## 1. Install the reference tools
+
+The specification ships with a small Python package: a loader, a validator and rule resolution.
+
+```bash
+pip install "open-privacy-protocol @ git+{GH}.git"
+opp --help
+```
+
+## 2. Validate the example model
+
+```bash
+git clone {GH}.git
+cd open-privacy-protocol
+opp validate examples/northwind-coaching.opp.yaml
+opp classes --group special
+```
+
+## 3. Ask what a model allows
+
+```python
+import opp
+
+model = opp.Model("examples/northwind-coaching.opp.yaml")
+model.action("personal.email", "external_ai")         # 'pseudonymize'
+model.action("org.coachee_notes", "internal")         # 'pseudonymize' (an override)
+opp.strictest_action(["allow", "redact", "review"])   # 'review'
+```
+
+## 4. Generate a model from your own data
+
+[OPP Engine](../engine/index.md) connects to databases, files, documents and web pages, and writes a
+draft privacy model for people to review. Everything runs on your machines.
+
+```bash
+pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+{ENGINE}.git"
+opp-engine generate postgresql://readonly@db/crm ./exports --name acme --org "Acme" \\
+    -o acme.opp.yaml --report review.md
+```
+
+## 5. Let agents check before they share
+
+```bash
+opp-engine check acme.opp.yaml --dest external_ai "Email jane@example.com about CU-123456"
+opp-engine serve acme.opp.yaml --mcp
+```
+
+## Next steps
+
+<div class="grid cards" markdown>
+
+- **[Core concepts](concepts.md)**: documents, classes, sensitivity, handling and destinations.
+- **[Your first privacy model](first-model.md)**: write one by hand, section by section.
+- **[Specification](../spec/index.md)**: the normative text.
+- **[Connecting agents](../engine/agents.md)**: MCP tools and the REST API.
+
+</div>
+"""
+
+PAGES["get-started/concepts.md"] = """---
+title: Core concepts
+---
+
+# Core concepts
+
+OPP is small on purpose. Five ideas cover the whole standard.
+
+## Three documents
+
+| Document | What it holds | Typical file |
+|---|---|---|
+| **Catalog** | The shared vocabulary of classes: personal data, special-category data, credentials and business-confidential information | `baseline.catalog.yaml` |
+| **Privacy model** | One organization's representation: where its private data lives, its own concepts, identifier formats and terms, and its sharing rules | `acme.opp.yaml` |
+| **Presets** | Starting points by industry, matched by NAICS 2022 code | `industries.preset.yaml` |
+
+Every document is a single YAML or JSON object with an `opp` field holding the specification version.
+
+## Classes and concepts
+
+A **class** is a kind of private or confidential content defined in a catalog, such as
+`personal.email`, `special.health` or `confidential.financial`. Each class has a default
+sensitivity, a default handling, and references to the laws and standards that define it.
+
+A **concept** is an organization's own confidential topic, such as *coachee session notes* or *pricing
+exceptions*. A concept extends a class, can only make it stricter, and carries cue phrases and a
+description that detectors use to recognize it.
+
+## Sensitivity
+
+Four ordered levels: `public` < `internal` < `confidential` < `restricted`.
+
+## Handling and actions
+
+Handling says how content is made safe when it may be shared at all: `allow`, `generalize`,
+`pseudonymize`, `redact` or `block`. The result of a check is one **action**, ordered from least to
+most protective:
+
+`allow` < `generalize` < `pseudonymize` < `redact` < `review` < `block`
+
+## Destinations and rules
+
+Content goes to one of four **destinations**: `internal`, `partner`, `external_ai` or `public`. A
+**rules** matrix maps sensitivity × destination to an action, and overrides make exceptions for one
+class, concept or dataset. When several entries apply to the same content, the strictest action wins.
+
+| Sensitivity | internal | partner | external_ai | public |
+|---|---|---|---|---|
+| `public` | allow | allow | allow | allow |
+| `internal` | allow | allow | allow | review |
+| `confidential` | allow | handling | handling | block |
+| `restricted` | handling | block | block | block |
+
+## Evidence and status
+
+Every classification records its **evidence** (a column-name hint, the share of sampled values that
+matched a pattern, a detector) and a **status**: `proposed` by a generator or `certified` by a person.
+Generators keep certified entries on every later run.
+"""
+
+PAGES["get-started/first-model.md"] = f"""---
+title: Your first privacy model
+---
+
+# Your first privacy model
+
+This walkthrough builds a small privacy model by hand. A generator such as
+[OPP Engine](../engine/index.md) writes the same document automatically; knowing its parts makes the
+generated draft easy to review.
+
+## Header
+
+```yaml
+opp: "0.1.0.dev0"
+name: acme
+organization: Acme Ltd
+catalog: {{name: baseline, version: "0.1.0"}}
+```
+
+## Sources, datasets and fields
+
+Describe where private data lives. Locators identify a source without credentials.
+
+```yaml
+sources:
+  - id: crm
+    type: database
+    locator: postgresql://crm.internal/crm
+    datasets:
+      - name: public.customers
+        type: table
+        fields:
+          - name: email
+            classes:
+              - {{class: personal.email, confidence: 0.99, status: certified}}
+          - name: notes
+            classes:
+              - {{class: org.account_notes, confidence: 0.8, status: proposed}}
+```
+
+## Concepts
+
+Add the organization's own confidential topics. A concept extends a catalog class.
+
+```yaml
+concepts:
+  - id: org.account_notes
+    label: Account notes
+    description: Notes account managers write about a named customer's plans and problems.
+    extends: confidential.people
+    sensitivity: restricted
+    cues: [renewal risk, escalation, churn]
+```
+
+## Identifiers and terms
+
+```yaml
+identifiers:
+  - {{id: customer_id, label: Customer ID, class: personal.record_identifier, pattern: "CU-[0-9]{{6}}"}}
+
+terms:
+  - {{term: Project Juniper, class: confidential.product, status: certified}}
+```
+
+## Rules
+
+Start from the default matrix and add only the exceptions you need.
+
+```yaml
+rules:
+  overrides:
+    - target: org.account_notes
+      destination: internal
+      action: pseudonymize
+      reason: Notes are shared internally with the customer's name replaced.
+```
+
+## Validate
+
+```bash
+opp validate acme.opp.yaml
+```
+
+The complete annotated example is
+[`examples/northwind-coaching.opp.yaml`]({GH}/blob/main/examples/northwind-coaching.opp.yaml).
+"""
+
+PAGES["schemas.md"] = f"""---
+title: JSON Schemas
+---
+
+# JSON Schemas
+
+Each document kind has a JSON Schema (draft 2020-12). The schemas are published at stable URLs, so
+editors and validators can fetch them directly.
+
+| Document | Schema URL |
+|---|---|
+| Privacy model | [`/schema/0.1/model.schema.json`](/schema/0.1/model.schema.json) |
+| Catalog | [`/schema/0.1/catalog.schema.json`](/schema/0.1/catalog.schema.json) |
+| Presets | [`/schema/0.1/presets.schema.json`](/schema/0.1/presets.schema.json) |
+
+## Editor support
+
+Add a modeline to the top of a YAML document to get completion and validation in editors that use
+the YAML language server:
+
+```yaml
+# yaml-language-server: $schema=https://opp.getshadow.dev/schema/0.1/model.schema.json
+opp: "0.1.0.dev0"
+```
+
+## Validate from code
+
+```python
+import opp
+errors = opp.validate("acme.opp.yaml")     # [] when the document conforms
+```
+
+The schemas are sources of truth for structure; the [specification](spec/index.md) adds the rules a
+schema cannot express, such as class resolution and the strictest-action order.
+Source: [`schema/`]({GH}/tree/main/schema).
+"""
+
+PAGES["engine/index.md"] = f"""---
+title: OPP Engine
+---
+
+# OPP Engine
+
+OPP Engine is the reference implementation of the Open Privacy Protocol. It connects to an
+organization's sources, writes a draft privacy model, and serves that model to agents so they can
+check content before they share it.
+
+```
+ databases, files,       opp-engine generate       acme.opp.yaml       opp-engine serve       agents
+ documents, web pages  ───────────────────────►   (review, certify)  ──────────────────────►  (MCP / HTTP)
+```
+
+**No data value is ever written into the model, the review report or the logs.** Sampled values stay
+in memory, and the engine needs no network access of its own.
+
+## Capabilities
+
+| | |
+|---|---|
+| **Connectors** | Any SQLAlchemy database URL (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, Snowflake, BigQuery and others with their drivers); CSV, TSV, JSON, JSON Lines and Parquet files; text, Markdown, HTML, PDF and Word documents; folders and web pages |
+| **Generator** | Classifies every column from its name and sampled values, finds topics in text and documents, and infers identifier formats. Each entry carries evidence and starts `proposed` |
+| **Industry presets** | `--industry 622110` or `--industry healthcare` lists the classes that industry usually holds and were not found |
+| **Hygiene** | Removes cues, terms and patterns that would match ordinary text, and reports them |
+| **Review report** | A Markdown report of what to check; certified entries survive the next run (`--merge`) |
+| **Query engine** | `check`, `explain` and `list_classes`, served over MCP or a REST API |
+| **OPP Model** | Optional: the open-weight model adds names, addresses and topics in free text and meaning-based concept matching |
+
+## Install
+
+```bash
+pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+{ENGINE}.git"
+# add the model detector
+pip install "open-privacy-protocol-engine[model] @ git+{ENGINE}.git"
+```
+
+## Generate, review, serve
+
+```bash
+opp-engine generate postgresql://readonly@db/crm ./exports https://intranet/handbook \\
+    --name acme --org "Acme" --industry 541511 -o acme.opp.yaml --report review.md
+# review review.md, mark entries certified, then
+opp-engine check acme.opp.yaml --dest external_ai "Email jane@example.com about CU-123456"
+opp-engine serve acme.opp.yaml --mcp
+```
+
+Use a read-only database account. Connection strings are never written into the model; only the
+host and database name are kept.
+
+## Docker
+
+```bash
+docker build -t opp-engine .
+docker run --rm -p 8765:8765 -v "$PWD/acme.opp.yaml:/model.opp.yaml" -e OPP_TOKEN=change-me opp-engine
+```
+
+Source and issues: [open-privacy-protocol-engine]({ENGINE}).
+"""
+
+PAGES["engine/agents.md"] = """---
+title: Connecting agents
+---
+
+# Connecting agents
+
+The query engine answers one question before an agent shares data: *is this safe to send there, and
+what in it is confidential?*
+
+## MCP
+
+```json
+{
+  "mcpServers": {
+    "opp": {
+      "command": "opp-engine",
+      "args": ["serve", "/path/to/acme.opp.yaml", "--mcp"]
+    }
+  }
+}
+```
+
+| Tool | Arguments | Returns |
+|---|---|---|
+| `check` | `content` (text, a record or a list of records), `destination` (`internal`, `partner`, `external_ai`, `public`), optional `dataset` | `verdict`, `summary`, `findings` (class, sensitivity, action, reason, offsets or field), `safe_content` |
+| `explain` | `query`: a field, table, identifier value, term, class or concept | what the model records about it, with the action for each destination |
+| `list_classes` | optional `group` | the classes and concepts the organization tracks |
+
+Add to the agent's instructions:
+
+> Before sending data outside the system it came from, call `check`. Send `safe_content` instead of
+> the original. If the verdict is `block` or `review`, do not send, and say why.
+
+## REST API
+
+```bash
+OPP_TOKEN=change-me opp-engine serve acme.opp.yaml --http 127.0.0.1:8765
+curl -s -H "Authorization: Bearer change-me" -H 'content-type: application/json' \\
+  -d '{"content": "Email jane@example.com about CU-123456", "destination": "external_ai"}' \\
+  http://127.0.0.1:8765/v1/check
+```
+
+| Method | Path | Purpose |
+|---|---|---|
+| `POST` | `/v1/check` | Verdict, findings and safe content for text or records |
+| `GET` | `/v1/explain?q=` | what the model records about a field, value, class or concept |
+| `GET` | `/v1/classes` | Classes and concepts in use |
+| `GET` | `/v1/model` | The loaded privacy model |
+| `GET` | `/healthz` | Liveness |
+
+## Where to run it
+
+Next to the agent: on the same machine or inside the organization's network. The content sent to
+`check` is the data being checked, so the engine must never be a third-party cloud service.
+
+## What checking does not do
+
+An agent that asks is protected; an agent that does not ask is not. Enforcement at the network layer,
+such as a proxy that inspects AI traffic, is a separate layer that can use the same privacy model.
+"""
+
+PAGES["engine/detectors.md"] = f"""---
+title: Detectors
+---
+
+# Detectors
+
+Built-in rules find values with a fixed shape: emails, phone numbers, IBANs (mod-97 checked), payment
+cards (Luhn checked), IP and MAC addresses, US social security numbers, API keys with known prefixes,
+private keys, JSON web tokens and `key=value` secrets. Topic classes are found from the catalog's
+cue phrases and the model's concept cues.
+
+## Custom detectors
+
+Names, addresses, organizations and free-text meaning need a machine-learning model. Any object with
+a `name` and a `find(text)` method that yields spans is a detector:
+
+```python
+from opp_engine.detect import RuleDetector, Span
+from opp_engine.engine import Engine
+
+class MyNer:
+    name = "my-ner"
+    def find(self, text):
+        for start, end, label in my_model(text):          # label: PERSON, ADDRESS, ORG, ...
+            yield Span(label, start, end, score=0.9, detector=self.name)
+
+engine = Engine(model, detectors=[RuleDetector(), MyNer()])
+```
+
+Span types map to classes through the catalog's `hints.value_types`. The generator uses the same
+detectors, so a model that finds names in prompts also finds name columns whose headers say nothing.
+
+## OPP Model
+
+[OPP Model](../model/index.md) is the project's open-weight detector. One release folder
+(`model.onnx`, `tokenizer.json`, `labels.json`) adds values in free text, topic probabilities without
+cue words, and meaning-based matching of an organization's own concepts.
+
+```bash
+opp-engine serve acme.opp.yaml --mcp --opp-model ./opp-model-v1      # or OPP_MODEL=./opp-model-v1
+```
+
+Source: [`src/opp_engine/detect.py`]({ENGINE}/blob/main/src/opp_engine/detect.py).
+"""
+
+PAGES["model/index.md"] = f"""---
+title: OPP Model
+---
+
+# OPP Model
+
+OPP Model is the open-weight reference detector of the Open Privacy Protocol. One small model, used
+the same way by every organization, finds private values in text, scores the OPP topic classes, and
+matches an organization's own concepts by meaning. It runs on an ordinary laptop CPU, so text never
+has to leave the machine to be classified.
+
+!!! note "Pre-release"
+    The first release, `opp-model-v1`, is in training. Releases are published on the
+    [model repository]({MODEL}/releases).
+
+## Outputs
+
+One int8 ONNX file (opset 17). Inputs are only `input_ids` and `attention_mask`.
+
+| Output | Shape | Meaning |
+|---|---|---|
+| `logits` | `[batch, seq, 17]` | BIO tags for 8 value types, each mapped to an OPP class |
+| `category_logits` | `[batch, 15]` | The OPP topic classes: `confidential.*` and the GDPR special categories `special.*` |
+| `text_vec` | `[batch, 256]` | A text vector used to match an organization's own concepts by their description |
+
+Nothing is trained per organization, and no organization's data is ever used for training.
+
+## How it is built
+
+- **Distilled from permissively licensed teachers**, all Apache 2.0, with a rule-based CPU teacher.
+  Teachers whose training-data licences do not allow an Apache-licensed release stay off.
+- **Synthetic data at the core**: generated text stratified over all 1,012 NAICS 2022 industry codes,
+  the 15 OPP topic classes with look-alike negatives, and about 20,000 company-specific categories
+  with near misses, in 7 languages.
+- **Public datasets on top**, only where the licence allows commercial use.
+- **Verifiable**: every release ships `verify.py`, a held-out human-reviewed test set and checksums,
+  so anyone can reproduce the reported scores on a CPU.
+
+## Acceptance criteria
+
+| Check | Target |
+|---|---|
+| Overall overlap recall | within 3 points of the best single teacher |
+| Precision | ≥ 0.60 |
+| Hard-negative texts with a false positive | ≤ 5% |
+| `model.onnx` size | ≤ 60 MB |
+| 512-token median latency, 4 CPU threads | ≤ 60 ms |
+| Peak memory | < 500 MB |
+| int8 / fp32 token agreement | ≥ 98% |
+
+Source, model design and training pipeline: [open-privacy-protocol-model]({MODEL}).
+"""
+
+PAGES["ecosystem.md"] = f"""---
+title: Ecosystem
+---
+
+# Ecosystem
+
+OPP is useful in proportion to the number of tools that read it. This page lists implementations and
+related standards. To add yours, open a pull request against
+[`website/docs/ecosystem.md`]({GH}/blob/main/website/docs/ecosystem.md).
+
+## Project implementations
+
+| Project | Role |
+|---|---|
+| [OPP Engine]({ENGINE}) | Reference generator and query engine (MCP, HTTP) |
+| [OPP Model]({MODEL}) | Reference open-weight detector (ONNX) |
+| [`opp` Python package]({GH}) | Reference loader, validator and rule resolution |
+
+## Adopters
+
+| Product | How it uses OPP |
+|---|---|
+| **Shadow** | An endpoint privacy layer for AI traffic. It reports findings as OPP class ids, loads OPP Model as an on-device detector, and imports an organization's privacy model as policy. |
+
+## Related standards
+
+| Standard | Relation |
+|---|---|
+| [Apache Ossie](https://ossie.apache.org/) | Ossie describes what data means; OPP describes what in it is private. A privacy model can point at Ossie fields or travel inside an Ossie document as an extension. |
+| [Model Context Protocol](https://modelcontextprotocol.io/) | OPP Engine serves privacy models to agents as an MCP server. |
+| [JSON Schema](https://json-schema.org/) | All OPP documents are defined by JSON Schemas (draft 2020-12). |
+"""
+
+PAGES["community.md"] = f"""---
+title: Community
+---
+
+# Community
+
+Open Privacy Protocol is developed in the open, under the Apache License 2.0. Everyone is welcome to
+take part: privacy and legal specialists, data engineers, agent builders and tool vendors.
+
+## Ways to contribute
+
+- **Review the draft.** Read the [specification](spec/index.md) and open an issue for anything unclear,
+  missing or wrong.
+- **Extend the catalog.** Propose classes for your industry or jurisdiction, with their legal references.
+- **Build an implementation.** Write a generator, an engine or a detector in your language of choice.
+- **Share a privacy model.** Fictional but realistic examples help everyone test their tools.
+
+## Repositories
+
+| Repository | Contents |
+|---|---|
+| [open-privacy-protocol]({GH}) | Specification, schemas, catalog, presets, validator and this website |
+| [open-privacy-protocol-engine]({ENGINE}) | Generator and query engine |
+| [open-privacy-protocol-model]({MODEL}) | Open-weight model and training pipeline |
+
+## How decisions are made
+
+Changes to the standard start as an issue, are discussed until there is rough consensus, and land as
+a pull request that updates the specification, schemas, catalog and examples together. While the
+specification is below `1.0`, breaking changes are batched into the next minor version.
+
+## Path to the Apache Software Foundation
+
+OPP is intended for proposal to the Apache Software Foundation Incubator. Before a proposal the
+project needs a trademark search on the name, public repositories, and a diverse group of outside
+contributors. It is not an ASF project and is not endorsed by the ASF.
+
+## Code of conduct and security
+
+Participation follows the [Contributor Covenant]({GH}/blob/main/CODE_OF_CONDUCT.md). Report security
+problems privately as described in [SECURITY.md]({GH}/blob/main/SECURITY.md).
+"""
+
+PAGES["faq.md"] = """---
+title: FAQ
+---
+
+# Frequently asked questions
+
+??? question "Is OPP a product?"
+    No. OPP is an open specification. OPP Engine and OPP Model are reference implementations under the
+    Apache License 2.0, and any vendor can build their own.
+
+??? question "How is OPP different from a data catalog's PII tags?"
+    Catalog tags usually say *whether* a column is personal data. OPP adds how sensitive it is, how it
+    may be handled, where it may go, the organization's own confidential concepts and identifiers, the
+    evidence behind each classification, and whether a person has certified it.
+
+??? question "Does OPP replace data-loss prevention?"
+    No. OPP is the shared description that DLP tools, proxies, agents and catalogs can all read.
+    Enforcement remains the job of those tools.
+
+??? question "Does any data leave my organization?"
+    No. A conforming generator reads sample values only to classify them and never writes a value into
+    a model, report or log. The query engine runs next to the agent.
+
+??? question "How does OPP relate to Apache Ossie?"
+    Ossie standardizes what data means; OPP standardizes what in it is private. A privacy model can
+    reference the fields of an Ossie semantic model, so organizations do not describe their data twice.
+
+??? question "Which regulations does the catalog cover?"
+    Baseline classes carry references to GDPR, HIPAA, PCI DSS and the CCPA. Organizations and
+    industry presets can add others.
+
+??? question "Is OPP stable?"
+    Not yet. It is a draft (`0.1.0.dev0`) and may change before `0.1.0`.
+"""
+
+
+def main():
+    for rel, text in PAGES.items():
+        p = DOCS / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+    print(f"wrote {len(PAGES)} pages")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://privet.dev/schema/0.1/presets.schema.json",
-  "title": "Privet industry presets",
+  "$id": "https://opp.getshadow.dev/schema/0.1/presets.schema.json",
+  "title": "OPP industry presets",
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "privet",
+    "opp",
     "name",
     "version",
     "presets"
   ],
   "properties": {
-    "privet": {
+    "opp": {
       "type": "string",
       "minLength": 1
     },

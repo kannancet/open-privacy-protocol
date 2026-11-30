@@ -1,0 +1,184 @@
+{% extends "main.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta property="og:title" content="Open Privacy Protocol">
+  <meta property="og:description" content="{{ config.site_description }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/logo-original.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.addEventListener("DOMContentLoaded", function () { document.body.classList.add("opp-is-home") })</script>
+{% endblock %}
+
+{% block tabs %}
+{{ super() }}
+<div class="opp-home">
+
+  <section class="opp-hero">
+    <div class="opp-wrap opp-hero__inner">
+      <img class="opp-hero__logo" src="{{ 'assets/logo-transparent-white.png' | url }}" alt="Open Privacy Protocol" width="1800" height="495">
+      <p class="opp-eyebrow">Open standard &middot; Draft 0.1</p>
+      <h1>The open standard for<br><em>private and confidential data</em></h1>
+      <p class="opp-lead">
+        Open Privacy Protocol (OPP) is a vendor-neutral specification for describing what an organization
+        treats as private, where that data lives, and how it may be shared, so that every agent, AI tool
+        and data platform knows before it shares.
+      </p>
+      <div class="opp-actions">
+        <a class="opp-btn opp-btn--primary" href="{{ 'spec/' | url }}">Read the specification</a>
+        <a class="opp-btn opp-btn--ghost" href="{{ 'get-started/' | url }}">Get started</a>
+        <a class="opp-btn opp-btn--plain" href="https://github.com/kannancet/open-privacy-protocol">GitHub &rarr;</a>
+      </div>
+      <div class="opp-stats">
+        <div><strong>Vendor-neutral</strong><span>Open standard</span></div>
+        <div><strong>YAML &middot; JSON</strong><span>Document format</span></div>
+        <div><strong>Apache 2.0</strong><span>Open source</span></div>
+        <div><strong>MCP &middot; HTTP</strong><span>Agent ready</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opp-section">
+    <div class="opp-wrap opp-split">
+      <div>
+        <p class="opp-kicker">Know before you share</p>
+        <h2>Describe privacy once.<br>Apply it everywhere.</h2>
+        <p>
+          Today every tool re-encodes "confidential" in its own way. OPP replaces that with one declarative
+          document per organization: its sources mapped to a shared catalog of classes, its own
+          confidential concepts and identifier formats, and its sharing rules for every destination.
+        </p>
+        <ul class="opp-checks">
+          <li><b>Shared vocabulary.</b> A baseline catalog of 33 classes, referenced to GDPR, HIPAA, PCI DSS and the CCPA.</li>
+          <li><b>Organization-aware.</b> Project names, client identifiers and internal topics are first-class.</li>
+          <li><b>Explainable.</b> Every classification carries its evidence and its review status.</li>
+          <li><b>No lock-in.</b> Any vendor can produce or consume a privacy model.</li>
+        </ul>
+      </div>
+      <div class="opp-code">
+        <div class="opp-code__bar"><span></span><span></span><span></span><em>acme.opp.yaml</em></div>
+<pre><code><span class="k">opp</span>: <span class="s">"0.1.0.dev0"</span>
+<span class="k">name</span>: acme
+<span class="k">catalog</span>: {<span class="k">name</span>: baseline, <span class="k">version</span>: <span class="s">"0.1.0"</span>}
+
+<span class="k">sources</span>:
+  - <span class="k">id</span>: crm
+    <span class="k">datasets</span>:
+      - <span class="k">name</span>: public.customers
+        <span class="k">fields</span>:
+          - <span class="k">name</span>: email
+            <span class="k">classes</span>: [{<span class="k">class</span>: personal.email, <span class="k">status</span>: certified}]
+
+<span class="c"># the organization's own confidential topic</span>
+<span class="k">concepts</span>:
+  - <span class="k">id</span>: org.pricing_exceptions
+    <span class="k">extends</span>: confidential.financial
+    <span class="k">cues</span>: [special discount, custom price]
+
+<span class="k">identifiers</span>:
+  - {<span class="k">id</span>: customer_id, <span class="k">pattern</span>: <span class="s">"CU-[0-9]{6}"</span>}
+
+<span class="k">rules</span>:
+  <span class="k">overrides</span>:
+    - {<span class="k">target</span>: org.pricing_exceptions,
+       <span class="k">destination</span>: external_ai, <span class="k">action</span>: block}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="opp-section opp-section--tint">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center">Why a standard</p>
+      <h2 class="opp-center">Agents move data. None of them know what is private.</h2>
+      <p class="opp-center opp-sub">
+        Semantic standards describe what data means. OPP describes what in it is private, in a form every
+        tool can read, enforce and explain.
+      </p>
+      <div class="opp-compare">
+        <div class="opp-card opp-card--problem">
+          <h3>Privacy knowledge is fragmented</h3>
+          <ul>
+            <li><b>Guesswork.</b> Each tool ships its own detection patterns and guesses.</li>
+            <li><b>Prose policies.</b> "Confidential" lives in documents no agent can read.</li>
+            <li><b>Blind spots.</b> An organization's own secrets are invisible to generic detectors.</li>
+            <li><b>Integration debt.</b> Every pair of tools needs its own mapping.</li>
+          </ul>
+        </div>
+        <div class="opp-card opp-card--solution">
+          <h3>One representation, read by every tool</h3>
+          <ul>
+            <li><b>Single source of truth.</b> One privacy model per organization, in YAML or JSON.</li>
+            <li><b>Machine-readable rules.</b> Sensitivity and destination resolve to one clear action.</li>
+            <li><b>Organization-aware.</b> Concepts, identifiers and terms travel with the model.</li>
+            <li><b>Interoperable.</b> Designed to sit alongside Apache Ossie semantic models.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opp-section">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center">How it works</p>
+      <h2 class="opp-center">Describe, generate, enforce</h2>
+      <div class="opp-steps">
+        <div class="opp-step"><span>1</span><h3>Describe</h3><p>The specification defines three documents: a catalog of classes, an organization's privacy model, and industry presets.</p></div>
+        <div class="opp-step"><span>2</span><h3>Generate</h3><p>OPP Engine profiles databases, files and documents on the organization's own machines and drafts a model for people to review and certify.</p></div>
+        <div class="opp-step"><span>3</span><h3>Enforce</h3><p>Before sharing, an agent calls <code>check</code> over MCP or HTTP and receives a verdict, its reasons, and a version that is safe to send.</p></div>
+      </div>
+      <div class="opp-verdicts">
+        <span>allow</span><i>&lt;</i><span>generalize</span><i>&lt;</i><span>pseudonymize</span><i>&lt;</i><span>redact</span><i>&lt;</i><span>review</span><i>&lt;</i><span>block</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="opp-section opp-section--tint">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center">The project</p>
+      <h2 class="opp-center">A specification, a reference engine and an open model</h2>
+      <div class="opp-parts">
+        <a class="opp-part" href="{{ 'spec/' | url }}">
+          <small>Standard</small>
+          <h3>OPP Spec</h3>
+          <p>The specification, JSON Schemas, baseline catalog, industry presets and a reference validator.</p>
+          <em>Read the specification &rarr;</em>
+        </a>
+        <a class="opp-part" href="{{ 'engine/' | url }}">
+          <small>Reference implementation</small>
+          <h3>OPP Engine</h3>
+          <p>Connectors, the privacy-model generator, and the query engine that agents call over MCP or HTTP.</p>
+          <em>Explore the engine &rarr;</em>
+        </a>
+        <a class="opp-part" href="{{ 'model/' | url }}">
+          <small>Open weights</small>
+          <h3>OPP Model</h3>
+          <p>A small open-weight model that finds private values and confidential topics in text, on a laptop CPU.</p>
+          <em>Meet the model &rarr;</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="opp-section">
+    <div class="opp-wrap opp-principles">
+      <div><h3>Nothing leaves</h3><p>Generators read sample values only to classify them and never write a value anywhere.</p></div>
+      <div><h3>Stricter wins</h3><p>When several entries apply, the strictest sensitivity and action apply. Models tighten, never loosen.</p></div>
+      <div><h3>Tool-independent</h3><p>The standard does not depend on any implementation. Anyone can build a generator or an engine.</p></div>
+      <div><h3>Open governance</h3><p>Apache-licensed, developed in the open, and intended for the Apache Software Foundation Incubator.</p></div>
+    </div>
+  </section>
+
+  <section class="opp-cta">
+    <div class="opp-wrap">
+      <h2>Help define privacy for the AI era</h2>
+      <p>Review the draft, propose classes for your industry, or build an implementation.</p>
+      <div class="opp-actions">
+        <a class="opp-btn opp-btn--primary" href="{{ 'community/' | url }}">Get involved</a>
+        <a class="opp-btn opp-btn--ghost" href="https://github.com/kannancet/open-privacy-protocol">View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block content %}{% endblock %}

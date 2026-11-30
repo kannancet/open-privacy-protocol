@@ -1,4 +1,4 @@
-"""Load, validate and apply Privet documents (spec/spec.md)."""
+"""Load, validate and apply OPP documents (spec/spec.md)."""
 import json
 import re
 from functools import lru_cache
@@ -20,7 +20,7 @@ DEFAULT_RULES = {
 }
 
 
-class PrivetError(ValueError):
+class OppError(ValueError):
     """A document is invalid; the message lists every problem."""
 
 
@@ -29,7 +29,7 @@ def _data_dir():
     for cand in (here / "_data", here.parents[1]):     # installed wheel, or a source checkout
         if (cand / "schema" / "model.schema.json").exists():
             return cand
-    raise FileNotFoundError("Privet schemas not found")
+    raise FileNotFoundError("OPP schemas not found")
 
 
 @lru_cache(maxsize=None)
@@ -42,11 +42,11 @@ def read(src):
     """A document from a path, a YAML/JSON string or a dict."""
     if isinstance(src, dict):
         return src
-    p = Path(src) if isinstance(src, Path) or not str(src).lstrip().startswith(("{", "privet:")) else None
+    p = Path(src) if isinstance(src, Path) or not str(src).lstrip().startswith(("{", "opp:")) else None
     text = p.read_text(encoding="utf-8") if p else src
     doc = yaml.safe_load(text)
     if not isinstance(doc, dict):
-        raise PrivetError("a Privet document must be a mapping")
+        raise OppError("a OPP document must be a mapping")
     return doc
 
 
@@ -57,7 +57,7 @@ def kind_of(doc):
         return "catalog"
     if "catalog" in doc:
         return "model"
-    raise PrivetError("not a Privet document: no 'classes' (catalog) or 'catalog' (model) at the root")
+    raise OppError("not a OPP document: no 'classes' (catalog) or 'catalog' (model) at the root")
 
 
 def schema_errors(doc, kind=None):
@@ -90,7 +90,7 @@ class Catalog:
                 if r["source"] not in {s["id"] for s in doc.get("references", [])}:
                     errs.append(f"classes/{c['id']}: unknown reference source {r['source']}")
         if errs:
-            raise PrivetError("; ".join(errs))
+            raise OppError("; ".join(errs))
         self.doc = doc
         self.name, self.version = doc["name"], doc["version"]
         self.classes = {c["id"]: c for c in doc["classes"]}
@@ -113,7 +113,7 @@ class Model:
         doc = read(doc)
         errs = schema_errors(doc, "model")
         if errs:
-            raise PrivetError("; ".join(errs))
+            raise OppError("; ".join(errs))
         self.doc = doc
         self.catalog = catalog or baseline()
         ref = doc["catalog"]
@@ -158,7 +158,7 @@ class Model:
                     if not self.known(c["class"]):
                         errs.append(f"sources/{s['id']}/{d['name']}: unknown topic class {c['class']}")
         if errs:
-            raise PrivetError("; ".join(errs))
+            raise OppError("; ".join(errs))
         rules = doc.get("rules", {})
         self.rules = {s: dict(DEFAULT_RULES[s], **rules.get("default", {}).get(s, {})) for s in SENSITIVITY}
         self.overrides = rules.get("overrides", [])
@@ -182,7 +182,7 @@ class Model:
     def action(self, cid, destination, sensitivity=None, handling=None, target_names=()):
         """Action for content of class/concept `cid` going to `destination` (spec section 5)."""
         if destination not in DESTINATIONS:
-            raise PrivetError(f"unknown destination {destination}")
+            raise OppError(f"unknown destination {destination}")
         s0, h0 = self.profile(cid)
         s, h = sensitivity or s0, handling or h0
         for o in self.overrides:
@@ -218,7 +218,7 @@ def presets():
     doc = read(_data_dir() / "presets" / "industries.preset.yaml")
     errs = _preset_errors(doc)
     if errs:
-        raise PrivetError("; ".join(errs))
+        raise OppError("; ".join(errs))
     return {p["id"]: p for p in doc["presets"]}
 
 
@@ -250,6 +250,6 @@ def validate(src, catalog=None):
             Catalog(doc)
         else:
             Model(doc, catalog)
-    except PrivetError as e:
+    except OppError as e:
         return str(e).split("; ")
     return []

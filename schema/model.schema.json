@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://privet.dev/schema/0.1/model.schema.json",
-  "title": "Privet privacy model",
+  "$id": "https://opp.getshadow.dev/schema/0.1/model.schema.json",
+  "title": "OPP privacy model",
   "type": "object",
   "properties": {
-    "privet": {
+    "opp": {
       "type": "string",
       "minLength": 1
     },
@@ -60,7 +60,7 @@
     }
   },
   "required": [
-    "privet",
+    "opp",
     "name",
     "organization",
     "catalog",

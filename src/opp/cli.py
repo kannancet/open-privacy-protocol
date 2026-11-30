@@ -1,4 +1,4 @@
-"""privet validate FILE... | privet classes [--group G]"""
+"""opp validate FILE... | opp classes [--group G]"""
 import argparse
 import sys
 
@@ -6,7 +6,7 @@ from . import baseline, validate
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="privet", description="Privet standard tools")
+    ap = argparse.ArgumentParser(prog="opp", description="OPP standard tools")
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate", help="check catalog and privacy-model documents")
     v.add_argument("files", nargs="+")

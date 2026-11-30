@@ -1,6 +1,6 @@
 # A fictional coaching company's privacy model. Written by hand to show every part of the
-# standard; privet-kit generates the same kind of document from real sources.
-privet: "0.1.0.dev0"
+# standard; opp-engine generates the same kind of document from real sources.
+opp: "0.1.0.dev0"
 name: northwind-coaching
 organization: Northwind Coaching Ltd (fictional)
 description: CRM, session notes and the coach handbook of a small leadership-coaching company.

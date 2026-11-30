@@ -1,62 +1,194 @@
-# Apache Privet
+<p align="center">
+  <a href="https://opp.getshadow.dev/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-transparent-white.png">
+      <img src="assets/brand/logo-transparent-dark.png" alt="Open Privacy Protocol" width="440">
+    </picture>
+  </a>
+</p>
 
-**An open standard, toolkit and model for representing what is private and confidential in any
-organization's data, so that every agent and tool can know before it shares.**
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-5689F5?style=flat-square"></a>
+  <a href="spec/spec.md"><img alt="Spec: 0.1.0.dev0 draft" src="https://img.shields.io/badge/spec-0.1.0.dev0%20draft-8964F4?style=flat-square"></a>
+  <a href="schema/"><img alt="JSON Schema 2020-12" src="https://img.shields.io/badge/JSON%20Schema-2020--12-4C5FD7?style=flat-square"></a>
+  <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-0B1025?style=flat-square&logo=python&logoColor=white">
+</p>
 
-> Privet is intended for proposal to the Apache Software Foundation Incubator. It is not yet an
-> Apache project; "Apache Privet" is used here as the intended name.
+<p align="center">
+  <a href="https://opp.getshadow.dev/"><b>Website</b></a> ·
+  <a href="spec/spec.md"><b>Specification</b></a> ·
+  <a href="https://opp.getshadow.dev/catalog/"><b>Catalog</b></a> ·
+  <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>Engine</b></a> ·
+  <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>Model</b></a> ·
+  <a href="CONTRIBUTING.md"><b>Contributing</b></a>
+</p>
 
-Apache Privet has three parts, all under the Apache License 2.0:
+---
+
+**Open Privacy Protocol (OPP)** is an open, vendor-neutral standard for describing what an
+organization treats as private or confidential, where that data lives, and how it may be shared.
+One YAML or JSON document, the **privacy model**, lets every agent, AI tool and data platform know
+what is sensitive *before* it shares, instead of each tool guessing on its own.
+
+> TLS made every connection safe to use without each application inventing its own encryption.
+> OPP aims to do the same for privacy in the AI era: one shared representation that any tool can
+> read, enforce and explain.
+
+## Why OPP
+
+Agents now query databases, read documents and send text to cloud models on our behalf. None of
+them knows what *this* organization considers confidential. That knowledge lives in people's
+heads, in policies written in prose, and in scattered catalog tags, and every vendor encodes it
+differently. Semantic standards such as [Apache Ossie](https://ossie.apache.org/) describe what
+data *means*; they carry at most a yes/no PII flag.
+
+OPP fills that gap:
+
+| Without a standard | With OPP |
+|---|---|
+| Each tool ships its own PII regexes and guesses | One catalog of 33 classes shared by every tool |
+| "Confidential" is a word in a policy PDF | Sensitivity, handling and sharing rules are machine-readable |
+| An organization's own secrets (project names, client IDs) are invisible | Concepts, identifier formats and terms are part of the model |
+| Decisions are opaque | Every classification carries its evidence and review status |
+| Switching vendors means re-describing everything | Write once, enforce anywhere |
+
+## How it works
+
+```
+   any source                       privacy model                       any agent
+ ┌──────────────┐   generate    ┌───────────────────┐     serve     ┌──────────────┐
+ │ databases    │ ────────────► │  acme.opp.yaml    │ ────────────► │ MCP / HTTP   │
+ │ files, docs  │   (locally)   │  + baseline       │   (locally)   │ check,       │
+ │ web pages    │               │    catalog        │               │ explain      │
+ └──────────────┘               └───────────────────┘               └──────────────┘
+    OPP Engine                       OPP Spec                           OPP Engine
+       ▲ uses OPP Model                                                    ▲ uses OPP Model
+```
+
+1. **Describe.** A privacy model maps an organization's sources, datasets and fields to catalog
+   classes, adds its own confidential concepts, identifier formats and terms, and sets sharing
+   rules per destination.
+2. **Generate.** [OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine) builds a
+   draft model from real sources on the organization's own machines. People review and certify it.
+3. **Enforce.** Before an agent shares content, it asks: *"I am about to send this to an external
+   AI. Is it safe?"* It gets a verdict (`allow`, `generalize`, `pseudonymize`, `redact`, `review`
+   or `block`), the findings with their reasons, and a version that is safe to send.
+
+## The project
+
+Open Privacy Protocol has three parts, all under the Apache License 2.0.
 
 | Part | Repository | What it is |
 |---|---|---|
-| **Privet Spec** | `privet` (this repository) | The standard: specification, JSON Schemas, baseline catalog of 33 classes, industry presets, validator |
-| **Privet Kit** | [`privet-kit`](https://github.com/kannancet/privet-kit) | Connectors for databases, files, documents and web pages; the generator that writes an organization's privacy model; the query server agents call over MCP or HTTP |
-| **Privet Sense** | [`privet-sense`](https://github.com/kannancet/privet-sense) | The open-weight model that recognizes private values and confidential topics in any text, and its training pipeline |
+| **OPP Spec** | [`open-privacy-protocol`](https://github.com/kannancet/open-privacy-protocol) (this repository) | The standard: specification, JSON Schemas, baseline catalog, industry presets and a reference validator |
+| **OPP Engine** | [`open-privacy-protocol-engine`](https://github.com/kannancet/open-privacy-protocol-engine) | Connectors, the generator that writes a privacy model from any source, and the query engine agents call over MCP or HTTP |
+| **OPP Model** | [`open-privacy-protocol-model`](https://github.com/kannancet/open-privacy-protocol-model) | The open-weight model that recognizes private values and confidential topics in any text, and its training pipeline |
 
+## A privacy model at a glance
+
+```yaml
+opp: "0.1.0.dev0"
+name: acme-coaching
+organization: Acme Coaching (fictional)
+catalog: {name: baseline, version: "0.1.0"}
+
+sources:
+  - id: crm
+    type: database
+    datasets:
+      - name: public.coachees
+        fields:
+          - name: email
+            classes:
+              - {class: personal.email, confidence: 0.99, status: certified}
+
+concepts:                                   # the organization's own confidential topics
+  - id: org.coachee_notes
+    label: Coachee session notes
+    extends: confidential.people
+    sensitivity: restricted
+    cues: [coaching session, next session]
+
+identifiers:                                # its own ID formats
+  - {id: coachee_id, class: personal.record_identifier, pattern: "CE-[0-9]{6}"}
+
+rules:                                      # who may see what
+  overrides:
+    - {target: org.coachee_notes, destination: internal, action: pseudonymize}
 ```
- any source ──► Privet Kit generate ──► <org>.privet.yaml ──► Privet Kit serve ──► any agent
-                     ▲  uses Privet Sense      (Privet Spec)        ▲  uses Privet Sense     (MCP / HTTP)
-```
 
-## Privet Spec
+A complete, annotated example is in [`examples/`](examples/northwind-coaching.opp.yaml).
 
-- **Catalog** ([`catalog/baseline.catalog.yaml`](catalog/baseline.catalog.yaml)): personal data, the
-  GDPR special categories, credentials and business-confidential topics, each with a default
-  sensitivity and handling and references to GDPR, HIPAA, PCI DSS and the CCPA.
-- **Privacy model** ([example](examples/northwind-coaching.privet.yaml)): one organization's
-  representation: where its private data lives, its own confidential concepts, identifier formats
-  and terms, and its sharing rules.
-- **Presets** ([`presets/industries.preset.yaml`](presets/industries.preset.yaml)): starting points
-  for 15 industries, matched by NAICS 2022 code.
-- **Sharing rules**: a sensitivity × destination matrix (internal, partner, external AI, public)
-  that resolves to allow, generalize, pseudonymize, redact, review or block.
+## What is in this repository
 
-Specification: [`spec/spec.md`](spec/spec.md) · Architecture: [`docs/architecture.md`](docs/architecture.md)
+| Path | Contents |
+|---|---|
+| [`spec/spec.md`](spec/spec.md) | The specification (RFC 2119 language) |
+| [`schema/`](schema/) | JSON Schemas for the three document kinds: catalog, privacy model, presets |
+| [`catalog/baseline.catalog.yaml`](catalog/baseline.catalog.yaml) | 33 classes in 4 groups (personal, special-category, credentials, business-confidential), each referenced to GDPR, HIPAA, PCI DSS and the CCPA |
+| [`presets/industries.preset.yaml`](presets/industries.preset.yaml) | Starting points for 15 industries, matched by NAICS 2022 code |
+| [`examples/`](examples/) | Annotated example privacy models |
+| [`src/opp/`](src/opp/) | Reference implementation: loader, validator, rule resolution, `opp` CLI |
+| [`docs/architecture.md`](docs/architecture.md) | Architecture and design rules |
+| [`website/`](website/) | Source of [opp.getshadow.dev](https://opp.getshadow.dev/) |
+
+## Quick start
 
 ```bash
-pip install -e .
-privet validate examples/northwind-coaching.privet.yaml
-privet classes --group special
+pip install "open-privacy-protocol @ git+https://github.com/kannancet/open-privacy-protocol.git"
+
+opp validate examples/northwind-coaching.opp.yaml     # validate any OPP document
+opp classes --group special                          # browse the baseline catalog
 ```
 
 ```python
-import privet
-m = privet.Model("examples/northwind-coaching.privet.yaml")
-m.action("personal.email", "external_ai")      # 'pseudonymize'
-privet.preset_for_naics("622110")["id"]         # 'healthcare'
+import opp
+
+model = opp.Model("examples/northwind-coaching.opp.yaml")
+model.action("personal.email", "external_ai")        # 'pseudonymize'
+opp.strictest_action(["allow", "redact", "review"])  # 'review'
+opp.preset_for_naics("622110")["id"]                 # 'healthcare'
 ```
+
+## Design principles
+
+- **Nothing leaves the organization.** Generators read sample values only to classify them and
+  never write a value into a model, report or log.
+- **The standard does not depend on the tools.** Any vendor can produce or consume a privacy model.
+- **Explainable.** Every classification carries its evidence and a status, `proposed` or `certified`.
+- **Stricter wins.** When several entries apply, the strictest sensitivity and action apply. A
+  model can tighten the baseline catalog, never loosen it.
+- **Interoperable.** A privacy model can point at the fields of an Apache Ossie semantic model, or
+  travel inside an Ossie document as an extension.
 
 ## Relation to Apache Ossie
 
-Ossie standardizes what data means (datasets, fields, metrics); Privet standardizes what in it is
-private. A privacy model can point at the fields of an Ossie semantic model, or travel inside an
-Ossie document as a non-portable extension (spec section 6).
+Ossie standardizes what data *means* (datasets, fields, metrics). OPP standardizes what in it is
+*private*. The two are complementary: organizations that already maintain Ossie models add privacy
+on top instead of describing their data twice ([spec section 6](spec/spec.md#6-ossie-interoperability)).
 
-## Status
+## Status and roadmap
 
-Draft `0.1.0.dev0`. Documents and schemas may change before 0.1.0.
+OPP is a **draft** (`0.1.0.dev0`); documents and schemas may change before `0.1.0`.
+
+- [x] Specification, schemas, baseline catalog and industry presets
+- [x] Reference validator and rule resolution (Python)
+- [x] Generator and query engine with MCP and HTTP servers ([OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine))
+- [ ] OPP Model v1 release ([OPP Model](https://github.com/kannancet/open-privacy-protocol-model))
+- [ ] Conformance test suite for third-party generators and engines
+- [ ] `0.1.0` with a public comment period
+- [ ] Proposal to the Apache Software Foundation Incubator
+
+## Community
+
+OPP is developed in the open and welcomes contributions to the specification, catalog, presets and
+tooling. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started, propose spec changes through an
+issue first, and report security problems privately as described in [SECURITY.md](SECURITY.md).
+This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE) for attributions.
+
+OPP is intended for proposal to the Apache Software Foundation Incubator. It is not an Apache
+Software Foundation project, and nothing here is endorsed by the ASF.
