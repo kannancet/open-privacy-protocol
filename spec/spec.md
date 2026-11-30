@@ -166,14 +166,14 @@ A `locator` MUST NOT contain a password, token or key.
 
 ### 4.2 Dataset
 
-A table, a file, a document or a page.
+A table, a collection, a file, a document or a page.
 
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `name` | string | yes | `crm.customers`, `exports/orders.csv`, `Employee handbook` |
-| `type` | `table`, `file`, `document`, `page` | yes | |
+| `type` | `table`, `collection`, `file`, `document`, `page` | yes | `collection` is a set of documents in a document or key-value store: a MongoDB or Firestore collection, an Elasticsearch index, a DynamoDB table |
 | `description` | string | no | |
-| `fields` | list of Field | no | Columns or keys; for tables and structured files |
+| `fields` | list of Field | no | Columns or keys; for tables, collections and structured files |
 | `topics` | list of Classification | no | `topic` classes found in the content; for documents and pages |
 | `sensitivity` | Sensitivity | no | Overrides the level computed from fields and topics |
 
@@ -183,13 +183,18 @@ A dataset's computed sensitivity is the strictest of its fields' and topics' sen
 
 | Field | Type | Required | Description |
 |---|---|---|---|
-| `name` | string | yes | Column name or JSON path |
+| `name` | string | yes | Column name, or for nested data a field path (below) |
 | `datatype` | string | no | As reported by the source |
 | `classes` | list of Classification | no | Empty means nothing private was found |
 | `sensitivity` | Sensitivity | no | Overrides the strictest of its classes |
 | `handling` | Handling | no | Overrides the strictest of its classes |
 | `identifier` | string | no | The id of an Identifier this field holds |
 | `ossie_field` | string | no | `dataset.field` in the referenced Ossie model |
+
+Field paths for nested data (collections and JSON files): keys joined with `.`, and `[]` after a key
+whose value is a list, so every element is covered. Examples: `email`, `address.city`,
+`orders[].card.last4`, `contacts[].phone`. A path names the field wherever it occurs in the dataset's
+documents; documents that lack it are allowed.
 
 ### 4.4 Classification
 
