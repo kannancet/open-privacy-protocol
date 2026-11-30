@@ -7,6 +7,7 @@ set -eu
 HOST="${1:?usage: deploy.sh user@host}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 cd "$HERE/../.."
+rm -rf website/__pycache__   # hooks must run from source, never a stale cache
 NO_MKDOCS_2_WARNING=1 mkdocs build --strict -f website/mkdocs.yml
 ssh "$HOST" 'mkdir -p /opt/opp/site.new /opt/opp/conf'
 rsync -a --delete website/site/ "$HOST:/opt/opp/site.new/"
