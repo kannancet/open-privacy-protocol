@@ -42,7 +42,6 @@ theme:
     - navigation.top
     - navigation.footer
     - navigation.indexes
-    - navigation.instant
     - toc.follow
     - content.code.copy
     - content.tabs.link
