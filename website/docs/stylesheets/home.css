@@ -246,3 +246,32 @@
 .opp-uc-lead { font-size: 1.02rem !important; line-height: 1.55 !important; color: var(--md-default-fg-color) !important; font-weight: 450; letter-spacing: -.01em; margin-top: -.4rem !important; }
 .md-typeset .grid.cards > ul > li { border-radius: 12px; transition: border-color .2s, box-shadow .2s, transform .2s; }
 .md-typeset .grid.cards > ul > li:hover { border-color: color-mix(in srgb, #8964F4 55%, transparent); transform: translateY(-2px); }
+
+/* ---------- Vision and mission band (home) ---------- */
+.opp-vmband { background: #0B1025; color: #F5F7FF; padding: 4.4rem 0; border-top: 1px solid rgba(245, 247, 255, .06); }
+.opp-vmband__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.opp-vmband .opp-kicker { color: #B9A6FF; }
+.opp-vmband__title { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 720; letter-spacing: -.03em; line-height: 1.18; margin: 0 0 .8rem; color: #FFFFFF; }
+.opp-vmband p:not(.opp-kicker) { color: rgba(245, 247, 255, .7); font-size: .85rem; line-height: 1.7; margin: 0; }
+.opp-vmband__more { grid-column: 1 / -1; justify-self: center; font-size: .78rem; font-weight: 600; color: #C9BBFF !important; border-bottom: 1px solid rgba(201, 187, 255, .4); padding-bottom: .15rem; }
+@media (max-width: 60em) { .opp-vmband__grid { grid-template-columns: 1fr; gap: 2rem; } }
+
+/* ---------- About page ---------- */
+.opp-about { max-width: 46rem; margin: 0 auto; }
+.opp-vm { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2rem 0 1rem; }
+.opp-vm__card { border: 1px solid var(--opp-border); border-radius: 16px; padding: 1.4rem 1.5rem; background: var(--opp-surface); position: relative; overflow: hidden; }
+.opp-vm__card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, #5689F5, #8964F4); }
+.opp-vm__label { font-size: .58rem; font-weight: 650; letter-spacing: .18em; text-transform: uppercase; color: var(--md-typeset-a-color); }
+.md-typeset .opp-vm__card h3 { margin: .4rem 0 .6rem; font-size: 1.02rem; }
+.md-typeset .opp-vm__card p { font-size: .76rem; margin: 0; }
+.opp-founder { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.6rem; align-items: start; border: 1px solid var(--opp-border); border-radius: 18px; padding: 1.6rem; background: var(--opp-surface); }
+.opp-founder__photo { width: 7.5rem; height: 7.5rem; border-radius: 50%; display: grid; place-items: center; font-size: 2rem; font-weight: 720; letter-spacing: -.02em; color: #FFFFFF;
+  background: linear-gradient(135deg, #8964F4, #5689F5); object-fit: cover; }
+img.opp-founder__photo { background: none; }
+.md-typeset .opp-founder h3 { margin: 0; font-size: 1.15rem; }
+.opp-founder__role { margin: .2rem 0 1rem !important; font-size: .7rem !important; color: var(--opp-muted) !important; }
+.md-typeset .opp-founder p { font-size: .78rem; }
+.opp-founder__links { display: flex; gap: .6rem; margin-top: 1rem !important; }
+.opp-founder__links a { font-size: .7rem; font-weight: 600; padding: .35rem .8rem; border: 1px solid var(--opp-border); border-radius: 8px; }
+.opp-founder__links a:hover { border-color: #8964F4; }
+@media (max-width: 44.984375em) { .opp-vm, .opp-founder { grid-template-columns: 1fr; } }
