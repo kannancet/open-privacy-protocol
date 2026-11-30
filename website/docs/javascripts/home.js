@@ -145,6 +145,17 @@
   var mt = root.querySelector(".opp-matrix");
   if (mt) mt.addEventListener("mouseleave", function () { root.querySelectorAll(".opp-matrix td").forEach(function (x) { x.classList.remove("is-dim"); }); });
 
+  /* ---------- Code tabs ---------- */
+  root.querySelectorAll(".opp-tabs").forEach(function (box) {
+    var btns = box.querySelectorAll("[data-tab]"), panes = box.querySelectorAll("[data-pane]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+        panes.forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== b.getAttribute("data-tab"); });
+      });
+    });
+  });
+
   /* ---------- Quiet node field behind the hero and CTA ---------- */
   root.querySelectorAll(".opp-hero__field").forEach(function (cv) {
     var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W, H, pts = [], raf, visible = true;

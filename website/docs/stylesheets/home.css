@@ -305,3 +305,33 @@ img.opp-founder__photo { background: none; }
 @media (max-width: 60em) { .opp-explain__grid { grid-template-columns: 1fr; } }
 /* See it work now follows How it works */
 .opp-hero#how-opp-works { padding-top: 5rem; }
+
+/* ---------- Where it fits ---------- */
+.opp-fit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.4rem; }
+.opp-fit__card { display: flex; flex-direction: column; padding: 1.4rem; border: 1px solid var(--opp-border); border-radius: 16px; background: var(--opp-surface); }
+.opp-fit__where { margin: 0 0 .5rem !important; font-size: .56rem !important; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--md-typeset-a-color) !important; }
+.opp-fit__card h3 { margin: 0 0 .6rem; font-size: .9rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; color: var(--md-default-fg-color); }
+.opp-fit__card p { margin: 0 0 1rem; font-size: .74rem; line-height: 1.6; }
+.opp-fit__card code { font-size: .66rem; }
+.opp-fit__use { margin-top: auto; font-size: .62rem; color: var(--opp-muted); border-top: 1px dashed var(--opp-border); padding-top: .7rem; }
+
+/* ---------- Quick start ---------- */
+.opp-steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.4rem 0 1.4rem; }
+.opp-steps3__item { padding: 1.3rem 1.3rem 1rem; border: 1px solid var(--opp-border); border-radius: 16px; background: var(--opp-surface); }
+.opp-steps3__item > span { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 7px; font-size: .72rem; font-weight: 700; color: #FFFFFF; background: #8964F4; }
+.opp-steps3__item h3 { margin: .7rem 0 .6rem; font-size: .9rem; font-weight: 700; color: var(--md-default-fg-color); }
+.opp-steps3__item pre, .opp-tabs pre { margin: 0 0 .6rem; padding: .8rem .9rem; border-radius: 10px; background: #0B1025; overflow-x: auto; }
+.opp-steps3__item pre code, .opp-tabs pre code { font-family: var(--md-code-font-family); font-size: .62rem; line-height: 1.7; color: rgba(245, 247, 255, .86); background: none; padding: 0; white-space: pre; }
+.opp-steps3__item p { margin: 0; font-size: .7rem; }
+.opp-steps3__item p code { font-size: .64rem; }
+.opp-tabs { border: 1px solid var(--opp-border); border-radius: 16px; overflow: hidden; background: #0B1025; }
+.opp-tabs__bar { display: flex; gap: .2rem; padding: .5rem; border-bottom: 1px solid rgba(245, 247, 255, .08); background: #0E1430; }
+.opp-tabs__bar button { font: inherit; font-size: .7rem; font-weight: 600; padding: .4rem .85rem; border-radius: 8px; border: 0; cursor: pointer; background: transparent; color: rgba(245, 247, 255, .6); }
+.opp-tabs__bar button:hover { color: #FFFFFF; }
+.opp-tabs__bar button[aria-selected="true"] { background: rgba(137, 100, 244, .22); color: #FFFFFF; }
+.opp-tabs pre { margin: 0; border-radius: 0; padding: 1.1rem 1.3rem; }
+.opp-tabs pre code { font-size: .68rem; }
+.opp-quick__more { margin-top: 1.4rem !important; font-size: .76rem !important; }
+.opp-quick__more a { font-weight: 600; }
+@media (max-width: 60em) { .opp-fit { grid-template-columns: repeat(2, 1fr); } .opp-steps3 { grid-template-columns: 1fr; } }
+@media (max-width: 44.984375em) { .opp-fit { grid-template-columns: 1fr; } }

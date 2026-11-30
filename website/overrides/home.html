@@ -158,6 +158,113 @@
     </div>
   </section>
 
+  <!-- ============ Where it fits ============ -->
+  <section class="opp-section opp-section--tint">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">Where it fits</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Add one check wherever data leaves your system</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP sits between your data and anything that might share it. Pick the place that matches your architecture; the privacy model is the same everywhere.</p>
+      <div class="opp-fit">
+        <div class="opp-fit__card opp-reveal" data-delay="1">
+          <p class="opp-fit__where">AI agents and assistants</p>
+          <h3>Give the agent a <code>check</code> tool</h3>
+          <p>Run OPP Engine as an MCP server. The agent calls <code>check</code> before it emails, posts or sends a prompt, and uses the safe version it gets back.</p>
+          <span class="opp-fit__use">Claude, Cursor, any MCP client &middot; custom agents</span>
+        </div>
+        <div class="opp-fit__card opp-reveal" data-delay="2">
+          <p class="opp-fit__where">LLM gateway or proxy</p>
+          <h3>Check every prompt before it leaves</h3>
+          <p>Your gateway calls <code>POST /v1/check</code> with destination <code>external_ai</code>, forwards the pseudonymized text, and blocks restricted content.</p>
+          <span class="opp-fit__use">AI gateways &middot; internal LLM APIs &middot; private vs cloud routing</span>
+        </div>
+        <div class="opp-fit__card opp-reveal" data-delay="3">
+          <p class="opp-fit__where">RAG and data pipelines</p>
+          <h3>Label data before it is indexed</h3>
+          <p>Classify documents and fields while you ingest them, store the OPP classes with each chunk, and filter retrieved chunks by who the answer is for.</p>
+          <span class="opp-fit__use">Vector stores &middot; ETL jobs &middot; data catalogs</span>
+        </div>
+        <div class="opp-fit__card opp-reveal" data-delay="4">
+          <p class="opp-fit__where">CI and governance</p>
+          <h3>Treat privacy as code</h3>
+          <p>Keep <code>acme.opp.yaml</code> in git, review changes in pull requests, and run <code>opp validate</code> in CI so every tool reads a correct model.</p>
+          <span class="opp-fit__use">GitHub Actions &middot; audits &middot; GDPR, HIPAA, PCI DSS evidence</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Quick start ============ -->
+  <section class="opp-section">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">Quick start</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From zero to a protected agent in three steps</h2>
+      <div class="opp-steps3">
+        <div class="opp-steps3__item opp-reveal" data-delay="1">
+          <span>1</span>
+          <h3>Install the engine</h3>
+          <pre><code>pip install open-privacy-protocol-engine</code></pre>
+          <p>Runs on your machine or server. Nothing is sent anywhere.</p>
+        </div>
+        <div class="opp-steps3__item opp-reveal" data-delay="2">
+          <span>2</span>
+          <h3>Generate your privacy model</h3>
+          <pre><code>opp-engine generate postgresql://ro@db/crm ./docs \
+  --name acme --industry 541511 \
+  -o acme.opp.yaml --report review.md</code></pre>
+          <p>Review <code>review.md</code>, certify entries, commit the file.</p>
+        </div>
+        <div class="opp-steps3__item opp-reveal" data-delay="3">
+          <span>3</span>
+          <h3>Serve it to your agents</h3>
+          <pre><code>opp-engine serve acme.opp.yaml --mcp
+opp-engine serve acme.opp.yaml --http 127.0.0.1:8765</code></pre>
+          <p>Then call <code>check</code> from your code, as below.</p>
+        </div>
+      </div>
+      <div class="opp-tabs opp-reveal" data-delay="2">
+        <div class="opp-tabs__bar" role="tablist" aria-label="Call OPP from your code"><button type="button" role="tab" data-tab="python" aria-selected="true">Python</button><button type="button" role="tab" data-tab="ts">TypeScript</button><button type="button" role="tab" data-tab="mcp">MCP agent</button><button type="button" role="tab" data-tab="http">HTTP</button></div>
+        <pre role="tabpanel" data-pane="python"><code>pip install open-privacy-protocol
+
+from opp.client import EngineClient
+
+engine = EngineClient("http://127.0.0.1:8765", token="change-me")
+r = engine.check("Email jane.doe@example.com about CE-204817",
+                 destination="external_ai")
+
+if r["verdict"] in ("block", "review"):
+    raise PermissionError(r["summary"])
+send_to_llm(r["safe_content"] or text)</code></pre><pre role="tabpanel" data-pane="ts" hidden><code>npm install open-privacy-protocol
+
+import { EngineClient } from "open-privacy-protocol";
+
+const engine = new EngineClient("http://127.0.0.1:8765", { token: "change-me" });
+const r = await engine.check("Email jane.doe@example.com about CE-204817", "external_ai");
+
+if (r.verdict === "block" || r.verdict === "review") throw new Error(r.summary);
+await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-pane="mcp" hidden><code>// claude_desktop_config.json, .cursor/mcp.json or any MCP client
+{
+  "mcpServers": {
+    "opp": {
+      "command": "opp-engine",
+      "args": ["serve", "/path/to/acme.opp.yaml", "--mcp"]
+    }
+  }
+}
+
+// Tell the agent: before sending data outside the system it came from,
+// call `check` and send `safe_content` instead of the original.</code></pre><pre role="tabpanel" data-pane="http" hidden><code>curl -s http://127.0.0.1:8765/v1/check \
+  -H "Authorization: Bearer change-me" \
+  -H "content-type: application/json" \
+  -d '{"content": "Email jane.doe@example.com about CE-204817",
+       "destination": "external_ai"}'
+
+# {"verdict": "pseudonymize",
+#  "safe_content": "Email &lt;EMAIL_1&gt; about &lt;RECORD_IDENTIFIER_1&gt;", ...}</code></pre>
+      </div>
+      <p class="opp-center opp-quick__more opp-reveal"><a href="{{ 'get-started/' | url }}">Full getting-started guide &rarr;</a> &nbsp;&middot;&nbsp; <a href="{{ 'engine/agents/' | url }}">Connecting agents &rarr;</a> &nbsp;&middot;&nbsp; <a href="{{ 'schemas/' | url }}">JSON Schemas &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ============ Second section: the live check ============ -->
   <section class="opp-hero" id="how-opp-works">
     <canvas class="opp-hero__field" aria-hidden="true"></canvas>
@@ -202,16 +309,6 @@
         <div><dt data-count="4">4</dt><dd>destinations</dd></div>
         <div><dt data-count="6">6</dt><dd>actions, one verdict</dd></div>
       </dl>
-    </div>
-  </section>
-
-  <!-- ============ Logos strip: the three parts ============ -->
-  <section class="opp-band">
-    <div class="opp-wrap opp-band__inner">
-      <span>One project, three repositories</span>
-      <a href="https://github.com/kannancet/open-privacy-protocol"><b>open-privacy-protocol</b> Spec</a>
-      <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>open-privacy-protocol-engine</b> Engine</a>
-      <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>open-privacy-protocol-model</b> Model</a>
     </div>
   </section>
 
@@ -292,6 +389,18 @@
           <p class="opp-scale__cap">least protective &rarr; most protective</p>
         </aside>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ Logos strip: the three parts ============ -->
+  <section class="opp-band">
+    <div class="opp-wrap opp-band__inner">
+      <span>Repositories and packages</span>
+      <a href="https://github.com/kannancet/open-privacy-protocol"><b>open-privacy-protocol</b> Spec</a>
+      <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>open-privacy-protocol-engine</b> Engine</a>
+      <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>open-privacy-protocol-model</b> Model</a>
+      <a href="https://github.com/kannancet/opp-python"><b>opp-python</b> pip</a>
+      <a href="https://github.com/kannancet/opp-js"><b>opp-js</b> npm</a>
     </div>
   </section>
 
