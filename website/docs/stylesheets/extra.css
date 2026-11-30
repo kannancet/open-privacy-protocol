@@ -200,3 +200,6 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 .opp-footer li { margin: 0 0 .5rem; }
 @media screen and (max-width: 76.234375em) { .opp-footer__grid { grid-template-columns: repeat(3, 1fr); } .opp-footer__brand { grid-column: 1 / -1; } }
 @media screen and (max-width: 44.984375em) { .opp-footer__grid { grid-template-columns: repeat(2, 1fr); } }
+/* Class ids in tables stay on one line (Material lets code break anywhere). */
+.md-typeset td code { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
+.md-typeset table:not([class]) td:first-child { min-width: 11rem; }
