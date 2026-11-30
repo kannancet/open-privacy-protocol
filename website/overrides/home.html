@@ -127,7 +127,7 @@
           <h3>OPP Engine</h3>
           <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"Is this safe to send there?"</i></p>
           <p class="opp-explain__why"><b>Think of it as</b> a privacy checkpoint every agent passes before it shares.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install open-privacy-protocol-engine</code>, run <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp]"</code>, run <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
           <a href="{{ 'engine/' | url }}">Explore the engine &rarr;</a>
         </article>
 
@@ -287,16 +287,16 @@
         <div class="opp-steps3__item opp-reveal" data-delay="1">
           <span>1</span>
           <h3>Install the engine</h3>
-          <pre><code>pip install open-privacy-protocol-engine</code></pre>
+          <pre><code>pip install "open-privacy-protocol-engine[server,mcp]"</code></pre>
           <p>Runs on your machine or server. Nothing is sent anywhere.</p>
         </div>
         <div class="opp-steps3__item opp-reveal" data-delay="2">
           <span>2</span>
           <h3>Generate your privacy model</h3>
-          <pre><code>opp-engine generate postgresql://ro@db/crm ./docs \
-  --name acme --industry 541511 \
+          <pre><code>opp-engine generate postgresql://localhost/crm ./docs \
+  --name acme --org "Acme" \
   -o acme.opp.yaml --report review.md</code></pre>
-          <p>Review <code>review.md</code>, certify entries, commit the file.</p>
+          <p>Review <code>review.md</code>, mark entries <code>certified</code>, then <code>opp validate</code> and commit.</p>
         </div>
         <div class="opp-steps3__item opp-reveal" data-delay="3">
           <span>3</span>

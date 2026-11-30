@@ -8,6 +8,14 @@ GH = "https://github.com/kannancet/open-privacy-protocol"
 ENGINE = "https://github.com/kannancet/open-privacy-protocol-engine"
 MODEL = "https://github.com/kannancet/open-privacy-protocol-model"
 
+def _catalog_count():
+    import re as _re
+    text = (Path(__file__).resolve().parent.parent / "catalog" / "baseline.catalog.yaml").read_text()
+    return len(_re.findall(r"^  - id: ", text.split("\nclasses:\n", 1)[1], flags=_re.M))
+
+
+CATALOG_COUNT = _catalog_count()
+
 PAGES = {}
 
 PAGES["index.md"] = """---
@@ -19,70 +27,100 @@ hide: [navigation, toc, footer]
 
 PAGES["get-started/index.md"] = f"""---
 title: Get started
+description: "Install OPP Engine, generate a privacy model from your own data, and let AI agents check content before they share it, in about ten minutes."
 ---
 
 # Get started
 
-Open Privacy Protocol (OPP) gives an organization one machine-readable description of what it treats
-as private or confidential. This page takes you from nothing to a validated privacy model and a
-first `check` in a few minutes.
+In about ten minutes you will install OPP Engine, generate a privacy model from your own data, and see an agent
+get a verdict before it shares something. Everything runs on your machine; no data leaves it.
 
-## 1. Install the reference tools
+**You need:** Python 3.10 or newer, and a database, a folder of files or a few documents to point at.
+No data of your own yet? Step 2 shows how to try it on sample data.
 
-The specification ships with a small Python package: a loader, a validator and rule resolution.
-
-```bash
-pip install open-privacy-protocol        # Python
-npm install open-privacy-protocol        # JavaScript and TypeScript
-opp --help
-```
-
-## 2. Validate the example model
+## 1. Install the engine
 
 ```bash
-git clone {GH}.git
-cd open-privacy-protocol
-opp validate examples/northwind-coaching.opp.yaml
-opp classes --group special
+pip install "open-privacy-protocol-engine[server,mcp]"
+opp-engine --version
 ```
 
-## 3. Ask what a model allows
+This also installs the `opp` package and its command-line validator. For other data sources add extras:
+`[postgres]`, `[mysql]`, `[mongodb]`, `[documents]` (PDF, Word), `[parquet]`. See
+[Connecting data sources](../engine/data-sources.md).
 
-```python
-import opp
+## 2. Generate your privacy model
 
-model = opp.Model("examples/northwind-coaching.opp.yaml")
-model.action("personal.email", "external_ai")         # 'pseudonymize'
-model.action("org.coachee_notes", "internal")         # 'pseudonymize' (an override)
-opp.strictest_action(["allow", "redact", "review"])   # 'review'
-```
-
-## 4. Generate a model from your own data
-
-[OPP Engine](../engine/index.md) connects to databases, files, documents and web pages, and writes a
-draft privacy model for people to review. Everything runs on your machines.
+Point the engine at one or more sources. It samples values in memory, classifies every field and document
+against the {CATALOG_COUNT}-class catalog, and writes two files:
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents]"
-opp-engine generate postgresql://readonly@db/crm ./exports --name acme --org "Acme" \\
-    -o acme.opp.yaml --report review.md
+opp-engine generate postgresql://readonly@localhost/crm ./exports \\
+    --name acme --org "Acme" -o acme.opp.yaml --report review.md
 ```
 
-## 5. Let agents check before they share
+- `acme.opp.yaml` is your privacy model. No data value is ever written into it.
+- `review.md` lists what was found, with evidence, for a person to check.
+
+No data at hand? Download the [example model]({GH}/blob/main/examples/northwind-coaching.opp.yaml) and use it in the next steps.
+
+## 3. Review and validate
+
+Open `review.md`, correct anything wrong in `acme.opp.yaml`, and mark entries you agree with `certified`.
+Then add what only your company knows, for example that revenue is restricted or what your client IDs look like
+([Customize for your company](customize.md)). Check the file:
+
+```bash
+opp validate acme.opp.yaml
+```
+
+## 4. Check content before it is shared
 
 ```bash
 opp-engine check acme.opp.yaml --dest external_ai "Email jane@example.com about CU-123456"
-opp-engine serve acme.opp.yaml --mcp
 ```
+
+You get a verdict (`allow`, `generalize`, `pseudonymize`, `redact`, `review` or `block`), every finding with
+its reason, and a safe version of the text to send instead.
+
+## 5. Connect your agents
+
+```bash
+opp-engine serve acme.opp.yaml --mcp                         # Claude, Cursor and any MCP client
+opp-engine serve acme.opp.yaml --http 127.0.0.1:8765         # REST API for your own code
+```
+
+Call it from your code with the SDKs:
+
+=== "Python"
+
+    ```python
+    # pip install open-privacy-protocol
+    from opp.client import EngineClient
+
+    r = EngineClient("http://127.0.0.1:8765").check(text, destination="external_ai")
+    if r["verdict"] not in ("block", "review"):
+        send(r["safe_content"])
+    ```
+
+=== "TypeScript"
+
+    ```ts
+    // npm install open-privacy-protocol
+    import {{ EngineClient }} from "open-privacy-protocol";
+
+    const r = await new EngineClient("http://127.0.0.1:8765").check(text, "external_ai");
+    if (r.verdict !== "block" && r.verdict !== "review") await send(r.safe_content);
+    ```
 
 ## Next steps
 
 <div class="grid cards" markdown>
 
-- **[Core concepts](concepts.md)**: documents, classes, sensitivity, handling and destinations.
-- **[Your first privacy model](first-model.md)**: write one by hand, section by section.
-- **[Specification](../spec/index.md)**: the normative text.
-- **[Connecting agents](../engine/agents.md)**: MCP tools and the REST API.
+- **[Core concepts](concepts.md)**: classes, sensitivity, handling, destinations and rules.
+- **[Customize for your company](customize.md)**: your own confidential data, field names and ID formats.
+- **[Connecting agents](../engine/agents.md)**: MCP tools, the REST API and agent instructions.
+- **[Specification](../spec/index.md)**: the normative text, for tool builders.
 
 </div>
 """
