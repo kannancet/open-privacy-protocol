@@ -192,9 +192,10 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 .opp-menu li { margin: 0; }
 .opp-menu a { display: block; padding: .45rem .65rem; border-radius: 8px; font-size: .68rem; white-space: nowrap; color: rgba(245, 247, 255, .78) !important; }
 .opp-menu a:hover, .opp-menu a.is-active { background: rgba(137, 100, 244, .16); color: #FFFFFF !important; }
-.opp-menu--wide { display: grid; grid-template-columns: 14rem 26rem; gap: .4rem 1rem; padding: .9rem; }
+.opp-menu--wide { display: grid; grid-template-columns: repeat(2, max-content); gap: .4rem 1.2rem; padding: .9rem; max-width: calc(100vw - 2rem); }
 .opp-menu__label { margin: .1rem .65rem .4rem; font-size: .54rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: #9DB9FF; }
-.opp-menu__cols { display: grid; grid-template-columns: 1fr 1fr; }
+.opp-menu__cols { columns: 2; column-gap: .3rem; }
+.opp-menu__cols li { break-inside: avoid; }
 .opp-menu__all { grid-column: 1 / -1; border-top: 1px solid rgba(245, 247, 255, .08); border-radius: 0 0 8px 8px; margin-top: .3rem; padding-top: .7rem !important; color: #B9A6FF !important; font-weight: 600; }
 .opp-footer__grid { grid-template-columns: 1.4fr repeat(7, 1fr); gap: 1.2rem; }
 .opp-footer li { margin: 0 0 .5rem; }
@@ -216,3 +217,12 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 .opp-law em { font-style: normal; font-size: .6rem; color: #B9A6FF; }
 .opp-indwall { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); margin: 1rem 0 1.6rem; }
 .opp-ind span { font-size: .62rem; line-height: 1.45; color: var(--md-default-fg-color--light); }
+
+/* Wide menus on the right half of the header open toward the left, so they stay on screen. */
+.opp-header__links > li:nth-last-child(-n+3) > .opp-menu--wide { left: auto; right: -.4rem; }
+
+/* Tab labels scroll sideways on narrow screens instead of widening the page. */
+.md-typeset .tabbed-labels { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.md-typeset .tabbed-labels::-webkit-scrollbar { display: none; }
+.md-typeset__scrollwrap { max-width: 100%; overflow-x: auto; }
+.md-typeset__table { max-width: 100%; }

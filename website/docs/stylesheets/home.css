@@ -752,3 +752,5 @@ img.opp-founder__photo { background: none; }
 @media (prefers-reduced-motion: reduce) { .h-trace__link i::after { animation: none !important; } }
 @media (max-width: 60em) { .h-map { grid-template-columns: 1fr; } }
 .h-now span { display: block; text-wrap: balance; }
+.opp-explain__grid > *, .opp-explain__card { min-width: 0; }
+.opp-explain__card code { overflow-wrap: anywhere; word-break: break-word; white-space: normal; }
