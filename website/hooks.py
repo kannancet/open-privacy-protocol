@@ -81,11 +81,22 @@ def _catalog() -> None:
 
 def _presets() -> None:
     doc = yaml.safe_load((REPO / "presets" / "industries.preset.yaml").read_text())
-    out = ["---\ntitle: Industry presets\n---\n\n", GENERATED_NOTE.format(src="presets/industries.preset.yaml"),
-           "# Industry presets\n\n",
-           f"Presets give a generator a starting point by industry: the classes an organization in that industry "
-           f"usually holds. There are **{len(doc['presets'])} presets**, matched by NAICS 2022 code prefix "
-           "(the longest matching prefix wins). A preset only proposes; it never lowers a class's sensitivity.\n\n",
+    inds = _industries()
+    cards = ['<div class="opp-indwall" markdown="0">\n']
+    for i in inds:
+        ex = " · ".join(i["examples"])
+        cards.append(f'<a class="opp-ind" href="#{i["anchor"]}"><b>{i["label"]}</b><span>{ex}</span></a>\n')
+    cards.append("</div>\n\n")
+    out = ["---\ntitle: Industries supported\ndescription: \"Open Privacy Protocol industry presets: healthcare, finance, legal, HR, software, manufacturing, energy, government, retail, telecom, education, logistics, real estate and natural resources.\"\n---\n\n",
+           GENERATED_NOTE.format(src="presets/industries.preset.yaml"),
+           "# Industries supported\n\n",
+           f"OPP knows what organizations in **{len(doc['presets'])} industries** usually hold. Pass your industry to OPP Engine "
+           "(`--industry healthcare`, or a NAICS code such as `--industry 622110`) and it checks for the data that industry "
+           "typically keeps, tells you what it did not find, and suggests the identifier formats to add.\n\n",
+           "".join(cards),
+           "A preset only proposes; it never lowers the protection the [catalog](catalog.md) gives a kind of data. Each preset "
+           "lists the classes it focuses on, and the [compliance page](compliance.md) shows the laws behind each class.\n\n",
+           "Presets are matched by NAICS 2022 code prefix (the longest matching prefix wins).\n\n",
            f"Source: [`presets/industries.preset.yaml`]({GITHUB}presets/industries.preset.yaml)\n\n"]
     for p in doc["presets"]:
         out.append(f"## {p['label']}\n\n")
@@ -108,23 +119,105 @@ def _data_sources() -> None:
                "---\ntitle: Connecting data sources\ndescription: \"Connect OPP Engine to PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, BigQuery, MongoDB, files and web pages to generate a privacy model.\"\n---\n\n" + text)
 
 
+# Short names and regions of the catalog's references, for the home page and the compliance page.
+# (short name, region, area). Areas: standards, europe, americas, apac.
+LAWS = {
+    "soc2": ("SOC 2", "Global", "standards"), "iso_27001": ("ISO/IEC 27001", "Global", "standards"),
+    "pci_dss": ("PCI DSS", "Global", "standards"), "nist_800_122": ("NIST SP 800-122", "United States", "standards"),
+    "gdpr": ("GDPR", "European Union", "europe"), "uk_gdpr": ("UK GDPR", "United Kingdom", "europe"),
+    "fadp": ("FADP", "Switzerland", "europe"), "eprivacy": ("ePrivacy", "European Union", "europe"),
+    "eu_trade_secrets": ("Trade Secrets Directive", "European Union", "europe"), "mar": ("MAR", "European Union", "europe"),
+    "hipaa": ("HIPAA", "United States", "americas"), "ccpa": ("CCPA / CPRA", "California", "americas"),
+    "glba": ("GLBA", "United States", "americas"), "fcra": ("FCRA", "United States", "americas"),
+    "coppa": ("COPPA", "United States", "americas"), "ferpa": ("FERPA", "United States", "americas"),
+    "bipa": ("BIPA", "Illinois", "americas"), "vcdpa": ("VCDPA", "Virginia", "americas"),
+    "cpa_co": ("CPA", "Colorado", "americas"), "itar": ("ITAR", "United States", "americas"),
+    "ear": ("EAR", "United States", "americas"), "cui": ("CUI", "United States", "americas"),
+    "pipeda": ("PIPEDA", "Canada", "americas"), "lgpd": ("LGPD", "Brazil", "americas"),
+    "pipl": ("PIPL", "China", "apac"), "appi": ("APPI", "Japan", "apac"), "dpdp": ("DPDP Act", "India", "apac"),
+    "pdpa_sg": ("PDPA", "Singapore", "apac"), "au_privacy": ("Privacy Act", "Australia", "apac"),
+    "popia": ("POPIA", "South Africa", "apac"),
+}
+AREAS = [("standards", "Security standards"), ("europe", "Europe"), ("americas", "Americas"),
+         ("apac", "Asia-Pacific and Africa")]
+US_STATES = {"California", "Illinois", "Virginia", "Colorado"}
+
+
+def _laws(cat) -> list:
+    """Each reference with its short name, region and how many classes and provisions cite it."""
+    out = []
+    for r in cat["references"]:
+        refs = [(c["id"], x.get("item")) for c in cat["classes"] for x in c.get("refs", []) if x["source"] == r["id"]]
+        short, region, area = LAWS.get(r["id"], (r["id"].upper(), "", "standards"))
+        out.append({"id": r["id"], "short": short, "region": region, "area": area, "title": r["title"],
+                    "url": r.get("url", ""), "classes": len({c for c, _ in refs}),
+                    "clauses": len({i for _, i in refs}), "anchor": r["id"].replace("_", "-")})
+    out.sort(key=lambda x: -x["classes"])
+    return out
+
+
+def _industries() -> list:
+    doc = yaml.safe_load((REPO / "presets" / "industries.preset.yaml").read_text())
+    names = {"generic": "Every business", "hr": "HR, coaching and staffing", "software_ip": "Software and tech",
+             "energy_utilities": "Energy and utilities", "government_public": "Government",
+             "retail_consumer": "Retail and consumer", "telecom_media": "Telecom and media",
+             "transport_logistics": "Transport and logistics", "real_estate_construction": "Real estate and construction",
+             "natural_resources": "Agriculture, mining and energy resources"}
+    return [{"id": p["id"], "label": names.get(p["id"], p["label"]), "about": p["description"],
+             "anchor": re.sub(r"[^a-z0-9]+", "-", p["label"].lower()).strip("-"),
+             "examples": [x.split(" (")[0] for x in p.get("typical_identifiers", [])[:3]],
+             "classes": len(p.get("focus_classes", []))} for p in doc["presets"]]
+
+
 def _compliance() -> None:
     cat = yaml.safe_load((REPO / "catalog" / "baseline.catalog.yaml").read_text())
     by_ref = {r["id"]: [] for r in cat["references"]}
     for c in cat["classes"]:
         for r in c.get("refs", []):
             by_ref.setdefault(r["source"], []).append((c["id"], c["label"], r["item"]))
-    out = ["---\ntitle: Compliance coverage\ndescription: \"Which Open Privacy Protocol classes each privacy law and security standard names: GDPR, UK GDPR, CCPA, HIPAA, GLBA, PCI DSS, LGPD, PIPL, APPI, PIPEDA, DPDP, POPIA and more.\"\n---\n\n",
+    laws = _laws(cat)
+    countries = len({x["region"] for x in laws} - {"Global"} - US_STATES)
+    clauses = sum(x["clauses"] for x in laws)
+    wall = ['<div class="opp-lawwall" markdown="0">\n']
+    for a, label in AREAS:
+        wall.append(f'<div class="opp-lawwall__area"><h3>{label}</h3><div class="opp-lawwall__grid">\n')
+        for x in [x for x in laws if x["area"] == a]:
+            plural = "s" if x["classes"] != 1 else ""
+            wall.append(f'<a class="opp-law" href="#{x["anchor"]}"><b>{x["short"]}</b><span>{x["region"]}</span>'
+                        f'<em>{x["classes"]} data type{plural}</em></a>\n')
+        wall.append("</div></div>\n")
+    wall.append("</div>\n\n")
+    out = ["---\ntitle: Compliance and regulations\ndescription: \"How Open Privacy Protocol maps private data to the laws and standards that protect it: GDPR, UK GDPR, CCPA, HIPAA, SOC 2, ISO 27001, PCI DSS, GLBA, LGPD, PIPL, APPI, PIPEDA, DPDP, POPIA and more.\"\n---\n\n",
            GENERATED_NOTE.format(src="catalog/baseline.catalog.yaml"),
-           "# Compliance coverage\n\n",
-           f"The baseline catalog maps its {len(cat['classes'])} classes to the provisions of {len(by_ref)} privacy laws and "
-           "security standards that define them. Use this page to see which classes matter for a regulation, then make sure "
-           "your privacy model covers them.\n\n",
-           "!!! warning \"Not legal advice\"\n    References cite each source's own numbering as a starting point. Check them "
+           "# Compliance and regulations\n\n",
+           f"OPP does not start from a blank page. Its catalog lists **{len(cat['classes'])} kinds of private data**, from email "
+           f"addresses to health records to trade secrets, and records which laws and standards protect each one, down to the "
+           f"clause: **{len(laws)} laws and standards**, **{clauses} clauses**, across **{countries} countries and the EU**, plus "
+           "global security standards.\n\n",
+           "## Why this matters\n\n",
+           "- **Your privacy file starts from the law.** When OPP Engine finds health data, card numbers or ID numbers in your "
+           "systems, your file gets the strictness the law expects, without you looking anything up.\n"
+           "- **One file for every region.** A company in Europe, the US and Brazil does not need three policies. The same "
+           "kind of data carries its GDPR, CCPA and LGPD references at once.\n"
+           "- **Every decision can be traced.** Each answer names the rule and the kind of data it found, and this page shows "
+           "the clauses that define that kind of data. That gives auditors a clear trail.\n"
+           "- **Your industry is covered out of the box.** [Industry presets](presets.md) tell OPP what a hospital, bank, law "
+           "firm or retailer usually holds.\n\n",
+           "## Laws and standards in the catalog\n\n",
+           "Select one to see every kind of data it names, with the exact clause.\n\n",
+           "".join(wall),
+           "## An example: health data\n\n",
+           "The catalog class `special.health` is marked *restricted*. It cites GDPR Art. 9(1) and Art. 4(15), UK GDPR Art. 9(1), "
+           "CCPA 1798.140(ae)(2)(B), LGPD Art. 5(II), PIPL Art. 28, POPIA s. 26, the Australian Privacy Act s. 6(1), Swiss FADP "
+           "Art. 5(c), APPI Art. 2(3), the Virginia CDPA and the Colorado Privacy Act. Any field or document OPP tags as health "
+           "data inherits that sensitivity, and by default it is blocked from external AI tools.\n\n",
+           "!!! warning \"Not legal advice\"\n    OPP helps you find and protect regulated data; it does not make an "
+           "organization compliant on its own. References cite each source's own numbering as a starting point. Check them "
            "against the official text, and with counsel, before relying on them.\n\n",
-           "| Law or standard | Classes |\n|---|---|\n"]
+           "## Coverage by law\n\n",
+           "| Short name | Law or standard | Data types |\n|---|---|---|\n"]
     for r in cat["references"]:
-        out.append(f"| [{r['title']}](#{r['id'].replace('_', '-')}) | {len(by_ref[r['id']])} |\n")
+        out.append(f"| [{LAWS.get(r['id'], (r['title'],))[0]}](#{r['id'].replace('_', '-')}) | {r['title']} | {len(by_ref[r['id']])} |\n")
     out.append("\n")
     for r in cat["references"]:
         rows = by_ref[r["id"]]
@@ -142,6 +235,13 @@ def on_config(config, **kwargs):
     config["extra"]["catalog_classes"] = len(cat["classes"])
     config["extra"]["catalog_groups"] = len(cat["groups"])
     config["extra"]["catalog_laws"] = len(cat["references"])
+    laws = _laws(cat)
+    config["extra"]["laws"] = laws
+    config["extra"]["law_areas"] = [{"id": a, "label": l, "laws": [x for x in laws if x["area"] == a]} for a, l in AREAS]
+    regions = {x["region"] for x in laws} - {"Global"}
+    config["extra"]["law_countries"] = len(regions - US_STATES)
+    config["extra"]["law_clauses"] = sum(x["clauses"] for x in laws)
+    config["extra"]["industries"] = _industries()
     return config
 
 

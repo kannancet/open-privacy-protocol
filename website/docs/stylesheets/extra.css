@@ -203,3 +203,16 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 /* Class ids in tables stay on one line (Material lets code break anywhere). */
 .md-typeset td code { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
 .md-typeset table:not([class]) td:first-child { min-width: 11rem; }
+
+/* Compliance and industries pages */
+.opp-lawwall { display: flex; flex-direction: column; gap: 1.2rem; margin: 1rem 0 2rem; }
+.opp-lawwall__area h3 { margin: 0 0 .5rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--md-default-fg-color--light); }
+.opp-lawwall__grid, .opp-indwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .6rem; }
+.opp-law, .opp-ind { display: flex; flex-direction: column; gap: .15rem; padding: .7rem .8rem; border-radius: 10px; border: 1px solid var(--md-default-fg-color--lightest);
+  background: linear-gradient(180deg, rgba(137, 100, 244, .08), transparent); transition: border-color .2s, transform .2s; text-decoration: none; }
+.opp-law:hover, .opp-ind:hover { border-color: #8964F4; transform: translateY(-2px); }
+.opp-law b, .opp-ind b { font-size: .8rem; color: var(--md-default-fg-color); }
+.opp-law span { font-size: .62rem; color: var(--md-default-fg-color--light); }
+.opp-law em { font-style: normal; font-size: .6rem; color: #B9A6FF; }
+.opp-indwall { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); margin: 1rem 0 1.6rem; }
+.opp-ind span { font-size: .62rem; line-height: 1.45; color: var(--md-default-fg-color--light); }

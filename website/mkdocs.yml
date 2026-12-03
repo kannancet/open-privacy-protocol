@@ -100,12 +100,13 @@ nav:
           - Core concepts: get-started/concepts.md
           - Write a privacy model by hand: get-started/first-model.md
           - Customize for your company: get-started/customize.md
+  - Compliance:
+      - Laws and standards: compliance.md
+      - Industries supported: presets.md
   - Specification:
       - spec/index.md
       - Architecture: architecture.md
       - Baseline catalog: catalog.md
-      - Compliance coverage: compliance.md
-      - Industry presets: presets.md
       - JSON Schemas: schemas.md
   - Engine:
       - engine/index.md
