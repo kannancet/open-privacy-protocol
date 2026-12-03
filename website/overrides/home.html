@@ -228,80 +228,88 @@
     </div>
   </section>
 
-  <!-- ============ Inside a privacy model ============ -->
-  <section class="opp-section opp-section--tint">
-    <div class="opp-wrap opp-split">
-      <div>
-        <p class="opp-kicker opp-reveal">Inside the file</p>
-        <h2 class="opp-h2 opp-reveal" data-delay="1">What the documents contain</h2>
-        <p class="opp-reveal" data-delay="2">
-          The privacy model is one YAML or JSON file per organization, usually kept in git. OPP Engine writes the
-          first draft from your sources; people review it and add what only they know. Its blocks, all optional
-          except the first two:
-        </p>
-        <ul class="opp-checks">
-          <li class="opp-reveal" data-delay="2"><b><code>catalog</code></b> The shared list of {{ config.extra.catalog_classes }} data classes the file builds on, such as <code>personal.email</code> or <code>special.health</code>.</li>
-          <li class="opp-reveal" data-delay="2"><b><code>sources</code></b> Your databases, files and pages, down to each field and the classes it holds.</li>
-          <li class="opp-reveal" data-delay="3"><b><code>classifications</code></b> How your company classifies catalog classes, for example revenue as restricted, under your own field names.</li>
-          <li class="opp-reveal" data-delay="3"><b><code>concepts</code></b> Your own confidential topics, with the cue phrases that reveal them.</li>
-          <li class="opp-reveal" data-delay="4"><b><code>identifiers</code> and <code>terms</code></b> Your ID formats and code names, so they are recognized anywhere.</li>
-          <li class="opp-reveal" data-delay="5"><b><code>purposes</code> and <code>rules</code></b> The uses you allow, and exceptions to the default sharing rules per destination. An exception can depend on the purpose and on how the destination processes the content, and can carry obligations for the sender.</li>
-          <li class="opp-reveal" data-delay="5"><b>The destination registry</b> A second file: each service you use, the modes it offers (plaintext, enclave, encrypted, local) and the evidence behind each claim, with an expiry.</li>
-        </ul>
-        <a class="opp-demo__link opp-reveal" data-delay="5" href="{{ 'get-started/first-model/' | url }}">Write one by hand, step by step &rarr;</a>
-      </div>
-      <div class="opp-code opp-reveal" data-delay="2">
-        <div class="opp-code__bar"><span></span><span></span><span></span><em>acme.opp.yaml</em></div>
-<pre><code><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
+  <!-- ============ Inside a privacy model: a guided tour of the file ============ -->
+  <section class="h-section h-section--tint" id="inside">
+    <div class="h-wrap">
+      <p class="h-kicker h-reveal">Inside the file</p>
+      <h2 class="h-h2 h-reveal">What the documents contain</h2>
+      <p class="h-sub h-reveal">One YAML file per organization, kept in git. OPP Engine writes the first draft from your systems; your team reviews it and adds what only they know. Pick a part to see it in the file.</p>
+      <div class="h-tour h-reveal">
+        <ol class="h-tour__list" role="tablist" aria-label="Parts of the privacy model">
+          <li><button type="button" role="tab" data-b="catalog" aria-selected="true"><b class="t"><code>catalog</code></b><span>The shared list of {{ config.extra.catalog_classes }} kinds of private data the file builds on, like <i>email</i> or <i>health data</i>.</span></button></li>
+          <li><button type="button" role="tab" data-b="sources"><b class="t"><code>sources</code></b><span>Your databases, files and pages, down to each field and what it holds.</span></button></li>
+          <li><button type="button" role="tab" data-b="classifications"><b class="t"><code>classifications</code></b><span>How strict your company is about a kind of data, for example revenue as restricted.</span></button></li>
+          <li><button type="button" role="tab" data-b="concepts"><b class="t"><code>concepts</code></b><span>Your own private topics, with the words that give them away.</span></button></li>
+          <li><button type="button" role="tab" data-b="identifiers"><b class="t"><code>identifiers</code> &middot; <code>terms</code></b><span>Your ID formats and codenames, so they are spotted anywhere.</span></button></li>
+          <li><button type="button" role="tab" data-b="rules"><b class="t"><code>purposes</code> &middot; <code>rules</code></b><span>what may go where, for which purpose, and the conditions that apply.</span></button></li>
+          <li><button type="button" role="tab" data-b="registry"><b class="t">Destination registry</b><span>A second file listing the AI services you use and how each one handles your data.</span></button></li>
+        </ol>
+        <div class="h-tour__code">
+          <div class="h-tour__tabs"><span data-f="model" class="on">acme.opp.yaml</span><span data-f="registry">acme.destinations.yaml</span></div>
+<pre class="h-tour__file on" data-f="model"><code><span class="cb" data-b="catalog"><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
 <span class="k">name</span>: acme
+<span class="k">organization</span>: Acme
 <span class="k">catalog</span>: {<span class="k">name</span>: baseline, <span class="k">version</span>: <span class="s">"0.1.0"</span>}
-
+</span><span class="cb" data-b="sources">
 <span class="k">sources</span>:
   - <span class="k">id</span>: crm
+    <span class="k">type</span>: database
+    <span class="k">locator</span>: postgresql://db.internal/crm
     <span class="k">datasets</span>:
       - <span class="k">name</span>: public.customers
+        <span class="k">type</span>: table
         <span class="k">fields</span>:
           - <span class="k">name</span>: email
-            <span class="k">classes</span>: [{<span class="k">class</span>: personal.email, <span class="k">status</span>: certified}]
-
-<span class="c"># the organization's own confidential topic</span>
+            <span class="k">classes</span>: [{<span class="k">class</span>: personal.email, <span class="k">confidence</span>: 0.98, <span class="k">status</span>: certified}]
+</span><span class="cb" data-b="classifications">
+<span class="k">classifications</span>:
+  - {<span class="k">class</span>: confidential.revenue, <span class="k">sensitivity</span>: restricted,
+     <span class="k">name_hints</span>: [net_sales], <span class="k">reason</span>: <span class="s">Inside information</span>, <span class="k">status</span>: certified}
+</span><span class="cb" data-b="concepts">
 <span class="k">concepts</span>:
   - <span class="k">id</span>: org.pricing_exceptions
-    <span class="k">extends</span>: confidential.financial
+    <span class="k">label</span>: Pricing exceptions
+    <span class="k">description</span>: Discounts agreed outside the price list.
+    <span class="k">extends</span>: confidential.pricing
+    <span class="k">status</span>: certified
     <span class="k">cues</span>: [special discount, custom price]
-
+</span><span class="cb" data-b="identifiers">
+<span class="k">identifiers</span>:
+  - {<span class="k">id</span>: customer, <span class="k">label</span>: Customer number, <span class="k">class</span>: personal.record_identifier,
+     <span class="k">pattern</span>: <span class="s">"CU-[0-9]{6}"</span>, <span class="k">status</span>: certified}
+<span class="k">terms</span>:
+  - {<span class="k">term</span>: Project Falcon, <span class="k">class</span>: confidential.deals, <span class="k">status</span>: certified}
+</span><span class="cb" data-b="rules">
 <span class="k">purposes</span>:
-  - {<span class="k">id</span>: medical_analysis, <span class="k">label</span>: Clinical analysis}
-
+  - {<span class="k">id</span>: support_replies, <span class="k">label</span>: Customer support}
 <span class="k">rules</span>:
   <span class="k">overrides</span>:
-    <span class="c"># never, whatever protects it</span>
     - {<span class="k">target</span>: org.pricing_exceptions,
        <span class="k">destination</span>: external_ai, <span class="k">action</span>: block}
-    <span class="c"># allowed, but only on protected compute</span>
-    - <span class="k">id</span>: health-private-compute
-      <span class="k">target</span>: special.health
-      <span class="k">destination</span>: external_ai
-      <span class="k">purpose</span>: medical_analysis
-      <span class="k">requires</span>: {<span class="k">mechanism</span>: tee, <span class="k">assurance</span>: verified}
-      <span class="k">action</span>: allow
-      <span class="k">obligations</span>: [enforce_mode, check_output]</code></pre>
-        <div class="opp-code__bar opp-code__bar--second"><span></span><span></span><span></span><em>acme.destinations.yaml</em></div>
-<pre><code><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
+</span></code></pre>
+<pre class="h-tour__file" data-f="registry"><code><span class="cb" data-b="registry"><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
 <span class="k">name</span>: acme-destinations
 <span class="k">destinations</span>:
   - <span class="k">id</span>: hosted-llm
     <span class="k">category</span>: external_ai
     <span class="k">modes</span>:
+      - <span class="k">id</span>: standard
+        <span class="k">mechanism</span>: plaintext
+        <span class="k">plaintext_access</span>: provider
+        <span class="k">key_custody</span>: provider
+        <span class="k">retention</span>: retained
+        <span class="k">assurance</span>: asserted
       - <span class="k">id</span>: confidential
-        <span class="k">mechanism</span>: tee
+        <span class="k">mechanism</span>: tee        <span class="c"># runs inside a secure enclave</span>
         <span class="k">plaintext_access</span>: enclave
         <span class="k">key_custody</span>: provider
         <span class="k">retention</span>: none
         <span class="k">assurance</span>: verified
         <span class="k">evidence</span>:
-          - {<span class="k">kind</span>: attestation, <span class="k">ref</span>: <span class="s">"policy-7"</span>,
-             <span class="k">expires</span>: <span class="s">"2027-06-30"</span>}</code></pre>
+          - {<span class="k">kind</span>: attestation, <span class="k">ref</span>: <span class="s">"policy-7"</span>, <span class="k">expires</span>: <span class="s">"2027-06-30"</span>}
+</span></code></pre>
+          <a class="h-tour__more" href="{{ 'get-started/first-model/' | url }}">Write one by hand, step by step &rarr;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -337,20 +345,35 @@
     </div>
     <div class="h-wrap h-map">
       <div class="h-map__copy h-reveal">
-        <h3>One kind of data, every law that protects it</h3>
+        <h3>From a field in your database to the clause that protects it</h3>
         <p>
-          Take <b>health data</b>. The catalog already knows that GDPR, UK GDPR, the CCPA, LGPD, PIPL, POPIA, APPI and others
-          all treat it as special, and marks it <em>restricted</em>. When OPP finds health data in your systems, your file
-          inherits that strictness and the exact clauses behind it.
+          When OPP Engine finds private data in your systems, it labels it with a kind of data from the catalog. Each kind
+          already carries the laws that protect it, down to the clause, and how strict to be. Your file inherits all of it,
+          and every decision can be traced back to the law.
         </p>
         <a class="h-link" href="{{ 'compliance/' | url }}">See every law and clause &rarr;</a>
       </div>
-      <figure class="h-orbit h-reveal" aria-label="Health data linked to the twelve legal provisions that define it">
-        <div class="h-orbit__core"><b>Health data</b><span>restricted</span></div>
-        {% set hl = [("GDPR","Art. 9(1)"),("GDPR","Art. 4(15)"),("UK GDPR","Art. 9(1)"),("CCPA","1798.140(ae)"),("LGPD","Art. 5(II)"),("PIPL","Art. 28"),("POPIA","s. 26"),("APPI","Art. 2(3)"),("FADP","Art. 5(c)"),("AU Privacy","s. 6(1)"),("VCDPA","59.1-575"),("Colorado CPA","6-1-1303")] %}
-        {% for n, c in hl %}
-        <div class="h-orbit__item" style="--i:{{ loop.index0 }};--n:{{ hl | length }}"><b>{{ n }}</b><span>{{ c }}</span></div>
-        {% endfor %}
+      <figure class="h-trace h-reveal" aria-label="How a field in a database is traced to the laws that protect it">
+        <div class="h-trace__tabs" role="tablist" aria-label="Examples"></div>
+        <div class="h-trace__flow">
+          <div class="h-trace__step" data-s="1">
+            <span class="h-trace__n">Found in your data</span>
+            <code class="h-trace__field"></code>
+            <span class="h-trace__value"></span>
+          </div>
+          <div class="h-trace__link" aria-hidden="true"><i></i></div>
+          <div class="h-trace__step" data-s="2">
+            <span class="h-trace__n">Kind of data</span>
+            <b class="h-trace__class"></b>
+            <span class="h-trace__sens"></span>
+          </div>
+          <div class="h-trace__link" aria-hidden="true"><i></i></div>
+          <div class="h-trace__step h-trace__step--laws" data-s="3">
+            <span class="h-trace__n">Protected by</span>
+            <ul class="h-trace__laws"></ul>
+          </div>
+        </div>
+        <div class="h-trace__result" data-s="4"><span class="h-trace__n">Going to an external AI tool</span><b class="h-trace__verdict"></b></div>
       </figure>
     </div>
   </section>

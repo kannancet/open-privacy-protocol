@@ -283,3 +283,94 @@
     play();
   }
 })();
+
+/* ---------- Inside the file: a guided tour that lights up each part ---------- */
+(function () {
+  var tour = document.querySelector(".h-tour");
+  if (!tour) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tabs = [].slice.call(tour.querySelectorAll(".h-tour__list button"));
+  var files = [].slice.call(tour.querySelectorAll(".h-tour__file"));
+  var names = [].slice.call(tour.querySelectorAll(".h-tour__tabs span"));
+  var i = 0, timer = null, paused = false;
+  function show(k) {
+    i = k;
+    var b = tabs[k].getAttribute("data-b"), f = b === "registry" ? "registry" : "model";
+    tabs.forEach(function (t, j) { t.setAttribute("aria-selected", j === k ? "true" : "false"); });
+    files.forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-f") === f); });
+    names.forEach(function (el) { el.classList.toggle("on", el.getAttribute("data-f") === f); });
+    var pre = tour.querySelector('.h-tour__file[data-f="' + f + '"]');
+    pre.querySelectorAll(".cb").forEach(function (c) { c.classList.toggle("lit", c.getAttribute("data-b") === b); });
+    var lit = pre.querySelector('.cb.lit');
+    if (lit) pre.scrollTo({ top: Math.max(0, lit.offsetTop - 24), behavior: reduce ? "auto" : "smooth" });
+  }
+  function next() { if (!paused) show((i + 1) % tabs.length); }
+  tabs.forEach(function (t, k) {
+    t.addEventListener("click", function () { paused = true; show(k); });
+  });
+  tour.addEventListener("mouseenter", function () { paused = true; });
+  tour.addEventListener("mouseleave", function () { paused = false; });
+  show(0);
+  if (!reduce) timer = setInterval(next, 3800);
+})();
+
+/* ---------- Compliance trace: field -> kind of data -> clauses -> decision ---------- */
+(function () {
+  var fig = document.querySelector(".h-trace");
+  if (!fig) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var CASES = [
+    { tab: "Health data", field: "sessions.notes", value: "“feels burnt out, on sick leave”", cls: "Health data", sens: "restricted",
+      laws: [["GDPR", "Art. 9(1)"], ["GDPR", "Art. 4(15)"], ["UK GDPR", "Art. 9(1)"], ["CCPA", "1798.140(ae)(2)(B)"], ["LGPD", "Art. 5(II)"], ["PIPL", "Art. 28"],
+             ["POPIA", "s. 26"], ["APPI", "Art. 2(3)"], ["FADP", "Art. 5(c)"], ["AU Privacy Act", "s. 6(1)"], ["VCDPA", "59.1-575"], ["Colorado CPA", "6-1-1303(24)"]],
+      verdict: "Blocked", tone: "stop" },
+    { tab: "Card number", field: "orders.card_number", value: "4827 •••• •••• 6381", cls: "Payment card data", sens: "restricted",
+      laws: [["PCI DSS", "Primary account number"]], verdict: "Blocked", tone: "stop" },
+    { tab: "Government ID", field: "employees.ssn", value: "436-••-••••", cls: "Government identifier", sens: "restricted",
+      laws: [["HIPAA", "164.514(b)(2)(i)(G)"], ["HIPAA", "164.514(b)(2)(i)(K)"], ["CCPA", "1798.140(ae)(1)(A)"], ["NIST SP 800-122", "2.1"]],
+      verdict: "Blocked", tone: "stop" },
+    { tab: "Email", field: "customers.email", value: "ana.patel@grepture.com", cls: "Email address", sens: "confidential",
+      laws: [["HIPAA", "164.514(b)(2)(i)(F)"], ["NIST SP 800-122", "2.1"]],
+      verdict: "Replaced with a placeholder, then sent", tone: "mid" }
+  ];
+  var tabs = fig.querySelector(".h-trace__tabs");
+  tabs.innerHTML = CASES.map(function (c, k) { return '<button type="button" role="tab" data-k="' + k + '">' + c.tab + "</button>"; }).join("");
+  var q = function (s) { return fig.querySelector(s); };
+  var ci = 0, paused = false, timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, reduce ? 0 : ms)); }
+  function play(k) {
+    timers.forEach(clearTimeout); timers = [];
+    ci = k;
+    var c = CASES[k];
+    [].forEach.call(tabs.children, function (b, j) { b.setAttribute("aria-selected", j === k ? "true" : "false"); });
+    fig.removeAttribute("data-step");
+    q(".h-trace__field").textContent = c.field;
+    q(".h-trace__value").textContent = c.value;
+    q(".h-trace__class").textContent = c.cls;
+    var sens = q(".h-trace__sens"); sens.textContent = c.sens; sens.className = "h-trace__sens " + (c.sens === "restricted" ? "stop" : "mid");
+    var ul = q(".h-trace__laws"); ul.innerHTML = "";
+    var v = q(".h-trace__verdict"); v.textContent = c.verdict; v.className = "h-trace__verdict " + c.tone;
+    later(function () { fig.setAttribute("data-step", "1"); }, 50);
+    later(function () { fig.setAttribute("data-step", "2"); }, 700);
+    later(function () { fig.setAttribute("data-step", "3"); }, 1400);
+    c.laws.forEach(function (l, j) {
+      later(function () {
+        var li = document.createElement("li");
+        li.innerHTML = "<b>" + l[0] + "</b><span>" + l[1] + "</span>";
+        ul.appendChild(li);
+      }, 1500 + j * 140);
+    });
+    later(function () { fig.setAttribute("data-step", "4"); }, 1700 + c.laws.length * 140);
+    later(function () { if (!paused) play((ci + 1) % CASES.length); }, 5200 + c.laws.length * 140);
+  }
+  tabs.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    paused = true; play(parseInt(b.getAttribute("data-k"), 10));
+  });
+  fig.addEventListener("mouseleave", function () { if (paused) { paused = false; later(function () { play((ci + 1) % CASES.length); }, 3000); } });
+  var started = false;
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting && !started) { started = true; play(0); }
+  }, { threshold: 0.3 }) : null;
+  if (io) io.observe(fig); else play(0);
+})();
