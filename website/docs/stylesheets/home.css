@@ -699,8 +699,10 @@ img.opp-founder__photo { background: none; }
 .h-tour__list span { display: block; font-size: .64rem; font-weight: 400; line-height: 1.5; color: var(--muted); }
 .h-tour__code { display: flex; flex-direction: column; border-radius: 14px; border: 1px solid rgba(245, 247, 255, .12); background: #080C1E; overflow: hidden; min-height: 0; }
 .h-tour__tabs { display: flex; gap: .2rem; padding: .45rem .6rem 0; border-bottom: 1px solid var(--line); }
+.h-tour__tabs button { background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; font-family: var(--md-code-font-family); font-size: .6rem; color: var(--faint); padding: .35rem .6rem; margin-bottom: -1px; transition: color .25s, border-color .25s; }
+.h-tour__tabs button:hover { color: var(--muted); }
 .h-tour__tabs span { font-family: var(--md-code-font-family); font-size: .6rem; color: var(--faint); padding: .35rem .6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .25s, border-color .25s; }
-.h-tour__tabs span.on { color: #fff; border-color: var(--purple); }
+.h-tour__tabs span.on, .h-tour__tabs button.on { color: #fff; border-color: var(--purple); }
 .h-tour__file { display: none; margin: 0; flex: none; height: 24rem; max-height: 24rem; overflow: auto; scrollbar-width: thin; position: relative; }
 .h-tour__file.on { display: block; }
 .h-tour__file code { display: block; padding: 1rem 1.1rem; font-size: .62rem; line-height: 1.75; color: #E6E9F5; background: transparent; white-space: pre; }

@@ -291,7 +291,7 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var tabs = [].slice.call(tour.querySelectorAll(".h-tour__list button"));
   var files = [].slice.call(tour.querySelectorAll(".h-tour__file"));
-  var names = [].slice.call(tour.querySelectorAll(".h-tour__tabs span"));
+  var names = [].slice.call(tour.querySelectorAll(".h-tour__tabs button"));
   var i = 0, timer = null, paused = false;
   function show(k) {
     i = k;
@@ -307,6 +307,14 @@
   function next() { if (!paused) show((i + 1) % tabs.length); }
   tabs.forEach(function (t, k) {
     t.addEventListener("click", function () { paused = true; show(k); });
+  });
+  names.forEach(function (n) {
+    n.addEventListener("click", function () {
+      paused = true;
+      var f = n.getAttribute("data-f");
+      var k = tabs.findIndex(function (t) { return (t.getAttribute("data-b") === "registry") === (f === "registry"); });
+      show(k);
+    });
   });
   tour.addEventListener("mouseenter", function () { paused = true; });
   tour.addEventListener("mouseleave", function () { paused = false; });
