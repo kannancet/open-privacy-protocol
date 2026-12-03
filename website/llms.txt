@@ -1,16 +1,17 @@
 # Open Privacy Protocol (OPP)
 
-> Open Privacy Protocol is an open, vendor-neutral standard (Apache-2.0) for describing what an organization treats as private or confidential, where that data lives and how it may be shared with each destination (internal, partner, external AI, public). One YAML or JSON "privacy model" lets every AI agent, LLM gateway and data platform apply the same PII redaction, pseudonymization and blocking rules.
+> Open Privacy Protocol is the open, vendor-neutral standard (Apache-2.0) for saying how sensitive information may be used and shared, whatever technology protects it. A YAML or JSON "privacy model" describes what an organization treats as private or confidential, where that data lives and how it may be shared with each destination (internal, partner, external AI, public). A destination registry describes how each service processes content (plaintext API, trusted execution environment, fully homomorphic encryption, multi-party computation, local), so a rule can depend on it. OPP decides what is allowed and under which conditions; it does not provide the protection itself. Redaction, pseudonymization, encryption, enclaves and local models are ways to meet a condition.
 
-Use OPP for: PII redaction before prompts reach an LLM, confidential AI (protecting trade secrets and internal topics), routing between private/self-hosted LLMs and cloud model APIs, and AI data governance mapped to GDPR, HIPAA, PCI DSS and the CCPA.
+Use OPP for: deciding which data may go to which AI service, for which purpose and under which obligations; PII redaction and pseudonymization before prompts reach an LLM; confidential AI (protecting trade secrets and internal topics); rules for encrypted and enclave-based inference; routing between private/self-hosted LLMs and cloud model APIs; and AI data governance mapped to GDPR, HIPAA, PCI DSS and the CCPA.
 
 ## Specification
-- [Specification]({{SITE}}/spec/): document kinds, sensitivity levels, handling, destinations, rules, conformance
+- [Specification]({{SITE}}/spec/): document kinds (catalog, privacy model, presets, destination registry, decision), sensitivity levels, handling, destinations, mechanisms, assurance, obligations, rules with conditional overrides, conformance roles (decision point, enforcement point)
 - [Baseline catalog]({{SITE}}/catalog/): 179 classes of personal, financial, special-category, credential, business-confidential data and national identifiers for 45+ countries, mapped to 30 privacy laws and standards
 - [Compliance coverage]({{SITE}}/compliance/): which classes GDPR, CCPA, HIPAA, GLBA, PCI DSS, LGPD, PIPL, APPI, PIPEDA, DPDP, POPIA and other laws name
+- [Core concepts]({{SITE}}/get-started/concepts/): destination registry, conditional overrides (purpose, requires, obligations, on_unmet), decisions
 - [Customize for your company]({{SITE}}/get-started/customize/): make classes stricter, add your own field names, concepts, identifiers and terms
 - [Industry presets]({{SITE}}/presets/): 15 industries matched by NAICS 2022 code
-- [JSON Schemas]({{SITE}}/schemas/): {{SITE}}/schema/0.1/model.schema.json, catalog.schema.json, presets.schema.json
+- [JSON Schemas]({{SITE}}/schemas/): {{SITE}}/schema/0.2/model.schema.json, catalog.schema.json, presets.schema.json, destinations.schema.json, decision.schema.json (the same files remain available under /schema/0.1/)
 
 ## Implementations
 - [OPP Engine]({{SITE}}/engine/): generator and query engine; `check`, `explain`, `list_classes` over MCP and HTTP
@@ -20,6 +21,7 @@ Use OPP for: PII redaction before prompts reach an LLM, confidential AI (protect
 - [PII redaction for LLMs]({{SITE}}/solutions/pii-redaction/)
 - [Confidential AI]({{SITE}}/solutions/confidential-ai/)
 - [Private LLM deployments]({{SITE}}/solutions/private-llm/)
+- [Encrypted and confidential inference]({{SITE}}/solutions/encrypted-inference/)
 - [AI data governance]({{SITE}}/solutions/ai-data-governance/)
 - [Use cases by industry]({{SITE}}/use-cases/)
 

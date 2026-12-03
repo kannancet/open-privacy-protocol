@@ -1,8 +1,10 @@
 # OPP architecture
 
-OPP is an open standard for describing what a company treats as private or confidential, and
-an open toolkit that builds that description from the company's own data and answers agents'
-questions about it: a vendor-neutral representation that any tool can read.
+OPP is an open standard for saying how sensitive information may be used and shared, whatever
+technology protects it, and an open toolkit that builds that description from the company's own data
+and answers agents' questions about it. The standard says what is allowed and under which conditions.
+It does not provide the protection itself: redaction, encryption, confidential hardware and local
+processing are ways to meet a condition.
 
 ## The problem
 
@@ -25,23 +27,53 @@ where that data may go.
        OPP Engine                 OPP Spec                       OPP Engine
 ```
 
-1. **The standard** (`open-privacy-protocol` repository). Three document kinds, YAML or JSON:
+1. **The standard** (`open-privacy-protocol` repository). Four document kinds that people or
+   generators write, YAML or JSON, and a fifth that a query engine returns:
    - **Catalog**: the shared vocabulary of classes (personal data, special categories,
      credentials, business-confidential), each with a default sensitivity and handling and its
      references to GDPR, HIPAA, PCI DSS and CCPA. One baseline catalog ships with the standard.
    - **Privacy model**: one company's representation. It says which fields of which sources hold
      which classes, the company's own confidential concepts, its identifier formats and terms,
-     and its sharing rules by destination.
-   - **Mapping to Ossie**: a privacy model can point at the fields of an Ossie semantic model, so
-     companies that already maintain Ossie add privacy on top instead of describing their data
-     twice.
+     and its sharing rules by destination. A rule can depend on the purpose of a request and on
+     how the destination processes the content.
+   - **Presets**: starting points by industry, matched by NAICS 2022 code.
+   - **Destination registry**: the actual services behind the destination categories. For each
+     one it states how content is processed (`plaintext`, `tee`, `fhe`, `mpc` or `local`), who
+     holds the keys, and the evidence for the claim. It is a separate document because the
+     privacy model describes a company and the registry describes one deployment.
+   - **Decision**: the query engine's answer to one check. It holds the verdict, the findings,
+     the rules that applied, the obligations the sender must meet and the evidence relied on,
+     and no data value.
+
+   A privacy model can also point at the fields of an Ossie semantic model, so companies that
+   already maintain Ossie add privacy on top instead of describing their data twice.
 2. **The generator** (`open-privacy-protocol-engine`). Connects to a source, profiles it locally, classifies each
    field and document against the catalog, and writes a draft privacy model plus a review report.
    People review and certify the draft; certified entries are kept on the next run.
 3. **The query engine** (`open-privacy-protocol-engine`). Loads a privacy model and answers, over HTTP or MCP:
    "I am about to send this content to this destination: is it safe, and what in it is
-   confidential?" It returns a verdict, the findings with their reasons, and a version that is safe
-   to send.
+   confidential?" It returns a decision: a verdict, the findings with their reasons, any
+   obligations the sender must meet, and a version that is safe to send.
+
+## Decision point and enforcement point
+
+The specification separates deciding from enforcing.
+
+- A **decision point** is a query engine. It applies the rules of section 5 and returns a decision.
+  It resolves the destination and its mode from its own registry and does not accept a description
+  of the mode from the caller. A stated purpose counts only when the engine's own configuration
+  authorizes the caller for it.
+- An **enforcement point** is whatever sends the content: a gateway, a proxy, an application or an
+  agent runtime. It sends content only as a decision allows, applies the transformation the action
+  names, and fulfills every obligation before sending.
+
+A check that an agent may skip is advice, not enforcement. An agent that calls `check` and then
+sends something else, or through another route, has not been stopped by anything. Where a rule must
+hold, the check belongs in a component the agent cannot bypass.
+
+The `conformance/` directory holds the fixtures that define the expected behavior of a decision
+point: one privacy model, one destination registry, a list of cases with the expected action, rule
+and obligations, and documents that must be rejected.
 
 ## Design rules
 
@@ -55,6 +87,9 @@ where that data may go.
 - **Stricter wins.** When several entries apply to the same content, the strictest sensitivity and
   handling apply. A company model can tighten the baseline catalog, never loosen a class's
   references.
+- **Protection is a condition, not the policy.** Encryption and enclaves protect content while it is
+  processed. They do not decide whether a use is permitted, for which purpose, or what happens to
+  the result. A rule can require them; a provider's own claim never satisfies a rule.
 - **Pluggable detection.** The query engine finds values with built-in rules (checksummed cards
   and IBANs, emails, phones, keys, the company's own identifier patterns and terms). A detector
   interface lets a machine-learning model add names, addresses, free-text categories and
@@ -66,7 +101,7 @@ Three repositories, one project:
 
 | Repository | Part | Holds | Released as |
 |---|---|---|---|
-| `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, validator | Python package `open-privacy-protocol`, versioned with the spec |
+| `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, conformance fixtures, validator | Python package `open-privacy-protocol`, versioned with the spec |
 | `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Docker image | Python package `open-privacy-protocol-engine` and a Docker image |
 | `open-privacy-protocol-model` | OPP Model | the open-weight model, its training pipeline, evaluation and model card | ONNX model releases (`opp-model-v1`, ...) |
 

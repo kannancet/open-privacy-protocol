@@ -17,11 +17,12 @@
       <h1 class="opp-brand__title opp-reveal">
         <img class="opp-brand__logo" src="{{ 'assets/logo-transparent-white.png' | url }}" alt="Open Privacy Protocol" width="1800" height="495">
       </h1>
-      <p class="opp-brand__tagline opp-reveal" data-delay="1">The universal standard for private and confidential data</p>
+      <p class="opp-brand__tagline opp-reveal" data-delay="1">The open standard for how sensitive information may be used and shared</p>
       <p class="opp-brand__sub opp-reveal" data-delay="2">
-        OPP is an open, vendor-neutral specification for describing what an organization treats as private,
-        so every agent, AI tool and data platform knows before it shares. It is to privacy what TLS is to transport:
-        one shared layer instead of every tool inventing its own.
+        Open Privacy Protocol is the open standard for saying how sensitive information may be used and shared,
+        whatever technology protects it. It decides what may go where, for which purpose and under which conditions.
+        Redaction, encryption, enclaves and local models are ways to meet a condition. Like TLS for transport, it is
+        one shared layer instead of every tool inventing its own. Unlike TLS, it does not encrypt anything.
       </p>
       <div class="opp-actions opp-reveal" data-delay="3">
         <a class="opp-btn opp-btn--primary" href="{{ 'spec/' | url }}">View the specification</a>
@@ -30,7 +31,7 @@
       </div>
       <ul class="opp-brand__points opp-reveal" data-delay="4">
         <li><strong>Vendor-neutral</strong><span>Open standard</span></li>
-        <li><strong>YAML &middot; JSON</strong><span>One document</span></li>
+        <li><strong>YAML &middot; JSON</strong><span>Plain documents</span></li>
         <li><strong>Apache 2.0</strong><span>Open source</span></li>
         <li><strong>MCP &middot; HTTP</strong><span>Agent ready</span></li>
       </ul>
@@ -42,7 +43,7 @@
   <section class="opp-section opp-ps">
     <div class="opp-wrap">
       <p class="opp-kicker opp-center opp-reveal">Why OPP exists</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">AI agents handle your data.<br>Nothing tells them what is private.</h2>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">AI agents handle your data.<br>Nothing tells them what they may do with it.</h2>
       <div class="opp-ps__grid">
         <div class="opp-ps__col opp-ps__col--problem opp-reveal" data-delay="1">
           <p class="opp-ps__label">The problem</p>
@@ -57,9 +58,9 @@
         <div class="opp-ps__col opp-ps__col--solution opp-reveal" data-delay="2">
           <p class="opp-ps__label">The solution</p>
           <ul>
-            <li><b>Describe privacy once, in one open file.</b> A privacy model lists what data you hold, what is sensitive, your own confidential topics and ID formats, and where each kind may go.</li>
-            <li><b>Every tool reads the same file.</b> Agents, LLM gateways, RAG pipelines and data platforms apply identical rules, because they read the same standard.</li>
-            <li><b>One question before every share.</b> <i>"Is this safe to send there?"</i> returns one answer: allow, pseudonymize, redact, review or block, with the reasons and a safe version to send.</li>
+            <li><b>Describe it once, in open files every tool reads.</b> A privacy model lists what data you hold, what is sensitive, your own confidential topics and ID formats, and where each kind may go and under which conditions. Agents, LLM gateways, RAG pipelines and data platforms apply identical rules, because they read the same standard.</li>
+            <li><b>Protection is a way to meet a rule.</b> Redaction, pseudonymization, encryption, enclaves and local models each protect content in a different way. A rule can require any of them. None of them decides whether a use is permitted.</li>
+            <li><b>One question before every share.</b> <i>"May this go there, for this purpose?"</i> returns one decision: allow, pseudonymize, redact, review or block, with the reasons, the obligations the sender must meet, and a record that holds no data value.</li>
             <li><b>Your data stays home.</b> The model is generated and checked on your own machines; no data value is ever written into it or sent anywhere.</li>
           </ul>
           <p class="opp-ps__result">The result: teams can use AI on real data, with protection they can audit, explain and change in one place.</p>
@@ -87,7 +88,7 @@
       <div class="opp-reveal" data-delay="1">
         <p class="opp-kicker">Mission</p>
         <h2 class="opp-vmband__title">An interoperable privacy layer for every organization's agents.</h2>
-        <p>Describe once what is private and where it may go, in an open standard every agent, gateway and data platform can read, enforce and explain.</p>
+        <p>Describe once what is sensitive, how it may be used and where it may go, in an open standard every agent, gateway and data platform can read, enforce and explain.</p>
       </div>
       <a class="opp-vmband__more opp-reveal" data-delay="2" href="{{ 'about/' | url }}">Why we are building OPP &rarr;</a>
     </div>
@@ -105,7 +106,7 @@
           <span class="opp-explain__num">1</span>
           <p class="opp-explain__tag">The document</p>
           <h3>The privacy model</h3>
-          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which databases and documents hold personal or confidential information, your own secret topics and ID formats, and who may see what.</p>
+          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which databases and documents hold personal or confidential information, your own secret topics and ID formats, and what may go where, under which conditions.</p>
           <p class="opp-explain__why"><b>Think of it as</b> a privacy policy written for machines instead of lawyers.</p>
           <p class="opp-explain__how"><b>How to use it:</b> generate a first draft with OPP Engine, review it, then keep it next to your agents.</p>
           <a href="{{ 'get-started/first-model/' | url }}">Write your first model &rarr;</a>
@@ -115,7 +116,7 @@
           <span class="opp-explain__num">2</span>
           <p class="opp-explain__tag">The standard</p>
           <h3>OPP Spec</h3>
-          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain and how its rules are applied, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
+          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain, how its rules are applied and what a decision must record, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
           <p class="opp-explain__why"><b>Think of it as</b> the grammar that lets every tool read the same model the same way.</p>
           <p class="opp-explain__how"><b>How to use it:</b> you rarely touch it directly. Tool builders read it; everyone else validates with <code>opp validate</code>.</p>
           <a href="{{ 'spec/' | url }}">Read the specification &rarr;</a>
@@ -259,7 +260,7 @@
         <div class="opp-fit__card opp-reveal" data-delay="2">
           <p class="opp-fit__where">LLM gateway or proxy</p>
           <h3>Check every prompt before it leaves</h3>
-          <p>Your gateway calls <code>POST /v1/check</code> with destination <code>external_ai</code>, forwards the pseudonymized text, and blocks restricted content.</p>
+          <p>Your gateway calls <code>POST /v1/check</code> with destination <code>external_ai</code>, forwards the pseudonymized text, and blocks restricted content. The gateway sends the content itself, so an agent cannot skip the check.</p>
           <span class="opp-fit__use">AI gateways &middot; internal LLM APIs &middot; private vs cloud routing</span>
         </div>
         <div class="opp-fit__card opp-reveal" data-delay="3">
@@ -366,7 +367,7 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
           <li class="opp-reveal" data-delay="3"><b><code>classifications</code></b> How your company classifies catalog classes, for example revenue as restricted, under your own field names.</li>
           <li class="opp-reveal" data-delay="3"><b><code>concepts</code></b> Your own confidential topics, with the cue phrases that reveal them.</li>
           <li class="opp-reveal" data-delay="4"><b><code>identifiers</code> and <code>terms</code></b> Your ID formats and code names, so they are recognized anywhere.</li>
-          <li class="opp-reveal" data-delay="5"><b><code>rules</code></b> Exceptions to the default sharing rules, per destination.</li>
+          <li class="opp-reveal" data-delay="5"><b><code>rules</code></b> Exceptions to the default sharing rules, per destination. An exception can depend on the purpose and on how the destination processes the content, and can carry obligations for the sender.</li>
         </ul>
         <a class="opp-demo__link opp-reveal" data-delay="5" href="{{ 'get-started/first-model/' | url }}">Write one by hand, step by step &rarr;</a>
       </div>
@@ -407,7 +408,7 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
       <p class="opp-kicker opp-center opp-reveal">Sharing rules</p>
       <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Sensitivity &times; destination = one action</h2>
       <p class="opp-center opp-sub opp-reveal" data-delay="2">
-        The default rules from the specification. A cell marked <code>handling</code> uses the class's own default action, for example pseudonymize for emails. Hover a cell to see how it resolves; a privacy model can override any cell, and when several findings apply the strictest action wins.</p>
+        The default rules from the specification. A cell marked <code>handling</code> uses the class's own default action, for example pseudonymize for emails. Hover a cell to see how it resolves; a privacy model can override any cell, and when several findings apply the strictest action wins. An override can also be conditional: it applies only for a named purpose, or only when the destination processes the content in a required way, such as inside a verified enclave.</p>
       <div class="opp-matrix-wrap opp-reveal" data-delay="2">
         <table class="opp-matrix" aria-describedby="matrix-note">
           <thead><tr><th scope="col">Sensitivity</th><th scope="col">internal</th><th scope="col">partner</th><th scope="col">external_ai</th><th scope="col">public</th></tr></thead>

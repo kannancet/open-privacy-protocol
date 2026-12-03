@@ -19,7 +19,7 @@ take part: privacy and legal specialists, data engineers, agent builders and too
 
 | Repository | Contents |
 |---|---|
-| [open-privacy-protocol](https://github.com/kannancet/open-privacy-protocol) | Specification, schemas, catalog, presets, validator and this website |
+| [open-privacy-protocol](https://github.com/kannancet/open-privacy-protocol) | Specification, schemas, catalog, presets, conformance fixtures, validator and this website |
 | [open-privacy-protocol-engine](https://github.com/kannancet/open-privacy-protocol-engine) | Generator and query engine |
 | [open-privacy-protocol-model](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model and training pipeline |
 

@@ -1,26 +1,45 @@
 # OPP Specification
 
-**Version:** 0.1.0.dev0 (draft; documents and schemas may change before 0.1.0)
+**Version:** 0.2.0.dev0 (draft; documents and schemas may change before 0.2.0)
 
 OPP describes what an organization treats as private or confidential, where that data lives,
-and how it may be shared, in a form any tool or agent can read. The key words MUST, MUST NOT,
+and how it may be used and shared, in a form any tool or agent can read. It says what is allowed and
+under which conditions. It does not provide the protection itself: redaction, encryption, confidential
+hardware and local processing are ways to meet a condition, and a rule can name any of them. The key words MUST, MUST NOT,
 SHOULD and MAY are to be read as in RFC 2119.
 
 ## 1. Documents
 
-OPP has three document kinds, each a single YAML or JSON object:
+OPP has four document kinds that people or generators write, each a single YAML or JSON object:
 
 | Kind | Recognized by | Schema |
 |---|---|---|
 | Catalog | a root `classes` list | `schema/catalog.schema.json` |
 | Privacy model | a root `catalog` reference | `schema/model.schema.json` |
 | Presets | a root `presets` list | `schema/presets.schema.json` |
+| Destination registry | a root `destinations` list | `schema/destinations.schema.json` |
 
-Documents SHOULD be named `<name>.catalog.yaml` and `<name>.opp.yaml`. Every document has an
-`opp` field holding the specification version it was written for.
+A query engine answers with a fifth kind, the Decision (section 5.3, `schema/decision.schema.json`).
+
+Documents SHOULD be named `<name>.catalog.yaml`, `<name>.opp.yaml`, `<name>.preset.yaml` and
+`<name>.destinations.yaml`. Every document a person or generator writes has an `opp` field holding the
+specification version it was written for; a Decision carries it as `decision.opp`.
 
 YAML documents MUST be representable as JSON. Quote scalars YAML might read as booleans, numbers
 or dates (`"yes"`, `"010"`, `"2026-01-01"`).
+
+### 1.1 Versions and unknown fields
+
+The `opp` field starts with `MAJOR.MINOR`. Schemas are closed: a field the schema does not define makes
+the document invalid.
+
+- An implementation MUST reject a document whose `MAJOR.MINOR` is higher than the version it implements.
+- An implementation MUST reject a document that uses a field introduced in a later version than the
+  document declares. A privacy model that uses `purposes`, or an override with `id`, `purpose`, `requires`,
+  `obligations` or `on_unmet`, and every destination registry, MUST declare `0.2` or later.
+- A document written for an earlier minor version that uses none of the newer fields is valid unchanged.
+- An implementation MUST NOT ignore a field it does not understand. Ignoring a condition on a rule would
+  turn a conditional `allow` into a plain `allow`.
 
 ## 2. Enumerations
 
@@ -71,6 +90,56 @@ class's handling".
 
 `proposed` (written by a generator, not checked) or `certified` (checked by a person). A generator
 MUST NOT overwrite a `certified` entry.
+
+### 2.6 Mechanism
+
+How a destination processes content. The mechanism says who can read the content while it is processed;
+it says nothing about whether the processing is permitted.
+
+| Mechanism | Meaning |
+|---|---|
+| `plaintext` | An ordinary service: the operator can read the content |
+| `tee` | A trusted execution environment: content is readable only inside attested hardware |
+| `fhe` | Fully homomorphic encryption: the service computes on ciphertext and holds no decryption key |
+| `mpc` | Multi-party computation: no single party holds the content |
+| `local` | A model or system the organization runs itself |
+
+A mode of a destination also states `plaintext_access` (`none` < `enclave` < `provider`), `key_custody`
+(`client`, `provider`, `shared`), `retention` (`none` < `transient` < `retained`) and optionally a `region`.
+For `plaintext_access` and `retention`, a lower value is more protective.
+
+### 2.7 Assurance
+
+How far a capability claim is backed, lowest first:
+
+| Assurance | Meaning |
+|---|---|
+| `asserted` | The provider says so. This never satisfies a rule. |
+| `approved` | The organization has reviewed the claim and recorded an approval, a contract or an audit report |
+| `verified` | The claim was checked technically: an attestation for a `tee`, or a known client build for `fhe` |
+
+Evidence has a `kind` (`admin_approval`, `contract`, `audit_report`, `attestation`, `client_build`), a
+`ref`, and optional `issued`, `expires` and `verifier`. Evidence never holds a data value.
+
+The **effective assurance** of a mode on a given day (the current UTC date unless stated) is `asserted` when it has no evidence that is
+unexpired on that day; otherwise `approved` when its declared level is `verified` but no unexpired
+evidence is an `attestation` or a `client_build`; otherwise its declared level.
+
+For `fhe` there is no server to attest. `verified` there means the client was verified: which build
+encrypted the content and who generated the key. `fhe` hides the content from the service. It does not
+hide the time, origin and size of a request, and it does not prove that the service ran the model it claims.
+
+### 2.8 Obligation
+
+Something the party that sends the content MUST do when a decision carries it:
+
+| Obligation | Meaning |
+|---|---|
+| `enforce_mode` | Send the content only through the destination and mode named in the decision |
+| `no_plaintext_fallback` | If that mode is unavailable, do not send; ask for a new decision |
+| `check_output` | Ask for a decision on the result before it goes to any further destination |
+| `record_decision` | Keep the decision, without data values, where it can be audited |
+| `human_approval` | A person approves this request before it is sent |
 
 ## 3. Catalog
 
@@ -147,6 +216,7 @@ One organization's representation.
 | `identifiers` | list of Identifier | no | The organization's identifier formats |
 | `terms` | list of Term | no | Names that are confidential in themselves: codenames, unreleased products |
 | `rules` | Rules | no | Sharing rules; the defaults in section 5 apply when absent |
+| `purposes` | list of Purpose | no | The purposes the rules may name (section 5): `id`, `label`, optional `description` |
 | `provenance` | Provenance | no | How the model was produced |
 | `extensions` | list of Extension | no | Vendor data, as in Ossie's `nonportable_extensions` |
 
@@ -306,7 +376,25 @@ Rules decide the action for content of a given sensitivity going to a given dest
 | `overrides` | list of Override | Exceptions for one class, concept or dataset |
 
 An Override has `target` (a class, concept or dataset name), `destination` and `action`, and an
-optional `reason`.
+optional `reason`. Since 0.2 it MAY also have:
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | A stable name, unique in the model, reported in decisions |
+| `purpose` | Purpose id | The override applies only to requests made for this purpose |
+| `requires` | Requirement, or `any_of` a list of Requirements | The override applies only when the mode used meets it |
+| `obligations` | list of Obligation | What the sender must do when the override applies |
+| `on_unmet` | `block` (default), `review` or `fall_through` | The action when `requires` is not met |
+
+An override with `purpose` or `requires` is **conditional**. A model lists the purposes it uses in a root
+`purposes` list (`id`, `label`, optional `description`); an override MUST NOT name a purpose that is not
+listed.
+
+A Requirement has one or more of `mechanism`, `key_custody`, `plaintext_access`, `retention`, `regions`
+and `assurance` (`approved` or `verified`; `approved` when omitted). A mode meets a Requirement when its
+`mechanism` and `key_custody` are equal to the required ones, its `plaintext_access` and `retention` are
+no less protective than required, its `region` is one of `regions`, and its effective assurance (2.7) is
+at least the required one.
 
 Default matrix (applies when a model has no `rules`, and fills any cell a model omits):
 
@@ -321,10 +409,91 @@ Resolution for one piece of content:
 
 1. Find every classification that applies (fields, topics, concepts, identifiers, terms).
 2. For each, take its sensitivity and handling (entry override, else concept, else class).
-3. Look up the action: an Override for the target and destination wins; otherwise the matrix.
-   `handling` resolves to the entry's handling.
+3. Look up the action as described below. `handling` resolves to the entry's handling.
 4. The content's action is the strictest of the actions, in the order `allow` < `generalize` <
-   `pseudonymize` < `redact` < `review` < `block`.
+   `pseudonymize` < `redact` < `review` < `block`. Content with no classification is `allow`.
+
+Looking up the action for one classification, a destination category, the mode used (5.1) and the
+purpose the caller is authorised for, if any:
+
+1. The **matching** overrides are those whose `destination` equals the category and whose `target`
+   equals the class or concept id, or the name of the dataset the content comes from. Matching is exact:
+   an override on a class does not cover a concept that extends it.
+2. Take the matching overrides in the order they are written. For each:
+   1. If it is conditional and any matching override is an unconditional `block`, skip it.
+   2. If it has a `purpose` that is not the caller's authorised purpose, skip it.
+   3. If it has `requires` and the mode does not meet it: when `on_unmet` is `fall_through`, skip it;
+      otherwise the action is `on_unmet` (`block` when omitted), the decision carries no obligations,
+      and the lookup ends.
+   4. Otherwise the action is the override's `action` with its `obligations`, and the lookup ends.
+3. If no override ended the lookup, the action is the matrix cell for the sensitivity and the category.
+
+The decision reports the rule that ended the lookup: the override's `id`, or `overrides[N]` (its position in the list, the first being 0) when it has none, or `default.<sensitivity>.<destination>` for the matrix. When step 1 skipped a
+conditional override, the unconditional `block` is reached in its own turn and is the rule reported.
+
+So the first applicable override wins, a conditional override has no effect where an unconditional
+`block` matches (neither its action nor its `on_unmet`), and a requirement that is not met never results in the override's action. With no registry, no mode and
+no purpose, this is exactly the 0.1 behaviour for a model without conditional overrides.
+
+### 5.1 Destination registry
+
+A destination category says what kind of party receives content. A registry lists the actual services
+behind the categories and how each one processes content. It is a separate document because the privacy
+model describes an organization and the registry describes one deployment.
+
+| Field | Type | Description |
+|---|---|---|
+| `id` | string | Required. Unique; MUST NOT be a category name |
+| `label` | string | Optional display name |
+| `category` | Destination | Required. The category this service belongs to |
+| `endpoints` | list of host patterns | Optional. Hosts the service is reached at; `*` matches any run of characters and nothing else is a wildcard |
+| `modes` | list of Mode | At least one. Each has `id`, `mechanism`, `plaintext_access`, `key_custody`, `retention`, `assurance`, and optional `region`, `operations` (the operations the mode supports, informative) and `evidence` |
+
+The registry itself has `opp`, `name`, `destinations`, and optional `version` and `description`. For a
+`local` mode, `provider` in `plaintext_access` means whoever operates the system, which is the
+organization itself.
+
+A mode whose `assurance` is `approved` or `verified` MUST list evidence, and `verified` MUST list an
+`attestation` or a `client_build`. A `plaintext` mode has `plaintext_access: provider`.
+
+A request names either a category or a registry id. A category alone means an ordinary `plaintext`
+service with `asserted` assurance. When a registry entry has more than one mode the request MUST name
+the mode. A query engine MUST resolve the destination and its mode from its own registry and MUST NOT
+accept a description of the mode from the caller.
+
+### 5.2 Purposes
+
+A purpose is a named use, such as `medical_analysis`. A caller may state a purpose, but a statement
+is not an authorisation. A query engine MUST apply an override's `purpose` only when its own
+configuration authorises the caller for that purpose, and MUST report in the decision whether the
+purpose was `authorised` or only `asserted`.
+
+### 5.3 Decision
+
+A query engine answers a check with a Decision. Besides the verdict and the findings it MUST contain:
+
+| Field | Description |
+|---|---|
+| `id`, `at`, `expires` | A unique id and the time window in which the decision may be acted on |
+| `destination` | The category, and the registry id, mode, mechanism and effective assurance used |
+| `purpose` | The purpose and whether it was `authorised` or `asserted`, when one was given |
+| `model`, `registry` | Name and content digest of the documents the decision was made with |
+| `content_digest` | A digest of the content that was checked |
+| `rules` | The id of every rule that produced a finding's action |
+| `obligations` | The union of the obligations of the rules that applied |
+| `evidence` | The `ref` of the evidence the mode's assurance rests on |
+| `detectors` | The detectors that looked at the content and what each covers |
+
+A decision also states the `stage` of the check (`input`, `output` or `tool_call`). A response MAY carry
+a human-readable `summary` and the transformed `safe_content` next to the decision; they are not part of
+the record. A decision holds no data value. It applies only to the content with that digest, that destination and
+mode, until `expires`. A sender MUST ask again when any of them changes.
+
+When a decision carries obligations and the caller has not declared that it handles obligations, the
+engine MUST answer `review` in place of a less strict verdict.
+
+Checking a model's answer, or a tool call an agent is about to make, is the same operation: a check of
+that content against the destination it is about to go to.
 
 ## 6. Ossie interoperability
 
@@ -361,10 +530,25 @@ names, and MUST NOT lower any class's sensitivity because of it.
   uses resolves.
 - A **conforming generator** writes conforming documents, writes no data values anywhere, marks
   its entries `proposed`, and preserves `certified` entries.
-- A **conforming query engine** applies section 5 exactly and returns, for every finding, the
-  class or concept, its sensitivity, the action and the reason.
+- A **conforming query engine** (a decision point) applies section 5 exactly and returns, for every
+  finding, the class or concept, its sensitivity, the action, the rule and the reason, in a Decision (5.3).
+  It passes every case in `conformance/cases.json` and rejects every document in `conformance/invalid/`.
+  A clean result means the engine's detectors found nothing; it MUST NOT be presented as proof that the
+  content holds nothing sensitive.
+- A **conforming enforcement point** is whatever sends the content: a gateway, a proxy, an application
+  or an agent runtime. It sends content only as a decision allows, applies the transformation the action
+  names, and fulfils every obligation of the decision before sending. A caller that receives a decision
+  and sends the content without fulfilling an obligation does not conform. A check that an agent may
+  skip is advice, not enforcement.
 
 ## 9. Version history
+
+- **0.2.0.dev0**: sharing rules can depend on how a destination processes content. Added the destination
+  registry (5.1), conditional overrides with `purpose`, `requires`, `obligations` and `on_unmet` (5), the
+  Decision (5.3), the Mechanism, Assurance and Obligation enumerations (2.6 to 2.8), the version rule (1.1)
+  and the enforcement point role (8). Wrote down the override order, exact target matching and the empty
+  case, which 0.1 left to the reference implementation. Every 0.1 document is valid unchanged; schemas
+  are published under `/schema/0.2/`.
 
 - **0.1.0.dev0**: first draft. The baseline catalog was later expanded from 33 to 179 classes and gained the
   `financial` and `national_id` groups and references to 30 laws and standards; privacy models gained

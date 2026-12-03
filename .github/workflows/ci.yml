@@ -21,4 +21,4 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[test]"
       - run: pytest -q
-      - run: opp validate examples/*.opp.yaml presets/industries.preset.yaml catalog/baseline.catalog.yaml
+      - run: opp validate examples/*.opp.yaml presets/industries.preset.yaml catalog/baseline.catalog.yaml examples/*.destinations.yaml conformance/model.opp.yaml conformance/destinations.yaml

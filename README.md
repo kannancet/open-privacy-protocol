@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-5689F5?style=flat-square"></a>
-  <a href="spec/spec.md"><img alt="Spec: 0.1.0.dev0 draft" src="https://img.shields.io/badge/spec-0.1.0.dev0%20draft-8964F4?style=flat-square"></a>
+  <a href="spec/spec.md"><img alt="Spec: 0.2.0.dev0 draft" src="https://img.shields.io/badge/spec-0.2.0.dev0%20draft-8964F4?style=flat-square"></a>
   <a href="schema/"><img alt="JSON Schema 2020-12" src="https://img.shields.io/badge/JSON%20Schema-2020--12-4C5FD7?style=flat-square"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-0B1025?style=flat-square&logo=python&logoColor=white">
 </p>
@@ -32,14 +32,20 @@
 
 ---
 
-**Open Privacy Protocol (OPP)** is an open, vendor-neutral standard for describing what an
-organization treats as private or confidential, where that data lives, and how it may be shared.
-One YAML or JSON document, the **privacy model**, lets every agent, AI tool and data platform know
-what is sensitive *before* it shares, instead of each tool guessing on its own.
+**Open Privacy Protocol (OPP)** is the open, vendor-neutral standard for saying how sensitive
+information may be used and shared, whatever technology protects it. A YAML or JSON document, the
+**privacy model**, describes what an organization treats as private or confidential, where that data
+lives, and how it may be shared. Every agent, AI tool and data platform can read it *before* it
+shares, instead of each tool guessing on its own.
 
-> TLS made every connection safe to use without each application inventing its own encryption.
-> OPP aims to do the same for privacy in the AI era: one shared representation that any tool can
-> read, enforce and explain.
+OPP says what is allowed and under which conditions. It does not provide the protection itself:
+redaction, pseudonymization, encryption, confidential hardware and local models are ways to meet a
+condition, and a rule can name any of them.
+
+> TLS gave every connection one shared protocol, so applications stopped inventing their own.
+> OPP aims to be that kind of shared layer for privacy in the AI era: one representation that any
+> tool can read, enforce and explain. The analogy stops there. OPP does not encrypt anything; it
+> decides what may be used where.
 
 ## Why OPP
 
@@ -57,6 +63,7 @@ OPP fills that gap:
 | "Confidential" is a word in a policy PDF | Sensitivity, handling and sharing rules are machine-readable |
 | An organization's own secrets (project names, client IDs) are invisible | Concepts, identifier formats and terms are part of the model |
 | Decisions are opaque | Every classification carries its evidence and review status |
+| Encryption or an enclave is treated as the answer | A rule says whether the use is permitted, and can require either as a condition |
 | Switching vendors means re-describing everything | Write once, enforce anywhere |
 
 ## How it works
@@ -77,9 +84,40 @@ OPP fills that gap:
    rules per destination.
 2. **Generate.** [OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine) builds a
    draft model from real sources on the organization's own machines. People review and certify it.
-3. **Enforce.** Before an agent shares content, it asks: *"I am about to send this to an external
-   AI. Is it safe?"* It gets a verdict (`allow`, `generalize`, `pseudonymize`, `redact`, `review`
-   or `block`), the findings with their reasons, and a version that is safe to send.
+3. **Decide.** Before content is shared, the sender asks: *"I am about to send this to an external
+   AI. May I?"* It gets a decision: a verdict (`allow`, `generalize`, `pseudonymize`, `redact`,
+   `review` or `block`), the findings with their reasons, a version that is safe to send, and any
+   obligations it must meet.
+4. **Enforce.** Whatever sends the content acts on the decision and fulfills its obligations first.
+
+## Documents
+
+People or generators write four kinds of document. A query engine answers with a fifth.
+
+| Kind | Contents |
+|---|---|
+| **Catalog** | The shared vocabulary of classes, each with a default sensitivity and handling |
+| **Privacy model** | One organization's sources, its own concepts, identifiers and terms, and its sharing rules |
+| **Presets** | Starting points by industry |
+| **Destination registry** | The actual services behind the destination categories, how each one processes content (`plaintext`, `tee`, `fhe`, `mpc` or `local`) and the evidence for each claim |
+| **Decision** | A query engine's answer to one check: verdict, findings, rules, obligations and evidence, with no data value |
+
+## Decision point and enforcement point
+
+The specification names two roles ([section 8](spec/spec.md#8-conformance)):
+
+- A **decision point** is a query engine. It applies the rules and returns a decision. A decision
+  holds no data value, so it can be kept as a record.
+- An **enforcement point** is whatever sends the content: a gateway, a proxy, an application or an
+  agent runtime. It sends content only as the decision allows, applies the transformation the action
+  names, and fulfills every obligation before sending.
+
+A check that an agent may skip is advice, not enforcement. Where a rule must hold, the check belongs
+in a component the agent cannot bypass.
+
+The fixtures in [`conformance/`](conformance/) fix the expected answers. A query engine conforms when
+it returns the expected action, rule and obligations for every case in `cases.json` and rejects every
+document in `invalid/`.
 
 ## A privacy model at a glance
 
@@ -116,15 +154,47 @@ rules:                                      # who may see what
 
 A complete, annotated example is in [`examples/`](examples/northwind-coaching.opp.yaml).
 
+### Rules that depend on how content is processed
+
+Since 0.2 an override can apply only for a named purpose, or only when the destination processes the
+content in a required way, and it can carry obligations for the sender. From
+[`conformance/model.opp.yaml`](conformance/model.opp.yaml):
+
+```yaml
+purposes:
+  - {id: medical_analysis, label: Clinical analysis of patient records}
+
+rules:
+  overrides:
+    - id: health-private-compute
+      target: special.health
+      destination: external_ai
+      purpose: medical_analysis
+      requires:
+        any_of:
+          - {mechanism: fhe, key_custody: client, plaintext_access: none}
+          - {mechanism: tee, assurance: verified, regions: [eu]}
+      action: allow
+      obligations: [enforce_mode, no_plaintext_fallback, check_output, record_decision]
+      reason: Approved by the data protection officer for clinical analysis on protected compute.
+```
+
+Health data may go to an external AI service for clinical analysis, but only through encrypted
+computation with client-held keys or through a verified enclave in the EU. Through an ordinary API,
+for another purpose, or once the evidence has expired, the answer stays `block`. The services and how
+they process content are described in a separate document, the destination registry; see
+[`examples/northwind.destinations.yaml`](examples/northwind.destinations.yaml).
+
 ## What is in this repository
 
 | Path | Contents |
 |---|---|
 | [`spec/spec.md`](spec/spec.md) | The specification (RFC 2119 language) |
-| [`schema/`](schema/) | JSON Schemas for the three document kinds: catalog, privacy model, presets |
-| [`catalog/baseline.catalog.yaml`](catalog/baseline.catalog.yaml) | 33 classes in 4 groups (personal, special-category, credentials, business-confidential), each referenced to GDPR, HIPAA, PCI DSS and the CCPA |
+| [`schema/`](schema/) | JSON Schemas for the four authored document kinds (catalog, privacy model, presets, destination registry) and the decision |
+| [`catalog/baseline.catalog.yaml`](catalog/baseline.catalog.yaml) | 179 classes in 6 groups (personal, personal financial, special-category, credentials, business-confidential, national identifiers), with references to 30 privacy laws and security standards |
 | [`presets/industries.preset.yaml`](presets/industries.preset.yaml) | Starting points for 15 industries, matched by NAICS 2022 code |
-| [`examples/`](examples/) | Annotated example privacy models |
+| [`examples/`](examples/) | An annotated example privacy model and destination registry |
+| [`conformance/`](conformance/) | Fixtures for query engines: one model, one registry, the expected answer for each case, and documents that must be rejected |
 | [`src/opp/`](src/opp/) | Reference implementation: loader, validator, rule resolution, `opp` CLI |
 | [`docs/architecture.md`](docs/architecture.md) | Architecture and design rules |
 | [`website/`](website/) | Source of [openprivacyprotocol.com](https://openprivacyprotocol.com/) |
@@ -149,6 +219,8 @@ opp.preset_for_naics("622110")["id"]                 # 'healthcare'
 
 ## Design principles
 
+- **OPP decides; it does not protect.** Redaction, encryption, confidential hardware and local
+  processing are ways to meet a condition. A rule can name any of them.
 - **Nothing leaves the organization.** Generators read sample values only to classify them and
   never write a value into a model, report or log.
 - **The standard does not depend on the tools.** Any vendor can produce or consume a privacy model.
@@ -166,12 +238,13 @@ on top instead of describing their data twice ([spec section 6](spec/spec.md#6-o
 
 ## Status and roadmap
 
-OPP is a **draft** (`0.1.0.dev0`); documents and schemas may change before `0.1.0`.
+OPP is a **draft** (`0.2.0.dev0`); documents and schemas may change before `0.2.0`.
 
 - [x] Specification, schemas, baseline catalog and industry presets
 - [x] Reference validator and rule resolution (Python)
 - [x] Generator and query engine with MCP and HTTP servers ([OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine))
 - [ ] OPP Model v1 release ([OPP Model](https://github.com/kannancet/open-privacy-protocol-model))
+- [x] Conformance fixtures for query engines ([`conformance/`](conformance/))
 - [ ] Conformance test suite for third-party generators and engines
 - [ ] `0.1.0` with a public comment period
 

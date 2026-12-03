@@ -19,7 +19,7 @@ building. OPP gives you five ways to say so in your privacy model.
 | Say what one field holds, or set its level | `sources` → `fields` | `crm.accounts.arr` is revenue, restricted |
 
 Nothing here can lower the protection the catalog gives a class. To share something more freely with one
-destination, add a [rule override](../spec/index.md#5-rules) with a reason.
+destination, add a [rule override](../spec/index.md#5-rules) with a reason. Since 0.2 an override can also be conditional: it applies only for a named purpose, or only when the destination processes the content in a required way, such as inside a verified enclave. See [Conditional overrides](concepts.md#conditional-overrides).
 
 ## 1. Reclassify a catalog class: revenue as restricted
 

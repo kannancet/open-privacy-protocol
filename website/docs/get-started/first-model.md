@@ -75,6 +75,11 @@ rules:
       reason: Notes are shared internally with the customer's name replaced.
 ```
 
+An override can also carry conditions: a purpose, a requirement on how the destination processes the
+content, and obligations for the sender. See [Conditional overrides](concepts.md#conditional-overrides).
+A model that uses them declares `opp: "0.2.0.dev0"`. This walkthrough uses none of the newer fields, so it
+is valid as written.
+
 ## Validate
 
 ```bash

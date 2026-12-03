@@ -14,6 +14,10 @@ information (PII): names, email addresses, phone numbers, account numbers, healt
 tools exist, but each one decides on its own what counts as PII and what to do with it. The
 **Open Privacy Protocol (OPP)** makes that decision explicit, portable and auditable.
 
+Redaction is one of the actions an OPP rule can name. It is not the whole standard: OPP says how sensitive
+information may be used and shared, and `redact`, `pseudonymize` and `generalize` are three ways to make
+content fit a rule.
+
 ## Why redaction alone is not enough
 
 | Common approach | The problem | What OPP adds |
@@ -51,6 +55,17 @@ opp-engine check acme.opp.yaml --dest external_ai \
 | `redact` | The value is removed and a typed placeholder left | Content the model does not need |
 | `block` | The content is not sent at all | Credentials, special-category data to external models |
 
+## When redaction is not the only answer
+
+Redaction and pseudonymization change content so that an ordinary API may receive it. Some work needs the
+real values, for example clinical analysis of a patient record. Since specification 0.2 a rule can allow
+that for a named purpose when the destination processes the content in a required way, such as inside a
+verified enclave, while the same content is still pseudonymized or blocked for an ordinary API. See
+[Encrypted and confidential inference](encrypted-inference.md).
+
+A clean check has limits too. It means the detectors found nothing; it is not proof that the content holds
+nothing sensitive.
+
 ## Covered PII and sensitive data
 
 Personal data (names, dates of birth, addresses, locations, emails, phones, usernames, government IDs,
@@ -60,6 +75,6 @@ membership, sex life, criminal records) and credentials. See the full [baseline 
 
 ## Next steps
 
-- [Get started](../get-started/index.md) in five minutes
+- [Get started](../get-started/index.md) in about ten minutes
 - [Connect an agent over MCP](../engine/agents.md)
 - [Confidential AI](confidential-ai.md): beyond PII, protect business secrets too

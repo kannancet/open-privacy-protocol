@@ -29,5 +29,11 @@ title: FAQ
     Baseline classes carry references to GDPR, HIPAA, PCI DSS and the CCPA. Organizations and
     industry presets can add others.
 
+??? question "Does OPP encrypt or protect data itself?"
+    No. OPP says what may be used where, and under which conditions. Redaction, pseudonymization,
+    encryption, trusted execution environments and local models are ways to meet a condition, and a rule
+    can name any of them. Encryption and enclaves protect content while it is processed. They do not
+    decide whether the use is permitted, for which purpose, or what happens to the result.
+
 ??? question "Is OPP stable?"
-    Not yet. It is a draft (`0.1.0.dev0`) and may change before `0.1.0`.
+    Not yet. It is a draft (`0.2.0.dev0`) and may change before `0.2.0`.

@@ -40,8 +40,8 @@ def _lc(text):
 
 def _page(ind, preset, classes, others):
     t = ind["title"]
-    desc = (f"How {_lc(t)} organizations use the Open Privacy Protocol for PII redaction, confidential AI and "
-            f"private LLM workflows. {ind['tagline']}")
+    desc = (f"How {_lc(t)} organizations use the Open Privacy Protocol to say how sensitive information may be used "
+            f"and shared with AI agents and LLMs, from PII redaction to confidential AI. {ind['tagline']}")
     out = [f"---\ntitle: {t} use cases\ndescription: \"{desc}\"\n---\n\n", NOTE,
            f'<p class="opp-uc-kicker">Use cases &middot; {t}</p>\n\n',
            f"# {t}: privacy for AI agents and LLMs\n\n",
@@ -85,17 +85,18 @@ def _page(ind, preset, classes, others):
 
 
 def _overview(presets):
-    out = ["---\ntitle: Use cases\ndescription: \"Open Privacy Protocol use cases by industry and by need: PII redaction for LLMs, "
-           "confidential AI, private LLM deployments and AI data governance in healthcare, finance, legal, HR and more.\"\n"
+    out = ["---\ntitle: Use cases\ndescription: \"Open Privacy Protocol use cases by industry and by need: how sensitive information may be used and "
+           "shared with AI, from PII redaction and confidential AI to encrypted inference, private LLMs and AI data governance.\"\n"
            "---\n\n", NOTE,
            "# Use cases\n\n",
-           '<p class="opp-uc-lead">One open standard for what is private, applied to the way each industry uses AI.</p>\n\n',
+           '<p class="opp-uc-lead">One open standard for how sensitive information may be used and shared, applied to the way each industry uses AI.</p>\n\n',
            "Every organization that lets agents and LLMs touch its data faces the same question: *What in this is private, "
            "and may it go there?* OPP answers it with one machine-readable privacy model. These pages show how.\n\n",
            "## By need\n\n<div class=\"grid cards\" markdown>\n\n",
            "-   **[PII redaction for LLMs](../solutions/pii-redaction.md)**\n\n    ---\n\n    Find and redact or pseudonymize personal data before prompts reach a model.\n\n",
            "-   **[Confidential AI](../solutions/confidential-ai.md)**\n\n    ---\n\n    Keep trade secrets, deal data and internal topics out of AI tools.\n\n",
            "-   **[Private LLM deployments](../solutions/private-llm.md)**\n\n    ---\n\n    Decide what may go to a self-hosted model versus a cloud API.\n\n",
+           "-   **[Encrypted and confidential inference](../solutions/encrypted-inference.md)**\n\n    ---\n\n    Decide what may go to an enclave or an encrypted service, for which purpose and under which obligations.\n\n",
            "-   **[AI data governance](../solutions/ai-data-governance.md)**\n\n    ---\n\n    One auditable policy for every agent, mapped to GDPR, HIPAA, PCI DSS and the CCPA.\n\n",
            "</div>\n\n## By industry\n\n<div class=\"grid cards\" markdown>\n\n"]
     for ind in INDUSTRIES:

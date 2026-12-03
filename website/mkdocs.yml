@@ -8,8 +8,9 @@
 site_name: Open Privacy Protocol
 site_url: https://openprivacyprotocol.com/
 site_description: >-
-  Open Privacy Protocol (OPP) is the open standard for PII redaction, confidential AI and private LLM
-  workflows: one privacy model tells every AI agent what is private and where it may go.
+  Open Privacy Protocol (OPP) is the open standard for saying how sensitive information may be used and
+  shared, whatever technology protects it. One privacy model tells every AI agent what is private, where
+  it may go and under which conditions, from PII redaction to confidential AI and private LLM workflows.
 site_author: The Open Privacy Protocol Authors
 repo_url: https://github.com/kannancet/open-privacy-protocol
 repo_name: open-privacy-protocol
@@ -76,7 +77,7 @@ markdown_extensions:
 
 extra:
   generator: false
-  keywords: "open privacy protocol, OPP, PII redaction, PII detection, LLM data privacy, confidential AI, confidential LLM, private LLM, AI data governance, AI DLP, data loss prevention for AI, pseudonymization, data classification, sensitive data discovery, GDPR, HIPAA, PCI DSS, CCPA, MCP, AI agents, open standard"
+  keywords: "open privacy protocol, OPP, PII redaction, PII detection, LLM data privacy, confidential AI, confidential LLM, private LLM, AI data governance, AI DLP, encrypted inference, confidential computing, data loss prevention for AI, pseudonymization, data classification, sensitive data discovery, GDPR, HIPAA, PCI DSS, CCPA, MCP, AI agents, open standard"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/kannancet/open-privacy-protocol
@@ -108,6 +109,7 @@ nav:
           - PII redaction for LLMs: solutions/pii-redaction.md
           - Confidential AI: solutions/confidential-ai.md
           - Private LLM deployments: solutions/private-llm.md
+          - Encrypted and confidential inference: solutions/encrypted-inference.md
           - AI data governance: solutions/ai-data-governance.md
       - By industry:
           - Healthcare: use-cases/healthcare.md

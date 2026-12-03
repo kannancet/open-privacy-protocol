@@ -27,6 +27,34 @@ OPP sharing rules are defined per **destination**. A private deployment maps nat
 The same content can be `allow` for `internal`, `pseudonymize` for `partner` and `block` for
 `external_ai`. Your router or gateway calls `check` once and acts on the verdict.
 
+## How each deployment processes content
+
+A destination category says what kind of party receives content. Since specification 0.2 a **destination
+registry** adds how each service processes it: `local` for a model you run yourself, `plaintext` for an
+ordinary API, `tee` for an enclave, `fhe` for encrypted computation. An entry from the fictional example
+registry, `examples/northwind.destinations.yaml`:
+
+```yaml
+destinations:
+  - id: office-llm
+    label: Model on the office server
+    category: internal
+    modes:
+      - id: local
+        mechanism: local
+        plaintext_access: provider
+        key_custody: client
+        retention: transient
+        assurance: approved
+        evidence:
+          - {kind: admin_approval, ref: "IT-0457"}
+```
+
+A rule can then require a mechanism, and a decision can carry the obligation `no_plaintext_fallback`: if
+the required mode is unavailable, the router must not quietly send the prompt to an ordinary API. It asks
+for a new decision. A private deployment is one way to meet a rule. Whether the use is permitted is still
+the rule's call.
+
 ## A routing pattern
 
 ```text
@@ -50,5 +78,6 @@ classification itself never needs a cloud call. Rules-only detection works with 
 ## Next steps
 
 - [PII redaction for LLMs](pii-redaction.md)
+- [Encrypted and confidential inference](encrypted-inference.md)
 - [Connecting agents](../engine/agents.md)
 - [Core concepts](../get-started/concepts.md)

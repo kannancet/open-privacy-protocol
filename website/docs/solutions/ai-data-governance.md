@@ -19,10 +19,11 @@ formats. The **Open Privacy Protocol** answers them in an open, vendor-neutral d
 |---|---|
 | Inventory of sensitive data | Sources, datasets and fields mapped to catalog classes |
 | Classification you can trust | Evidence on every entry, `proposed` until a person `certified` it |
-| Policy | Sensitivity × destination rules with per-class and per-concept overrides |
+| Policy | Sensitivity × destination rules with per-class and per-concept overrides, which can depend on the purpose and on how a destination processes content |
 | Regulatory mapping | Each class references GDPR, HIPAA, PCI DSS and CCPA provisions |
-| Enforcement | Any engine that conforms to the spec; [OPP Engine](../engine/index.md) is the reference |
-| Explanation | Every finding returns its class, sensitivity, action and reason |
+| Decision | Any query engine that conforms to the spec; [OPP Engine](../engine/index.md) is the reference |
+| Enforcement | The gateway, proxy, application or agent runtime that sends the content and fulfills the decision's obligations |
+| Explanation | Every finding returns its class, sensitivity, action, rule and reason; a decision records the destination and mode, the obligations and the evidence, without data values |
 
 ## Regulations
 
@@ -38,5 +39,6 @@ agents can all read, so changing a vendor does not mean rebuilding your policy.
 ## Next steps
 
 - [Use cases by industry](../use-cases/index.md)
+- [Encrypted and confidential inference](encrypted-inference.md): rules for enclaves and encrypted services
 - [JSON Schemas](../schemas.md) for tooling
 - [Community](../community.md): help shape the standard
