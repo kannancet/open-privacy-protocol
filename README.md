@@ -32,8 +32,9 @@
 
 ---
 
-**Open Privacy Protocol (OPP)** is the open, vendor-neutral standard for saying how sensitive
-information may be used and shared, whatever technology protects it. A YAML or JSON document, the
+**Open Privacy Protocol (OPP)** is the privacy context layer for AI: an open, vendor-neutral standard
+that tells agents and tools what is private, where it may go, how it must be protected there and for
+which purpose, whatever technology protects it. A YAML or JSON document, the
 **privacy model**, describes what an organization treats as private or confidential, where that data
 lives, and how it may be shared. Every agent, AI tool and data platform can read it *before* it
 shares, instead of each tool guessing on its own.

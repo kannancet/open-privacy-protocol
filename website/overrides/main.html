@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {#- SEO: titles, descriptions, social cards and structured data for every page. -#}
-{% set opp_home_title = "Open Privacy Protocol (OPP): Open Standard for How Sensitive Information May Be Used and Shared" %}
+{% set opp_home_title = "Open Privacy Protocol (OPP): The Privacy Context Layer for AI" %}
 {% set opp_title = "" if not page else opp_home_title if page.is_homepage else ((page.meta.title or page.title) | striptags) ~ " | Open Privacy Protocol (OPP)" %}
 {% set opp_desc = ((page.meta.description if page else "") or config.site_description) | striptags | trim %}
 {% set opp_url = (page.canonical_url if page else "") or config.site_url %}

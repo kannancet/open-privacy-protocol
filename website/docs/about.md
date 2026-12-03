@@ -1,6 +1,6 @@
 ---
 title: About Open Privacy Protocol
-description: "Why Open Privacy Protocol exists: the vision of an SSL-like privacy protocol for the AI era, the mission to give every organization an interoperable privacy layer for AI agents, and the founder behind it."
+description: "Why Open Privacy Protocol exists: the vision of an SSL-like privacy protocol for the AI era, the mission to become the universal privacy context layer for AI, and the founder behind it."
 hide: [navigation, toc]
 ---
 
@@ -8,7 +8,7 @@ hide: [navigation, toc]
 
 <p class="opp-uc-kicker">About</p>
 
-# The privacy layer for the AI era
+# The privacy context layer for the AI era
 
 <p class="opp-uc-lead">In the early days of the web, people were afraid to type their credit card number into a website, and with good reason: the number travelled across the network in plain text, readable by anyone sitting in between. SSL fixed that by encrypting the connection, and online shopping took off. AI agents now face the same moment. Every prompt, document and tool call they send can carry personal data and company secrets, and nothing tells them which parts are private or where they may go. Open Privacy Protocol is that missing layer, built in the open.</p>
 
@@ -25,7 +25,7 @@ A world where every AI agent, model and tool speaks one open protocol for privac
 <div class="opp-vm__card" markdown>
 <span class="opp-vm__label">Mission</span>
 
-### Give every organization an interoperable privacy layer for its agents
+### Become the universal privacy context layer for AI
 
 Help organizations describe once what they treat as private, where it lives and where it may go, in an open standard that every agent, LLM gateway and data platform can read, enforce and explain. Free, vendor-neutral and Apache-licensed, with reference tools that make adopting it a matter of minutes.
 </div>

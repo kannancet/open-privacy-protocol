@@ -89,7 +89,7 @@ def _overview(presets):
            "shared with AI, from PII redaction and confidential AI to encrypted inference, private LLMs and AI data governance.\"\n"
            "---\n\n", NOTE,
            "# Use cases\n\n",
-           '<p class="opp-uc-lead">One open standard for how sensitive information may be used and shared, applied to the way each industry uses AI.</p>\n\n',
+           '<p class="opp-uc-lead">One privacy context layer for AI, applied to the way each industry uses it: what is private, where it may go and under which conditions.</p>\n\n',
            "Every organization that lets agents and LLMs touch its data faces the same question: *What in this is private, "
            "and may it go there?* OPP answers it with one machine-readable privacy model. These pages show how.\n\n",
            "## By need\n\n<div class=\"grid cards\" markdown>\n\n",

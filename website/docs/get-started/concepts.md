@@ -4,8 +4,9 @@ title: Core concepts
 
 # Core concepts
 
-OPP is small on purpose. It says how sensitive information may be used and shared, whatever technology
-protects it. A handful of ideas cover the whole standard.
+OPP is small on purpose. It is the privacy context layer for AI: it says what is private, where it may
+go, how it must be protected there and for which purpose, whatever technology protects it. A handful of
+ideas cover the whole standard.
 
 ## Four documents and a decision
 

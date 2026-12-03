@@ -8,9 +8,9 @@
 site_name: Open Privacy Protocol
 site_url: https://openprivacyprotocol.com/
 site_description: >-
-  Open Privacy Protocol (OPP) is the open standard for saying how sensitive information may be used and
-  shared, whatever technology protects it. One privacy model tells every AI agent what is private, where
-  it may go and under which conditions, from PII redaction to confidential AI and private LLM workflows.
+  Open Privacy Protocol (OPP) is the privacy context layer for AI: an open standard that tells every AI
+  agent what is private, where it may go, how it must be protected there and for which purpose, across
+  PII redaction, confidential AI, encrypted inference and private LLM workflows.
 site_author: The Open Privacy Protocol Authors
 repo_url: https://github.com/kannancet/open-privacy-protocol
 repo_name: open-privacy-protocol

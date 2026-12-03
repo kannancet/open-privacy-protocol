@@ -1,7 +1,7 @@
 # OPP architecture
 
-OPP is an open standard for saying how sensitive information may be used and shared, whatever
-technology protects it, and an open toolkit that builds that description from the company's own data
+OPP is the privacy context layer for AI: an open standard that says what is private, where it may go,
+how it must be protected there and for which purpose, whatever technology protects it, and an open toolkit that builds that description from the company's own data
 and answers agents' questions about it. The standard says what is allowed and under which conditions.
 It does not provide the protection itself: redaction, encryption, confidential hardware and local
 processing are ways to meet a condition.
