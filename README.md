@@ -92,6 +92,7 @@ OPP fills that gap:
    `review` or `block`), the findings with their reasons, a version that is safe to send, and any
    obligations it must meet.
 4. **Enforce.** Whatever sends the content acts on the decision and fulfills its obligations first.
+   The reference engine decides; it does not enforce.
 
 ## Documents
 
@@ -125,7 +126,7 @@ document in `invalid/`.
 ## A privacy model at a glance
 
 ```yaml
-opp: "0.1.0.dev0"
+opp: "0.2.0.dev0"
 name: acme-coaching
 organization: Acme Coaching (fictional)
 catalog: {name: baseline, version: "0.1.0"}
@@ -133,8 +134,10 @@ catalog: {name: baseline, version: "0.1.0"}
 sources:
   - id: crm
     type: database
+    locator: postgresql://crm.internal/crm
     datasets:
       - name: public.coachees
+        type: table
         fields:
           - name: email
             classes:
@@ -143,12 +146,14 @@ sources:
 concepts:                                   # the organization's own confidential topics
   - id: org.coachee_notes
     label: Coachee session notes
+    description: Notes a coach writes about a named coachee's sessions and progress.
     extends: confidential.people
     sensitivity: restricted
     cues: [coaching session, next session]
+    status: certified
 
 identifiers:                                # its own ID formats
-  - {id: coachee_id, class: personal.record_identifier, pattern: "CE-[0-9]{6}"}
+  - {id: coachee_id, label: Coachee ID, class: personal.record_identifier, pattern: "CE-[0-9]{6}", status: certified}
 
 rules:                                      # who may see what
   overrides:
@@ -245,11 +250,13 @@ OPP is a **draft** (`0.2.0.dev0`); documents and schemas may change before `0.2.
 
 - [x] Specification, schemas, baseline catalog and industry presets
 - [x] Reference validator and rule resolution (Python)
-- [x] Generator and query engine with MCP and HTTP servers ([OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine))
+- [x] Python and JavaScript SDKs, alpha releases on PyPI and npm ([opp-python](https://github.com/kannancet/opp-python), [opp-js](https://github.com/kannancet/opp-js))
+- [x] Generator and query engine with MCP and HTTP servers; the 0.2 engine is on its main branch and not yet released on PyPI ([OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine))
 - [ ] OPP Model v1 release ([OPP Model](https://github.com/kannancet/open-privacy-protocol-model))
 - [x] Conformance fixtures for query engines ([`conformance/`](conformance/))
 - [ ] Conformance test suite for third-party generators and engines
-- [ ] `0.1.0` with a public comment period
+- [ ] Per-caller identity, verification of attestation evidence and signed decisions in the reference engine
+- [ ] `0.2.0`, after a public comment period on the draft
 
 
 <!-- opp-project:start -->

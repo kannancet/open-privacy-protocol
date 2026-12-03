@@ -27,7 +27,7 @@ A world where every AI agent, model and tool speaks one open protocol for privac
 
 ### Become the universal privacy context layer for AI
 
-Help organizations describe once what they treat as private, where it lives and where it may go, in an open standard that every agent, LLM gateway and data platform can read, enforce and explain. Free, vendor-neutral and Apache-licensed, with reference tools that make adopting it a matter of minutes.
+Help organizations describe once what they treat as private, where it lives, where it may go, how it must be protected there and for which purpose, in an open standard that every agent, LLM gateway and data platform can read, enforce and explain. Free, vendor-neutral and Apache-licensed, with reference tools to start from.
 </div>
 
 </div>
@@ -43,7 +43,9 @@ The web faced the same problem once. Before SSL, every site invented its own way
 | A standard handshake any browser and server understand | A standard privacy model any agent and tool understands |
 | Certificates say who you are talking to | Classes and concepts say what the data is |
 | Cipher suites set how traffic is protected | Sharing rules set how each class is handled for each destination |
-| Open specification, many implementations | Open specification, reference engine and model, any vendor can implement |
+| Open specification, many implementations | Open specification, reference engine and SDKs, any vendor can implement |
+
+The analogy stops there. SSL protects data by encrypting it. OPP does not encrypt or protect anything by itself: it says what may be used where and under which conditions. Redaction, encryption, enclaves and local models do the protecting, and a rule can require any of them.
 
 ## what we believe
 

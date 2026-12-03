@@ -50,13 +50,14 @@ concepts:
     extends: confidential.people
     sensitivity: restricted
     cues: [renewal risk, escalation, churn]
+    status: certified
 ```
 
 ## Identifiers and terms
 
 ```yaml
 identifiers:
-  - {id: customer_id, label: Customer ID, class: personal.record_identifier, pattern: "CU-[0-9]{6}"}
+  - {id: customer_id, label: Customer ID, class: personal.record_identifier, pattern: "CU-[0-9]{6}", status: certified}
 
 terms:
   - {term: Project Juniper, class: confidential.product, status: certified}
@@ -64,7 +65,9 @@ terms:
 
 ## Rules
 
-Start from the default matrix and add only the exceptions you need.
+Start from the default matrix and add only the exceptions you need. The concept above is restricted
+and extends a class whose handling is `block`, so by default it is blocked for every destination. This
+override lets it be shared inside the organization in pseudonymized form.
 
 ```yaml
 rules:

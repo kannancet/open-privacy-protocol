@@ -19,13 +19,19 @@ OPP sharing rules are defined per **destination**. A private deployment maps nat
 
 | Destination | Typical target |
 |---|---|
-| `internal` | Self-hosted or on-device models inside your network |
-| `partner` | A model provider under a data-processing agreement, or a named contractor |
-| `external_ai` | Public cloud LLM APIs and consumer AI assistants |
+| `internal` | Self-hosted or on-device models that your organization runs itself |
+| `partner` | A named outside party under contract that is not a model or agent, such as a payroll provider or a contractor |
+| `external_ai` | Any model or agent run by a third party: cloud LLM APIs, hosted assistants, and the same services offered in an enclave or under a data-processing agreement |
 | `public` | Anything published |
 
-The same content can be `allow` for `internal`, `pseudonymize` for `partner` and `block` for
-`external_ai`. Your router or gateway calls `check` once and acts on the verdict.
+A third-party model is always `external_ai`. An enclave, encrypted computation or a contract does not
+move a provider into `partner` or `internal`. It gives the provider's entry in the destination registry
+a better **mode**, and a rule can require that mode (next section).
+
+With the default rules, confidential content such as an email address is allowed for `internal` and
+handled (pseudonymized) for `external_ai`, and restricted content is blocked for `partner`,
+`external_ai` and `public`. Your router or gateway calls `check` for the destination it is about to use
+and acts on the verdict.
 
 ## How each deployment processes content
 
@@ -50,6 +56,34 @@ destinations:
           - {kind: admin_approval, ref: "IT-0457"}
 ```
 
+A hosted model that also offers an enclave stays in `external_ai` and gets two modes. From the same
+registry:
+
+```yaml
+  - id: hosted-llm
+    label: Hosted LLM API
+    category: external_ai
+    modes:
+      - id: api
+        mechanism: plaintext
+        plaintext_access: provider
+        key_custody: provider
+        retention: transient
+        assurance: asserted
+      - id: confidential
+        mechanism: tee
+        plaintext_access: enclave
+        key_custody: provider
+        retention: none
+        region: eu
+        assurance: verified
+        evidence:
+          - {kind: attestation, ref: "attestation-policy-2026-11", issued: "2026-11-01", expires: "2027-05-01", verifier: static}
+          - {kind: contract, ref: "DPA-2026-014"}
+```
+
+The contract is recorded as evidence for the mode. It does not change the category.
+
 A rule can then require a mechanism, and a decision can carry the obligation `no_plaintext_fallback`: if
 the required mode is unavailable, the router must not quietly send the prompt to an ordinary API. It asks
 for a new decision. A private deployment is one way to meet a rule. Whether the use is permitted is still
@@ -58,21 +92,29 @@ the rule's call.
 ## A routing pattern
 
 ```text
-request ──► opp-engine check --dest external_ai
+request ──► check, destination external_ai
               ├─ allow          ──► cloud LLM
-              ├─ pseudonymize   ──► cloud LLM with safe_content, restore names in the answer
-              └─ block / review ──► private LLM (or a person)
+              ├─ pseudonymize   ──► cloud LLM with safe_content
+              └─ block / review ──► check again, destination internal ──► private LLM (or a person)
 ```
+
+A `block` for the cloud is not a permission for the private model. Ask for a second decision for the
+destination you route to: with the default rules, restricted content is handled for `internal` too, so
+a class whose handling is `block`, such as health data, needs an override before even a local model may
+receive it. OPP Engine keeps pseudonyms consistent within one check and does not keep or return the
+mapping, so putting the original names back into an answer is the router's job. The engine returns
+the decision; the router or gateway is what enforces it.
 
 ## On-device detection
 
-[OPP Model](../model/index.md) is a small open-weight model that runs on an ordinary CPU, so
-classification itself never needs a cloud call. Rules-only detection works with no model at all.
+OPP Engine's built-in rules run locally with no model at all, so classification itself never needs a
+cloud call. [OPP Model](../model/index.md), a small detector designed to run on an ordinary CPU, is
+pre-release and not published yet.
 
 ## Why a standard
 
 - Switch models or providers without rewriting privacy logic.
-- Show auditors one document that explains every routing decision.
+- Show auditors one document that holds the rules behind every routing decision, and a decision record for each one.
 - Let every team's agents share the same definitions.
 
 ## Next steps

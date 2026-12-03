@@ -12,7 +12,7 @@ ideas cover the whole standard.
 
 | Document | What it holds | Typical file |
 |---|---|---|
-| **Catalog** | The shared vocabulary of classes: personal data, special-category data, credentials and business-confidential information | `baseline.catalog.yaml` |
+| **Catalog** | The shared vocabulary of classes: personal data, personal financial data, special-category data, credentials, business-confidential information and national identifiers | `baseline.catalog.yaml` |
 | **Privacy model** | One organization's representation: where its private data lives, its own concepts, identifier formats and terms, and its sharing rules | `acme.opp.yaml` |
 | **Presets** | Starting points by industry, matched by NAICS 2022 code | `industries.preset.yaml` |
 | **Destination registry** | The actual services behind the destination categories, how each one processes content, and the evidence for each claim | `acme.destinations.yaml` |
@@ -26,7 +26,7 @@ one deployment, so the two are kept apart. A query engine answers with a fifth k
 
 A **class** is a kind of private or confidential content defined in a catalog, such as
 `personal.email`, `special.health` or `confidential.financial`. Each class has a default
-sensitivity, a default handling, and references to the laws and standards that define it.
+sensitivity, a default handling and, where a law or standard names it, references to those provisions.
 
 Organizations can also make any catalog class stricter company-wide, and give it their own field names and
 phrases, with a **classification setting**; see [Customize for your company](customize.md).
@@ -80,6 +80,16 @@ organization reviewed the claim and recorded an approval, a contract or an audit
 (the claim was checked technically, for example with an attestation). An `asserted` claim never
 satisfies a rule, and evidence that has expired no longer counts.
 
+A request names either a category or a registry id. A category alone means an ordinary `plaintext`
+service with `asserted` assurance. A query engine resolves the destination and its mode from its own
+registry and does not accept a description of the mode from the caller. A model run by a third party is
+`external_ai` whatever its mode: an enclave or a contract gives the registry entry a better mode, not
+another category.
+
+The assurance level is a recorded claim with its evidence. The standard does not check an attestation
+itself; whoever writes the registry does, and an implementation may. The reference engine checks that
+evidence is listed and has not expired.
+
 The mechanism says who can read content while it is processed. It does not say whether the processing
 is permitted. That is what rules are for.
 
@@ -126,7 +136,12 @@ A query engine answers a check with a **decision**. Besides the verdict and the 
 the destination and mode that were used, the purpose and whether it was authorized or only asserted,
 the rules that applied, the evidence the mode's assurance rests on, digests of the content, the model
 and the registry, and the time window in which it may be acted on. A decision holds no data value, so
-it can be kept as an audit record.
+it can be kept as an audit record. It applies only to that content, that destination and that mode,
+until it expires. The specification does not define a signature for decisions.
+
+A decision also states the `stage` of the check: `input`, `output` or `tool_call`. Checking a model's
+answer, or a tool call an agent is about to make, is the same operation as checking a prompt: a check of
+that content against the destination it is about to go to.
 
 A decision can carry **obligations** for the party that sends the content:
 
@@ -138,6 +153,9 @@ A decision can carry **obligations** for the party that sends the content:
 | `record_decision` | Keep the decision, without data values, where it can be audited |
 | `human_approval` | Have a person approve this request before it is sent |
 
+When a decision carries obligations and the caller has not declared that it handles them, the engine
+answers `review` in place of a less strict verdict.
+
 ## Decision point and enforcement point
 
 The specification names two roles. A **decision point** is the query engine: it applies the rules and
@@ -145,6 +163,14 @@ returns a decision. An **enforcement point** is whatever sends the content: a ga
 application or an agent runtime. It sends content only as the decision allows, applies the
 transformation the action names, and fulfills every obligation before sending. A check that an agent
 may skip is advice, not enforcement.
+
+## Conformance
+
+The repository's `conformance/` directory fixes the expected answers: one privacy model, one destination
+registry, a list of cases with the expected action, rule and obligations, and documents that must be
+rejected. A query engine conforms when it returns the expected answer for every case and rejects every
+invalid document. A clean result means the engine's detectors found nothing. It is not proof that the
+content holds nothing sensitive.
 
 ## Evidence and status
 

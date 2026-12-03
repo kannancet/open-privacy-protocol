@@ -29,9 +29,11 @@ where that data may go.
 
 1. **The standard** (`open-privacy-protocol` repository). Four document kinds that people or
    generators write, YAML or JSON, and a fifth that a query engine returns:
-   - **Catalog**: the shared vocabulary of classes (personal data, special categories,
-     credentials, business-confidential), each with a default sensitivity and handling and its
-     references to GDPR, HIPAA, PCI DSS and CCPA. One baseline catalog ships with the standard.
+   - **Catalog**: the shared vocabulary of classes (personal data, personal financial data,
+     special categories, credentials, business-confidential information and national identifiers),
+     each with a default sensitivity and handling. Classes reference the provisions that name them
+     in 30 laws and standards, among them GDPR, HIPAA, PCI DSS, the CCPA, GLBA and ISO 27001. One
+     baseline catalog ships with the standard.
    - **Privacy model**: one company's representation. It says which fields of which sources hold
      which classes, the company's own confidential concepts, its identifier formats and terms,
      and its sharing rules by destination. A rule can depend on the purpose of a request and on
@@ -71,6 +73,10 @@ A check that an agent may skip is advice, not enforcement. An agent that calls `
 sends something else, or through another route, has not been stopped by anything. Where a rule must
 hold, the check belongs in a component the agent cannot bypass.
 
+The reference engine is a decision point only. It authorizes purposes per engine instance, not per
+caller. It records the evidence a mode lists and checks its expiry, and does not verify an attestation
+cryptographically. It does not sign decisions. The project does not ship an enforcement point.
+
 The `conformance/` directory holds the fixtures that define the expected behavior of a decision
 point: one privacy model, one destination registry, a list of cases with the expected action, rule
 and obligations, and documents that must be rejected.
@@ -85,27 +91,31 @@ and obligations, and documents that must be rejected.
 - **Explainable.** Every classification carries its evidence (a column-name hint, the share of
   sampled values matching a pattern, a detector) and a status (`proposed` or `certified`).
 - **Stricter wins.** When several entries apply to the same content, the strictest sensitivity and
-  handling apply. A company model can tighten the baseline catalog, never loosen a class's
-  references.
+  handling apply. A company model can make a catalog class stricter, never less protected. To share
+  something more freely with one destination, it adds a rule override with a reason.
 - **Protection is a condition, not the policy.** Encryption and enclaves protect content while it is
   processed. They do not decide whether a use is permitted, for which purpose, or what happens to
   the result. A rule can require them; a provider's own claim never satisfies a rule.
 - **Pluggable detection.** The query engine finds values with built-in rules (checksummed cards
   and IBANs, emails, phones, keys, the company's own identifier patterns and terms). A detector
   interface lets a machine-learning model add names, addresses, free-text categories and
-  company-specific concepts. OPP Model, the project's open-weight model, is the reference detector.
+  company-specific concepts. OPP Model is the project's reference detector; it is pre-release and not
+  published yet.
 
 ## Repository layout
 
-Three repositories, one project:
+Five repositories, one project:
 
 | Repository | Part | Holds | Released as |
 |---|---|---|---|
-| `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, conformance fixtures, validator | Python package `open-privacy-protocol`, versioned with the spec |
-| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Docker image | Python package `open-privacy-protocol-engine` and a Docker image |
-| `open-privacy-protocol-model` | OPP Model | the open-weight model, its training pipeline, evaluation and model card | ONNX model releases (`opp-model-v1`, ...) |
+| `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, conformance fixtures, reference validator and rule resolution (`src/opp`) | The specification draft, and the files the SDKs bundle |
+| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Dockerfile | Python package `open-privacy-protocol-engine`. The 0.2 engine is on the main branch; PyPI carries `0.1.0a1` |
+| `opp-python` | OPP for Python | the reference package with a client for OPP Engine | Python package `open-privacy-protocol` on PyPI (alpha) |
+| `opp-js` | OPP for JavaScript | the same API for Node.js, Bun and Deno | npm package `open-privacy-protocol` (alpha) |
+| `open-privacy-protocol-model` | OPP Model | the reference detector model, its training pipeline and evaluation | Not released yet; the repository is not public |
 
-The kit works without the model (rules only) and uses OPP Model when it is installed
-(`open-privacy-protocol-engine[model]`): names, addresses and organizations in free text, confidential topics without
-cue words, and the organization's own concepts matched by meaning. The model is trained only on
-synthetic and openly licensed data, never on any organization's data.
+The kit works without the model (rules only). Once a release of OPP Model exists, the engine can load it
+(`--opp-model`, with the `open-privacy-protocol-engine[model]` extra) to find names, addresses and
+organizations in free text and confidential topics without cue words, and to match the organization's
+own concepts by meaning. The model is trained only on synthetic and openly licensed data, never on any
+organization's data. Its scores have not yet been validated on human-reviewed text.

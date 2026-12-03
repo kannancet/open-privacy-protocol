@@ -80,7 +80,9 @@ destinations:
 
 A claim that only the provider makes is `asserted` and never satisfies a rule. `approved` needs a recorded
 approval, contract or audit report. `verified` needs an attestation or a known client build. Evidence that
-has expired no longer counts.
+has expired no longer counts. The level is recorded by whoever maintains the registry. The reference
+engine checks that the evidence is listed and has not expired; it does not verify an attestation or a
+client build itself.
 
 **2. A conditional override** in the privacy model says when restricted content may go there:
 
@@ -149,13 +151,14 @@ looks like this (digests shortened):
     "rules": ["health-private-compute"],
     "obligations": ["enforce_mode", "no_plaintext_fallback", "check_output", "record_decision"],
     "evidence": ["attestation-policy-7"],
-    "detectors": [{"id": "rules", "covers": ["special.health"]}]
+    "detectors": [{"id": "rules", "covers": ["API_KEY", "CARD", "EMAIL", "IBAN", "ID_NUMBER", "IP", "MAC", "PHONE", "SECRET"]}]
   }
 }
 ```
 
 The decision holds no data value, so it can be kept as a record. It applies only to that content, that
-destination and mode, until it expires.
+destination and mode, until it expires. It is not signed: the digests tie it to the content, the model
+and the registry, and keeping the record safe from changes is up to whoever stores it.
 
 ## What the obligations mean here
 

@@ -77,7 +77,7 @@ markdown_extensions:
 
 extra:
   generator: false
-  keywords: "open privacy protocol, OPP, PII redaction, PII detection, LLM data privacy, confidential AI, confidential LLM, private LLM, AI data governance, AI DLP, encrypted inference, confidential computing, data loss prevention for AI, pseudonymization, data classification, sensitive data discovery, GDPR, HIPAA, PCI DSS, CCPA, MCP, AI agents, open standard"
+  keywords: "open privacy protocol, OPP, privacy context layer, AI data policy, PII redaction, PII detection, LLM data privacy, confidential AI, confidential LLM, private LLM, AI data governance, AI DLP, encrypted inference, confidential computing, data loss prevention for AI, pseudonymization, data classification, sensitive data discovery, GDPR, HIPAA, PCI DSS, CCPA, MCP, AI agents, open standard"
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/kannancet/open-privacy-protocol
@@ -87,6 +87,7 @@ nav:
   - Home: index.md
   - Get started:
       - get-started/index.md
+      - Adopt OPP: get-started/adopt.md
       - Core concepts: get-started/concepts.md
       - Your first privacy model: get-started/first-model.md
       - Customize for your company: get-started/customize.md

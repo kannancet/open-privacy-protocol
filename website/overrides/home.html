@@ -21,8 +21,9 @@
       <p class="opp-brand__sub opp-reveal" data-delay="2">
         Open Privacy Protocol is the open standard that gives AI the context it lacks about data: what is
         private, where it may go, how it must be protected there, and for which purpose.
-        Redaction, encryption, enclaves and local models are ways to meet a condition. Like TLS for transport, it is
-        one shared layer instead of every tool inventing its own. Unlike TLS, it does not encrypt anything.
+        It answers one question before anything is shared: may this content go there, in that way, for this
+        purpose? Redaction, encryption, enclaves and local models are ways to meet a condition. OPP is the layer
+        that decides which one is required. It does not encrypt or protect anything itself.
       </p>
       <div class="opp-actions opp-reveal" data-delay="3">
         <a class="opp-btn opp-btn--primary" href="{{ 'spec/' | url }}">View the specification</a>
@@ -36,7 +37,7 @@
         <li><strong>MCP &middot; HTTP</strong><span>Agent ready</span></li>
       </ul>
     </div>
-    <a class="opp-brand__scroll" href="#how-opp-works" aria-label="Scroll to the next section"><span></span></a>
+    <a class="opp-brand__scroll" href="#context" aria-label="Scroll to the next section"><span></span></a>
   </section>
 
   <!-- ============ Problem and solution ============ -->
@@ -50,7 +51,7 @@
           <ul>
             <li><b>Agents act on real data.</b> They read CRMs, tickets, contracts and inboxes, then send text to cloud models, partners and other tools, thousands of times a day.</li>
             <li><b>Privacy knowledge is not machine-readable.</b> What counts as confidential lives in policy PDFs, spreadsheets and people's heads. An agent cannot read any of it.</li>
-            <li><b>Every tool guesses on its own.</b> Each AI product ships its own PII filter with its own rules, so the same customer record is protected in one tool and leaked by the next.</li>
+            <li><b>Every tool guesses on its own.</b> Each AI product ships its own PII filter with its own rules, so the same customer record is held back by one tool and passed on by the next.</li>
             <li><b>Generic filters miss your secrets.</b> They catch emails and card numbers, but not an unannounced acquisition, a client code like <code>CE-204817</code> or a patient's diagnosis written in plain words.</li>
           </ul>
           <p class="opp-ps__result">The result: organizations either block AI or accept a risk they cannot measure or explain to a regulator.</p>
@@ -59,18 +60,18 @@
           <p class="opp-ps__label">The solution</p>
           <ul>
             <li><b>Describe it once, in open files every tool reads.</b> A privacy model lists what data you hold, what is sensitive, your own confidential topics and ID formats, and where each kind may go and under which conditions. Agents, LLM gateways, RAG pipelines and data platforms apply identical rules, because they read the same standard.</li>
-            <li><b>Protection is a way to meet a rule.</b> Redaction, pseudonymization, encryption, enclaves and local models each protect content in a different way. A rule can require any of them. None of them decides whether a use is permitted.</li>
-            <li><b>One question before every share.</b> <i>"May this go there, for this purpose?"</i> returns one decision: allow, pseudonymize, redact, review or block, with the reasons, the obligations the sender must meet, and a record that holds no data value.</li>
+            <li><b>Protection is a way to meet a rule.</b> Redaction, pseudonymization, encrypted inference, enclaves and local models each protect content in a different way. A rule can require any of them. None of them decides whether a use is permitted.</li>
+            <li><b>One question before every share.</b> <i>"May this go there, for this purpose?"</i> returns one decision: allow, generalize, pseudonymize, redact, review or block, with the rule that decided, the obligations the sender must meet, and a record that holds no data value.</li>
             <li><b>Your data stays home.</b> The model is generated and checked on your own machines; no data value is ever written into it or sent anywhere.</li>
           </ul>
-          <p class="opp-ps__result">The result: teams can use AI on real data, with protection they can audit, explain and change in one place.</p>
+          <p class="opp-ps__result">The result: teams can use AI on real data, with decisions they can audit, explain and change in one place.</p>
         </div>
       </div>
       <div class="opp-ps__now opp-reveal" data-delay="3">
         <p class="opp-ps__label">Why it matters now</p>
         <div class="opp-ps__now-grid">
           <div><b>Agents are moving from chat to action.</b><span>An assistant that only answers can leak a sentence. An agent that emails, files and posts can leak a database.</span></div>
-          <div><b>Regulation is catching up.</b><span>GDPR, HIPAA and PCI DSS already govern where personal data may go, and the EU AI Act adds data-governance duties for AI systems. A policy PDF cannot show that an agent followed them.</span></div>
+          <div><b>Regulation is catching up.</b><span>Laws and standards such as GDPR, HIPAA and PCI DSS already restrict where certain data may go, and the EU AI Act adds data-governance duties for AI systems. A policy PDF cannot show that an agent followed them.</span></div>
           <div><b>Standards win early or not at all.</b><span>The web settled on one encryption protocol instead of thousands. Privacy for AI needs the same shared layer before every vendor locks in its own.</span></div>
         </div>
       </div>
@@ -94,21 +95,75 @@
     </div>
   </section>
 
+  <!-- ============ The context a decision needs ============ -->
+  <section class="opp-section" id="context">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">What the standard defines</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Four pieces of context in,<br>one decision out</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">
+        Whether content may be shared is never a property of the content alone. OPP gives every tool the same four
+        answers and one way to combine them. The values below are a real case from the specification's test fixtures.
+      </p>
+      <div class="opp-ctx opp-reveal" data-delay="2" role="img" aria-label="Four pieces of context, what the content is, where it is going, how it is processed there and why, combine into one decision with obligations">
+        <div class="opp-ctx__in">
+          <div class="opp-ctx__card">
+            <p class="opp-ctx__q">What is it?</p>
+            <p class="opp-ctx__v"><code>special.health</code></p>
+            <p class="opp-ctx__d">A class from the shared catalog, or one of your own concepts, with a sensitivity: <b>restricted</b>.</p>
+            <p class="opp-ctx__src">catalog &middot; privacy model</p>
+          </div>
+          <div class="opp-ctx__card">
+            <p class="opp-ctx__q">Where is it going?</p>
+            <p class="opp-ctx__v"><code>vendor-x</code> <span>external_ai</span></p>
+            <p class="opp-ctx__d">One of four destination categories, and the actual service behind it.</p>
+            <p class="opp-ctx__src">destination registry</p>
+          </div>
+          <div class="opp-ctx__card">
+            <p class="opp-ctx__q">How is it processed there?</p>
+            <p class="opp-ctx__v"><code>tee</code> <span>verified</span></p>
+            <p class="opp-ctx__d">Plaintext API, enclave, encrypted inference, multi-party computation or local, and how far the claim is backed.</p>
+            <p class="opp-ctx__src">mode &middot; evidence</p>
+          </div>
+          <div class="opp-ctx__card">
+            <p class="opp-ctx__q">For which purpose?</p>
+            <p class="opp-ctx__v"><code>medical_analysis</code> <span>authorised</span></p>
+            <p class="opp-ctx__d">A named use the organization declared. Stating a purpose is not the same as being authorised for it.</p>
+            <p class="opp-ctx__src">purposes &middot; engine configuration</p>
+          </div>
+        </div>
+        <div class="opp-ctx__arrow" aria-hidden="true"><span>rules</span></div>
+        <div class="opp-ctx__out">
+          <p class="opp-ctx__q">The decision</p>
+          <p class="opp-ctx__verdict"><span class="opp-tag" data-a="allow">allow</span> <code>health-private-compute</code></p>
+          <p class="opp-ctx__d">Allowed, and only like this:</p>
+          <ul class="opp-ctx__obl">
+            <li><code>enforce_mode</code> send only through this mode</li>
+            <li><code>no_plaintext_fallback</code> if it is unavailable, do not send</li>
+            <li><code>check_output</code> ask again before the answer goes on</li>
+            <li><code>record_decision</code> keep the record, without values</li>
+          </ul>
+          <p class="opp-ctx__alt">Same content, ordinary API: <span class="opp-tag" data-a="block">block</span></p>
+        </div>
+      </div>
+      <p class="opp-center opp-quick__more opp-reveal"><a href="{{ 'get-started/concepts/' | url }}">Core concepts &rarr;</a> &nbsp;&middot;&nbsp; <a href="{{ 'spec/' | url }}">The specification &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ============ The four parts, in plain language ============ -->
   <section class="opp-section opp-explain">
     <div class="opp-wrap">
       <p class="opp-kicker opp-center opp-reveal">The building blocks</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">A file that describes your data,<br>and the tools that enforce it</h2>
-      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP is a document format, the specification that defines it, an engine that writes and checks it, and a model that reads free text. Most teams start with the first and the third; the other two do their work behind them.</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Open documents that describe your data,<br>and the tools that apply them</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP is a set of plain documents, the specification that defines them, an engine that writes them and answers checks, and a model that reads free text. Most teams start with the first and the third; the other two do their work behind them.</p>
       <div class="opp-explain__grid">
 
         <article class="opp-explain__card opp-reveal" data-delay="1">
           <span class="opp-explain__num">1</span>
-          <p class="opp-explain__tag">The document</p>
-          <h3>The privacy model</h3>
-          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which databases and documents hold personal or confidential information, your own secret topics and ID formats, and what may go where, under which conditions.</p>
+          <p class="opp-explain__tag">The documents</p>
+          <h3>Privacy model and destination registry</h3>
+          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which sources hold personal or confidential information, your own secret topics and ID formats, and what may go where, for which purpose. A second file (<code>acme.destinations.yaml</code>) lists the services you actually use and how each one processes content.</p>
           <p class="opp-explain__why"><b>Think of it as</b> a privacy policy written for machines instead of lawyers.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> generate a first draft with OPP Engine, review it, then keep it next to your agents.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> generate a first draft of the model with OPP Engine, review it, write the registry by hand, and keep both in git next to your agents.</p>
           <a href="{{ 'get-started/first-model/' | url }}">Write your first model &rarr;</a>
         </article>
 
@@ -116,7 +171,7 @@
           <span class="opp-explain__num">2</span>
           <p class="opp-explain__tag">The standard</p>
           <h3>OPP Spec</h3>
-          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what a privacy model must contain, how its rules are applied and what a decision must record, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
+          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what each document must contain, how the rules are resolved, what a decision must record and what it means to conform, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
           <p class="opp-explain__why"><b>Think of it as</b> the grammar that lets every tool read the same model the same way.</p>
           <p class="opp-explain__how"><b>How to use it:</b> you rarely touch it directly. Tool builders read it; everyone else validates with <code>opp validate</code>.</p>
           <a href="{{ 'spec/' | url }}">Read the specification &rarr;</a>
@@ -126,9 +181,9 @@
           <span class="opp-explain__num">3</span>
           <p class="opp-explain__tag">The tool</p>
           <h3>OPP Engine</h3>
-          <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"Is this safe to send there?"</i></p>
-          <p class="opp-explain__why"><b>Think of it as</b> a privacy checkpoint every agent passes before it shares.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp]"</code>, run <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
+          <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"May this go there, in that way, for this purpose?"</i> The answer is a decision, with obligations and a record.</p>
+          <p class="opp-explain__why"><b>Think of it as</b> the decision point. Whatever sends the content, a gateway, a proxy or your application, is the enforcement point.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp] @ git+https://github.com/kannancet/open-privacy-protocol-engine"</code>, run <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
           <a href="{{ 'engine/' | url }}">Explore the engine &rarr;</a>
         </article>
 
@@ -136,9 +191,9 @@
           <span class="opp-explain__num">4</span>
           <p class="opp-explain__tag">The AI</p>
           <h3>OPP Model</h3>
-          <p class="opp-explain__what"><b>What it is:</b> a small, free AI model that reads text and spots private details rules alone miss: people's names, addresses, health topics, and your own confidential subjects.</p>
-          <p class="opp-explain__why"><b>Think of it as</b> the engine's eyes for free text, running on a laptop, with nothing sent to a cloud.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> optional, and in training now. Once a release is out, download it and start the engine with <code>--opp-model</code>.</p>
+          <p class="opp-explain__what"><b>What it is:</b> a small model, in development, designed to spot private details rules alone miss: people's names, addresses, health topics, and your own confidential subjects. No release is published yet.</p>
+          <p class="opp-explain__why"><b>Think of it as</b> the engine's eyes for free text, designed to run on a laptop so text does not have to go to a cloud to be classified.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> optional, and pre-release: its scores are not yet checked against human-reviewed data. Once a release is out, start the engine with <code>--opp-model</code>.</p>
           <a href="{{ 'model/' | url }}">Meet the model &rarr;</a>
         </article>
 
@@ -147,53 +202,60 @@
   </section>
 
   <!-- ============ Flow ============ -->
-  <section class="opp-section">
+  <section class="opp-section opp-section--tint" id="how-it-works">
     <div class="opp-wrap">
       <p class="opp-kicker opp-center opp-reveal">How it works</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From scattered data to one verdict</h2>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From scattered data to one decision</h2>
       <p class="opp-center opp-sub opp-reveal" data-delay="2">
-        Sources are described once, on your own machines. Every agent then asks the same model before it shares.
+        Three steps. You describe your data once. A decision point answers before every share. Whatever sends the
+        content enforces the answer. The standard defines the documents, the answer and both roles.
       </p>
-      <figure class="opp-flow opp-reveal" data-delay="2">
-        <svg viewBox="0 0 1000 300" role="img" aria-labelledby="flow-t">
-          <title id="flow-t">Sources flow through OPP Engine into a privacy model, which agents query before sharing</title>
-          <defs>
-            <linearGradient id="fl-a" x1="0" x2="1"><stop offset="0" stop-color="#5689F5"/><stop offset="1" stop-color="#8964F4"/></linearGradient>
-          </defs>
-          <!-- links -->
-          <g class="opp-flow__links" fill="none" stroke-width="1.5">
-            <path id="l1" d="M170 70 C 270 70, 270 150, 360 150"/>
-            <path id="l2" d="M170 150 L 360 150"/>
-            <path id="l3" d="M170 230 C 270 230, 270 150, 360 150"/>
-            <path id="l4" d="M520 150 L 610 150"/>
-            <path id="l5" d="M770 150 C 840 150, 840 70, 900 70"/>
-            <path id="l6" d="M770 150 L 900 150"/>
-            <path id="l7" d="M770 150 C 840 150, 840 230, 900 230"/>
-          </g>
-          <!-- packets -->
-          <g class="opp-flow__packets">
-            <circle r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="3.2s" begin="2s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle>
-            <circle r="3.5"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle>
-            <circle r="3.5" class="p-ok"><animateMotion dur="2.4s" begin=".2s" repeatCount="indefinite"><mpath href="#l5"/></animateMotion></circle>
-            <circle r="3.5" class="p-mid"><animateMotion dur="2.4s" begin="1s" repeatCount="indefinite"><mpath href="#l6"/></animateMotion></circle>
-            <circle r="3.5" class="p-stop"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#l7"/></animateMotion></circle>
-          </g>
-          <!-- source nodes -->
-          <g class="opp-flow__node"><rect x="30" y="48" width="140" height="44" rx="10"/><text x="100" y="75">Databases</text></g>
-          <g class="opp-flow__node"><rect x="30" y="128" width="140" height="44" rx="10"/><text x="100" y="155">Files &amp; docs</text></g>
-          <g class="opp-flow__node"><rect x="30" y="208" width="140" height="44" rx="10"/><text x="100" y="235">Web pages</text></g>
-          <!-- engine -->
-          <g class="opp-flow__node opp-flow__node--engine"><rect x="360" y="112" width="160" height="76" rx="14"/><text x="440" y="146">OPP Engine</text><text x="440" y="166" class="sub">generate &middot; review</text></g>
-          <!-- model -->
-          <g class="opp-flow__node opp-flow__node--model"><rect x="610" y="104" width="160" height="92" rx="14" stroke="url(#fl-a)"/><text x="690" y="142" class="mono">acme.opp.yaml</text><text x="690" y="164" class="sub">privacy model</text></g>
-          <!-- outcomes -->
-          <g class="opp-flow__out o-ok"><rect x="900" y="52" width="90" height="36" rx="18"/><text x="945" y="75">allow</text></g>
-          <g class="opp-flow__out o-mid"><rect x="900" y="132" width="90" height="36" rx="18"/><text x="945" y="155">redact</text></g>
-          <g class="opp-flow__out o-stop"><rect x="900" y="212" width="90" height="36" rx="18"/><text x="945" y="235">block</text></g>
-        </svg>
-      </figure>
+      <div class="opp-pipe opp-reveal" data-delay="2">
+
+        <div class="opp-pipe__stage">
+          <p class="opp-pipe__num"><span>1</span> Describe <em>once, on your own machines</em></p>
+          <div class="opp-pipe__chips"><span>Databases</span><span>Files &amp; documents</span><span>Web pages</span></div>
+          <div class="opp-pipe__down" aria-hidden="true"></div>
+          <div class="opp-pipe__box opp-pipe__box--dark"><b>OPP Engine</b><span><code>generate</code>, then people review and certify</span></div>
+          <div class="opp-pipe__down" aria-hidden="true"></div>
+          <div class="opp-pipe__docs">
+            <div class="opp-pipe__doc"><code>acme.opp.yaml</code><b>Privacy model</b><span>what is sensitive, your own concepts, ID formats, purposes and sharing rules</span></div>
+            <div class="opp-pipe__doc"><code>acme.destinations.yaml</code><b>Destination registry</b><span>the services you use, how each processes content, and the evidence</span></div>
+          </div>
+          <p class="opp-pipe__note">No data value is ever written into either document.</p>
+        </div>
+
+        <div class="opp-pipe__stage">
+          <p class="opp-pipe__num"><span>2</span> Decide <em>before every share</em></p>
+          <div class="opp-pipe__box"><b>The request</b><span>the content, the destination and its mode, the purpose, and the stage: input, output or tool call</span></div>
+          <div class="opp-pipe__down" aria-hidden="true"></div>
+          <div class="opp-pipe__box opp-pipe__box--dark"><b>Decision point</b><span>OPP Engine, or any conforming engine</span>
+            <ol>
+              <li>Find what the content holds</li>
+              <li>Look up each rule: purpose, mode, evidence</li>
+              <li>Take the strictest action</li>
+            </ol>
+          </div>
+          <div class="opp-pipe__down" aria-hidden="true"></div>
+          <div class="opp-pipe__box opp-pipe__box--accent"><b>The decision</b><span>verdict, the rule that decided, obligations, digests and an expiry. No data value.</span></div>
+        </div>
+
+        <div class="opp-pipe__stage">
+          <p class="opp-pipe__num"><span>3</span> Enforce <em>where content leaves</em></p>
+          <div class="opp-pipe__box opp-pipe__box--dark"><b>Enforcement point</b><span>a gateway, a proxy, your application or an agent runtime</span></div>
+          <div class="opp-pipe__down" aria-hidden="true"></div>
+          <ul class="opp-pipe__routes">
+            <li data-a="allow"><b>allow</b><span>send as is</span></li>
+            <li data-a="pseudonymize"><b>generalize &middot; pseudonymize &middot; redact</b><span>send the transformed content</span></li>
+            <li data-a="allow"><b>allow, with obligations</b><span>only through the required mode: an enclave, encrypted inference or a local model</span></li>
+            <li data-a="review"><b>review</b><span>a person approves first</span></li>
+            <li data-a="block"><b>block</b><span>do not send</span></li>
+          </ul>
+          <p class="opp-pipe__loop"><b>Then check the answer.</b> An answer or a tool call is content too. Before it goes anywhere else, it goes back to step 2.</p>
+        </div>
+
+      </div>
+      <p class="opp-center opp-pipe__foot opp-reveal">A check that an agent may skip is advice. A rule holds where the enforcement point is in the path the content takes.</p>
     </div>
   </section>
 
@@ -203,15 +265,16 @@
     <div class="opp-wrap opp-hero__grid">
       <div class="opp-hero__copy">
         <p class="opp-kicker opp-reveal">See it work</p>
-        <h2 class="opp-h2 opp-demo__title opp-reveal" data-delay="1">One question before every share:<br>is this safe to send there?</h2>
+        <h2 class="opp-h2 opp-demo__title opp-reveal" data-delay="1">One question before every share:<br>may this go there, like that?</h2>
         <p class="opp-demo__text opp-reveal" data-delay="2">
-          The console replays real checks from OPP Engine against an example privacy model. An agent sends the
-          text it is about to share and where it is going; the engine finds the private values, applies the
-          organization's rules and returns one verdict, with the reasons and a safe version to send.
+          The console replays real checks from OPP Engine against an example privacy model and destination
+          registry. Watch the same session notes get blocked on an ordinary API, allowed inside a verified
+          enclave with obligations, and blocked again when the answer is about to be published.
         </p>
         <ol class="opp-demo__steps opp-reveal" data-delay="3">
           <li><b>Find</b> emails, IDs, cards and the organization's own confidential topics.</li>
-          <li><b>Decide</b> one action per destination: allow, pseudonymize, redact or block.</li>
+          <li><b>Decide</b> one action for this destination, mode and purpose, and name the rule.</li>
+          <li><b>Oblige</b> the sender: use this mode, check the output, keep the record.</li>
           <li><b>Explain</b> every finding, so agents and auditors know what happened and why.</li>
         </ol>
         <a class="opp-demo__link opp-reveal" data-delay="4" href="{{ 'engine/agents/' | url }}">Connect an agent over MCP or HTTP &rarr;</a>
@@ -225,12 +288,15 @@
         </div>
         <div class="opp-console__body">
           <div class="opp-console__row"><span class="opp-k">destination</span><span class="opp-console__dest">external_ai</span></div>
+          <div class="opp-console__row"><span class="opp-k">mode</span><span class="opp-console__mode">plaintext &middot; asserted</span></div>
+          <div class="opp-console__row"><span class="opp-k">purpose</span><span class="opp-console__purpose">-</span></div>
           <div class="opp-console__input"><span class="opp-prompt">&rsaquo;</span><span class="opp-console__text"></span><span class="opp-caret"></span></div>
           <div class="opp-console__findings"></div>
           <div class="opp-console__verdict"><span class="opp-k">verdict</span><span class="opp-verdict-pill">&nbsp;</span></div>
+          <div class="opp-console__row opp-console__oblrow"><span class="opp-k">obligations</span><span class="opp-console__obl"></span></div>
           <div class="opp-console__safe"><span class="opp-k">safe_content</span><span class="opp-console__safetext"></span></div>
         </div>
-        <div class="opp-console__foot"><span class="opp-console__dots"></span><span>Real verdicts from OPP Engine on the example model</span></div>
+        <div class="opp-console__foot"><span class="opp-console__dots"></span><span class="opp-console__title">Real decisions from OPP Engine</span></div>
       </div>
     </div>
 
@@ -238,9 +304,40 @@
       <dl class="opp-stats opp-reveal" data-delay="3">
         <div><dt data-count="{{ config.extra.catalog_classes }}">{{ config.extra.catalog_classes }}</dt><dd>baseline classes</dd></div>
         <div><dt data-count="15">15</dt><dd>industry presets</dd></div>
-        <div><dt data-count="4">4</dt><dd>destinations</dd></div>
-        <div><dt data-count="6">6</dt><dd>actions, one verdict</dd></div>
+        <div><dt data-count="5">5</dt><dd>processing mechanisms</dd></div>
+        <div><dt data-count="6">6</dt><dd>actions, one decision</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <!-- ============ Layers ============ -->
+  <section class="opp-section">
+    <div class="opp-wrap">
+      <p class="opp-kicker opp-center opp-reveal">Not a protection technology</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Protection answers how.<br>OPP answers whether.</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">
+        Each technology below protects content in one place. None of them knows what your organization treats
+        as sensitive, whether a use is permitted, or what happens to the answer. That is the layer OPP defines, and
+        it works with all of them.
+      </p>
+      <div class="opp-layers opp-reveal" data-delay="2">
+        <div class="opp-layers__row"><b>TLS</b><span>the connection</span><i>Can anyone read it on the way?</i></div>
+        <div class="opp-layers__row"><b>Redaction and pseudonymization</b><span>single values</span><i>Which values are removed or replaced before sending?</i></div>
+        <div class="opp-layers__row"><b>Confidential computing (TEE)</b><span>content in use</span><i>Is plaintext confined to attested hardware?</i></div>
+        <div class="opp-layers__row"><b>Encrypted inference (FHE)</b><span>content in use</span><i>Can the service compute without reading at all?</i></div>
+        <div class="opp-layers__row"><b>Local models</b><span>where it runs</span><i>Does the content stay on your own systems?</i></div>
+        <div class="opp-layers__row opp-layers__row--opp"><b>Open Privacy Protocol</b><span>the decision</span><i>Is this use permitted, which of the above does it require, and can that be shown afterwards?</i></div>
+      </div>
+      <div class="opp-layers__gaps opp-reveal" data-delay="3">
+        <p class="opp-ps__label">What even encrypted inference leaves open</p>
+        <ul>
+          <li><b>What is sensitive.</b> Encryption protects whatever it is given. Someone still has to say that a codename or a diagnosis matters.</li>
+          <li><b>Whether the use is allowed.</b> A service that cannot read the content can still be the wrong place for it.</li>
+          <li><b>The answer.</b> It is decrypted on your side and then goes to an email, a log or another tool.</li>
+          <li><b>The proof.</b> An auditor asks what was decided, under which policy, and what the sender had to do.</li>
+        </ul>
+        <a class="opp-demo__link" href="{{ 'solutions/encrypted-inference/' | url }}">Rules for encrypted and confidential inference &rarr;</a>
+      </div>
     </div>
   </section>
 
@@ -248,20 +345,20 @@
   <section class="opp-section opp-section--tint">
     <div class="opp-wrap">
       <p class="opp-kicker opp-center opp-reveal">Where it fits</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Add one check wherever data leaves your system</h2>
-      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP sits between your data and anything that might share it. Pick the place that matches your architecture; the privacy model is the same everywhere.</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Put the decision wherever data leaves your system</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP sits between your data and anything that might share it. Pick the place that matches your architecture; the privacy model and the registry are the same everywhere.</p>
       <div class="opp-fit">
         <div class="opp-fit__card opp-reveal" data-delay="1">
           <p class="opp-fit__where">AI agents and assistants</p>
           <h3>Give the agent a <code>check</code> tool</h3>
-          <p>Run OPP Engine as an MCP server. The agent calls <code>check</code> before it emails, posts or sends a prompt, and uses the safe version it gets back.</p>
+          <p>Run OPP Engine as an MCP server. The agent calls <code>check</code> before it emails, posts or sends a prompt, and again on the answer. This guides a cooperative agent; it does not stop one that skips the call.</p>
           <span class="opp-fit__use">Claude, Cursor, any MCP client &middot; custom agents</span>
         </div>
         <div class="opp-fit__card opp-reveal" data-delay="2">
           <p class="opp-fit__where">LLM gateway or proxy</p>
           <h3>Check every prompt before it leaves</h3>
-          <p>Your gateway calls <code>POST /v1/check</code> with destination <code>external_ai</code>, forwards the pseudonymized text, and blocks restricted content. The gateway sends the content itself, so an agent cannot skip the check.</p>
-          <span class="opp-fit__use">AI gateways &middot; internal LLM APIs &middot; private vs cloud routing</span>
+          <p>Your gateway calls <code>POST /v1/check</code> with the destination, mode and purpose, sends only as the decision allows and fulfils its obligations. The gateway sends the content itself, so an agent cannot skip the check.</p>
+          <span class="opp-fit__use">AI gateways &middot; internal LLM APIs &middot; routing between plaintext, enclave, encrypted and local</span>
         </div>
         <div class="opp-fit__card opp-reveal" data-delay="3">
           <p class="opp-fit__where">RAG and data pipelines</p>
@@ -272,8 +369,8 @@
         <div class="opp-fit__card opp-reveal" data-delay="4">
           <p class="opp-fit__where">CI and governance</p>
           <h3>Treat privacy as code</h3>
-          <p>Keep <code>acme.opp.yaml</code> in git, review changes in pull requests, and run <code>opp validate</code> in CI so every tool reads a correct model.</p>
-          <span class="opp-fit__use">GitHub Actions &middot; audits &middot; GDPR, HIPAA, PCI DSS evidence</span>
+          <p>Keep <code>acme.opp.yaml</code> in git, review changes in pull requests, and run <code>opp validate</code> in CI so every tool reads a correct model. The engine can write one line per decision, with no content in it.</p>
+          <span class="opp-fit__use">GitHub Actions &middot; change review &middot; a decision log for audits</span>
         </div>
       </div>
     </div>
@@ -282,31 +379,42 @@
   <!-- ============ Quick start ============ -->
   <section class="opp-section">
     <div class="opp-wrap">
-      <p class="opp-kicker opp-center opp-reveal">Quick start</p>
-      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">From zero to a protected agent in three steps</h2>
+      <p class="opp-kicker opp-center opp-reveal">Adopt the standard</p>
+      <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Connect, build, deploy</h2>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">Three phases take an organization from scattered data to a decision point every agent and gateway can ask. All of it runs on your own machines.</p>
       <div class="opp-steps3">
         <div class="opp-steps3__item opp-reveal" data-delay="1">
           <span>1</span>
-          <h3>Install the engine</h3>
-          <pre><code>pip install "open-privacy-protocol-engine[server,mcp]"</code></pre>
-          <p>Runs on your machine or server. Nothing is sent anywhere.</p>
+          <h3>Connect your data sources</h3>
+          <pre><code>pip install "open-privacy-protocol-engine[server,mcp] @ git+https://github.com/kannancet/open-privacy-protocol-engine"
+
+opp-engine generate "$CRM_URL" ./exports ./policies \
+  --name acme --org "Acme" --industry healthcare \
+  -o acme.opp.yaml --report review.md</code></pre>
+          <p>Databases, MongoDB, files, documents and web pages. Use a read-only account; values are sampled in memory and never written anywhere.</p>
         </div>
         <div class="opp-steps3__item opp-reveal" data-delay="2">
           <span>2</span>
-          <h3>Generate your privacy model</h3>
-          <pre><code>opp-engine generate postgresql://localhost/crm ./docs \
-  --name acme --org "Acme" \
-  -o acme.opp.yaml --report review.md</code></pre>
-          <p>Review <code>review.md</code>, mark entries <code>certified</code>, then <code>opp validate</code> and commit.</p>
+          <h3>Build and customize the model</h3>
+          <pre><code># review.md: certify, correct, delete
+# add concepts, identifiers, terms,
+# purposes and rules; write the registry
+opp validate acme.opp.yaml acme.destinations.yaml
+git commit -am "Privacy model and registry"</code></pre>
+          <p>The engine drafts; people decide. Add what only your organization knows, and list the services you use with the evidence for each mode.</p>
         </div>
         <div class="opp-steps3__item opp-reveal" data-delay="3">
           <span>3</span>
-          <h3>Serve it to your agents</h3>
-          <pre><code>opp-engine serve acme.opp.yaml --mcp
-opp-engine serve acme.opp.yaml --http 127.0.0.1:8765</code></pre>
-          <p>Then call <code>check</code> from your code, as below.</p>
+          <h3>Deploy the decision engine</h3>
+          <pre><code>OPP_TOKEN=... opp-engine serve acme.opp.yaml \
+  --http 0.0.0.0:8765 \
+  --destinations acme.destinations.yaml \
+  --allow-purpose medical_analysis \
+  --decision-log decisions.jsonl</code></pre>
+          <p>Run it on your own infrastructure, over HTTP for gateways or MCP for agents, in a container if you like. The 0.2 engine is installed from GitHub until its release reaches PyPI. Then call <code>check</code> from your code, as below.</p>
         </div>
       </div>
+      <p class="opp-center opp-quick__more opp-reveal"><a href="{{ 'get-started/adopt/' | url }}">The full adoption guide: connect, build, deploy &rarr;</a></p>
       <div class="opp-tabs opp-reveal" data-delay="2">
         <div class="opp-tabs__bar" role="tablist" aria-label="Call OPP from your code"><button type="button" role="tab" data-tab="python" aria-selected="true">Python</button><button type="button" role="tab" data-tab="ts">TypeScript</button><button type="button" role="tab" data-tab="mcp">MCP agent</button><button type="button" role="tab" data-tab="http">HTTP</button></div>
         <pre role="tabpanel" data-pane="python"><code>pip install open-privacy-protocol
@@ -319,6 +427,7 @@ r = engine.check("Email jane.doe@example.com about CE-204817",
 
 if r["verdict"] in ("block", "review"):
     raise PermissionError(r["summary"])
+# obligations(r) from opp.client: fulfil each one before sending, or do not send
 send_to_llm(r["safe_content"] or text)</code></pre><pre role="tabpanel" data-pane="ts" hidden><code>npm install open-privacy-protocol
 
 import { EngineClient } from "open-privacy-protocol";
@@ -327,6 +436,7 @@ const engine = new EngineClient("http://127.0.0.1:8765", { token: "change-me" })
 const r = await engine.check("Email jane.doe@example.com about CE-204817", "external_ai");
 
 if (r.verdict === "block" || r.verdict === "review") throw new Error(r.summary);
+// mustEnforce(r): fulfil each obligation before sending, or do not send
 await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-pane="mcp" hidden><code>// claude_desktop_config.json, .cursor/mcp.json or any MCP client
 {
   "mcpServers": {
@@ -338,7 +448,8 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
 }
 
 // Tell the agent: before sending data outside the system it came from,
-// call `check` and send `safe_content` instead of the original.</code></pre><pre role="tabpanel" data-pane="http" hidden><code>curl -s http://127.0.0.1:8765/v1/check \
+// call `check` and send `safe_content` instead of the original. If the
+// decision has obligations, fulfil each one or do not send.</code></pre><pre role="tabpanel" data-pane="http" hidden><code>curl -s http://127.0.0.1:8765/v1/check \
   -H "Authorization: Bearer change-me" \
   -H "content-type: application/json" \
   -d '{"content": "Email jane.doe@example.com about CE-204817",
@@ -356,10 +467,11 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
     <div class="opp-wrap opp-split">
       <div>
         <p class="opp-kicker opp-reveal">Inside the file</p>
-        <h2 class="opp-h2 opp-reveal" data-delay="1">What a privacy model contains</h2>
+        <h2 class="opp-h2 opp-reveal" data-delay="1">What the documents contain</h2>
         <p class="opp-reveal" data-delay="2">
-          One YAML or JSON file per organization, usually kept in git. OPP Engine writes the first draft from your
-          sources; people review it and add what only they know. Its blocks, all optional except the first two:
+          The privacy model is one YAML or JSON file per organization, usually kept in git. OPP Engine writes the
+          first draft from your sources; people review it and add what only they know. Its blocks, all optional
+          except the first two:
         </p>
         <ul class="opp-checks">
           <li class="opp-reveal" data-delay="2"><b><code>catalog</code></b> The shared list of {{ config.extra.catalog_classes }} data classes the file builds on, such as <code>personal.email</code> or <code>special.health</code>.</li>
@@ -367,13 +479,14 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
           <li class="opp-reveal" data-delay="3"><b><code>classifications</code></b> How your company classifies catalog classes, for example revenue as restricted, under your own field names.</li>
           <li class="opp-reveal" data-delay="3"><b><code>concepts</code></b> Your own confidential topics, with the cue phrases that reveal them.</li>
           <li class="opp-reveal" data-delay="4"><b><code>identifiers</code> and <code>terms</code></b> Your ID formats and code names, so they are recognized anywhere.</li>
-          <li class="opp-reveal" data-delay="5"><b><code>rules</code></b> Exceptions to the default sharing rules, per destination. An exception can depend on the purpose and on how the destination processes the content, and can carry obligations for the sender.</li>
+          <li class="opp-reveal" data-delay="5"><b><code>purposes</code> and <code>rules</code></b> The uses you allow, and exceptions to the default sharing rules per destination. An exception can depend on the purpose and on how the destination processes the content, and can carry obligations for the sender.</li>
+          <li class="opp-reveal" data-delay="5"><b>The destination registry</b> A second file: each service you use, the modes it offers (plaintext, enclave, encrypted, local) and the evidence behind each claim, with an expiry.</li>
         </ul>
         <a class="opp-demo__link opp-reveal" data-delay="5" href="{{ 'get-started/first-model/' | url }}">Write one by hand, step by step &rarr;</a>
       </div>
       <div class="opp-code opp-reveal" data-delay="2">
         <div class="opp-code__bar"><span></span><span></span><span></span><em>acme.opp.yaml</em></div>
-<pre><code><span class="k">opp</span>: <span class="s">"0.1.0.dev0"</span>
+<pre><code><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
 <span class="k">name</span>: acme
 <span class="k">catalog</span>: {<span class="k">name</span>: baseline, <span class="k">version</span>: <span class="s">"0.1.0"</span>}
 
@@ -391,13 +504,38 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
     <span class="k">extends</span>: confidential.financial
     <span class="k">cues</span>: [special discount, custom price]
 
-<span class="k">identifiers</span>:
-  - {<span class="k">id</span>: customer_id, <span class="k">pattern</span>: <span class="s">"CU-[0-9]{6}"</span>}
+<span class="k">purposes</span>:
+  - {<span class="k">id</span>: medical_analysis, <span class="k">label</span>: Clinical analysis}
 
 <span class="k">rules</span>:
   <span class="k">overrides</span>:
+    <span class="c"># never, whatever protects it</span>
     - {<span class="k">target</span>: org.pricing_exceptions,
-       <span class="k">destination</span>: external_ai, <span class="k">action</span>: block}</code></pre>
+       <span class="k">destination</span>: external_ai, <span class="k">action</span>: block}
+    <span class="c"># allowed, but only on protected compute</span>
+    - <span class="k">id</span>: health-private-compute
+      <span class="k">target</span>: special.health
+      <span class="k">destination</span>: external_ai
+      <span class="k">purpose</span>: medical_analysis
+      <span class="k">requires</span>: {<span class="k">mechanism</span>: tee, <span class="k">assurance</span>: verified}
+      <span class="k">action</span>: allow
+      <span class="k">obligations</span>: [enforce_mode, check_output]</code></pre>
+        <div class="opp-code__bar opp-code__bar--second"><span></span><span></span><span></span><em>acme.destinations.yaml</em></div>
+<pre><code><span class="k">opp</span>: <span class="s">"0.2.0.dev0"</span>
+<span class="k">name</span>: acme-destinations
+<span class="k">destinations</span>:
+  - <span class="k">id</span>: hosted-llm
+    <span class="k">category</span>: external_ai
+    <span class="k">modes</span>:
+      - <span class="k">id</span>: confidential
+        <span class="k">mechanism</span>: tee
+        <span class="k">plaintext_access</span>: enclave
+        <span class="k">key_custody</span>: provider
+        <span class="k">retention</span>: none
+        <span class="k">assurance</span>: verified
+        <span class="k">evidence</span>:
+          - {<span class="k">kind</span>: attestation, <span class="k">ref</span>: <span class="s">"policy-7"</span>,
+             <span class="k">expires</span>: <span class="s">"2027-06-30"</span>}</code></pre>
       </div>
     </div>
   </section>
@@ -438,7 +576,7 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
       <span>Repositories and packages</span>
       <a href="https://github.com/kannancet/open-privacy-protocol"><b>open-privacy-protocol</b> Spec</a>
       <a href="https://github.com/kannancet/open-privacy-protocol-engine"><b>open-privacy-protocol-engine</b> Engine</a>
-      <a href="https://github.com/kannancet/open-privacy-protocol-model"><b>open-privacy-protocol-model</b> Model</a>
+      
       <a href="https://github.com/kannancet/opp-python"><b>opp-python</b> pip</a>
       <a href="https://github.com/kannancet/opp-js"><b>opp-js</b> npm</a>
     </div>
@@ -448,9 +586,9 @@ await sendToLlm(r.safe_content ?? text);</code></pre><pre role="tabpanel" data-p
   <section class="opp-section">
     <div class="opp-wrap opp-principles">
       <div class="opp-reveal" data-delay="1"><h3>Nothing leaves</h3><p>Generators read sample values only to classify them and never write a value anywhere.</p></div>
-      <div class="opp-reveal" data-delay="2"><h3>Stricter wins</h3><p>When several entries apply, the strictest action applies. Models tighten, never loosen.</p></div>
-      <div class="opp-reveal" data-delay="3"><h3>Tool-independent</h3><p>The standard does not depend on any implementation. Anyone can build a generator or engine.</p></div>
-      <div class="opp-reveal" data-delay="4"><h3>Open governance</h3><p>Open source under the Apache License 2.0, developed in the open with public review.</p></div>
+      <div class="opp-reveal" data-delay="2"><h3>Stricter wins</h3><p>When several findings apply, the strictest action applies. A looser exception has to be an explicit rule, and a conditional rule never lifts a plain block.</p></div>
+      <div class="opp-reveal" data-delay="3"><h3>Tool-independent</h3><p>The standard does not depend on any implementation or protection technology. Shared conformance fixtures let anyone build an engine and check it.</p></div>
+      <div class="opp-reveal" data-delay="4"><h3>Decide, then enforce</h3><p>An engine decides. Whatever sends the content enforces. Open source under the Apache License 2.0, developed in the open.</p></div>
     </div>
   </section>
 

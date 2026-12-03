@@ -1,6 +1,6 @@
 ---
 title: Confidential AI and confidential LLM use
-description: "Use LLMs on confidential business data without leaking trade secrets, deal terms or unreleased products. Open Privacy Protocol describes what your organization keeps confidential and how it may be used, so every AI agent and service respects it."
+description: "Use LLMs on confidential business data without leaking trade secrets, deal terms or unreleased products. Open Privacy Protocol describes what your organization keeps confidential and how it may be used, so every AI agent and service can check before it shares."
 ---
 
 <p class="opp-uc-kicker">Solutions &middot; Confidential AI</p>
@@ -18,28 +18,36 @@ under which conditions.
 
 ## What "confidential" means to an agent
 
-The baseline catalog includes business-confidential classes alongside personal data:
+The baseline catalog includes 33 business-confidential classes alongside personal data. Seven of the
+broadest:
 
 | Class | Examples |
 |---|---|
 | `confidential.marking` | Documents labelled *confidential*, *internal only*, *privileged* |
-| `confidential.financial` | Unreleased results, forecasts, pricing, margins, deal terms |
+| `confidential.financial` | Non-public financial information that fits no more specific class |
 | `confidential.people` | Performance reviews, disciplinary matters, compensation |
 | `confidential.legal` | Privileged advice, litigation, settlements |
 | `confidential.security` | Internal hostnames, architecture, vulnerabilities |
 | `confidential.customers` | Customer lists, contracts, pipeline |
 | `confidential.product` | Roadmaps, codenames, unreleased features |
 
-Organizations add their own **concepts** on top, each with cue phrases and a description that the
-open-weight [OPP Model](../model/index.md) can match by meaning:
+More specific classes cover revenue, margins, forecasts, pricing, planned deals, source code, privileged
+communications and more; see the [baseline catalog](../catalog.md). Topic classes are found from cue
+phrases, so a text that discusses a secret without any cue can pass unnoticed.
+
+Organizations add their own **concepts** on top, each with cue phrases and a description. The
+[OPP Model](../model/index.md), which is pre-release and not published yet, is designed to match
+concepts by meaning from that description:
 
 ```yaml
 concepts:
   - id: org.project_juniper
     label: Project Juniper acquisition
+    description: The planned acquisition known inside the company as Project Juniper, its valuation and its terms.
     extends: confidential.financial
     sensitivity: restricted
     cues: [Project Juniper, target valuation, term sheet]
+    status: certified
 
 terms:
   - {term: Project Juniper, class: confidential.financial, status: certified}
@@ -48,14 +56,16 @@ terms:
 ## Confidential LLM workflows
 
 - **Drafting with cloud assistants.** Agents check content before sending it to `external_ai`;
-  restricted topics are blocked with a reason, the rest is pseudonymized.
-- **Retrieval-augmented generation.** Index documents with their OPP classes and filter retrieved
-  chunks by the destination of the answer.
+  with the default rules, confidential topics are blocked with a reason, and personal values such as
+  names and email addresses are pseudonymized.
+- **Retrieval-augmented generation.** Check retrieved chunks against the destination of the answer
+  before they are added to a prompt. OPP Engine does not include a retriever; your pipeline calls
+  `check`.
 - **Agent tool calls.** An MCP server gives every agent the same `check` tool, so policies do not
   depend on how each agent was written. Where a rule must hold, put the check in a gateway or proxy the
   agent cannot bypass: a check that an agent may skip is advice, not enforcement.
-- **Partner sharing.** The `partner` destination has its own rules, so contractors see what the
-  contract covers and nothing more.
+- **Partner sharing.** The `partner` destination has its own rules, so a model can say what a
+  contractor may receive. By default, restricted content is blocked for partners.
 
 ## Works with your confidential computing stack
 
@@ -76,9 +86,12 @@ rules:
       reason: Deal documents may be summarized only inside a verified enclave.
 ```
 
-The override applies only when the service is listed in your destination registry with a `tee` mode whose
-attestation has been checked and has not expired. A provider's own claim is not enough. Through any other
-mode the content stays blocked. See [Encrypted and confidential inference](encrypted-inference.md) and
+The override applies only when the service is listed in your destination registry with a `tee` mode
+recorded as `verified`, with attestation evidence that has not expired. A provider's own claim is not
+enough. Through any other mode the content stays blocked. OPP Engine checks that the evidence is listed
+and unexpired. It does not verify the attestation itself, so whoever maintains the registry has to check
+it before recording the mode as `verified`. The obligations are carried out by whatever sends the
+content, not by the engine. See [Encrypted and confidential inference](encrypted-inference.md) and
 [Private LLM deployments](private-llm.md).
 
 ## Next steps

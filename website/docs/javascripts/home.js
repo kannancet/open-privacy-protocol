@@ -81,7 +81,9 @@
   if (con) {
     var tEl = con.querySelector(".opp-console__text"), fEl = con.querySelector(".opp-console__findings"),
       vEl = con.querySelector(".opp-verdict-pill"), sEl = con.querySelector(".opp-console__safetext"),
-      dEl = con.querySelector(".opp-console__dest"), dots = con.querySelector(".opp-console__dots");
+      dEl = con.querySelector(".opp-console__dest"), dots = con.querySelector(".opp-console__dots"),
+      mEl = con.querySelector(".opp-console__mode"), pEl = con.querySelector(".opp-console__purpose"),
+      oEl = con.querySelector(".opp-console__obl"), cap = con.querySelector(".opp-console__title");
     fetch(root.getAttribute("data-demo")).then(function (r) { return r.json(); }).then(function (cases) {
       dots.innerHTML = cases.map(function () { return "<i></i>"; }).join("");
       var ci = 0;
@@ -89,7 +91,12 @@
         var c = cases[ci];
         [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === ci); });
         con.classList.remove("is-done");
-        dEl.textContent = c.destination; fEl.innerHTML = ""; vEl.textContent = " "; vEl.removeAttribute("data-a");
+        var dest = c.destination;
+        dEl.textContent = dest.id ? dest.id + " (" + dest.category + ")" : dest.category;
+        if (mEl) mEl.textContent = (dest.mode ? dest.mode + " \u00b7 " : "") + dest.mechanism + " \u00b7 " + dest.assurance;
+        if (pEl) pEl.textContent = c.purpose ? c.purpose.id + " \u00b7 " + c.purpose.status : "-";
+        if (oEl) oEl.textContent = "";
+        if (cap && c.title) cap.textContent = c.title + (c.stage && c.stage !== "input" ? " (stage: " + c.stage + ")" : ""); fEl.innerHTML = ""; vEl.textContent = " "; vEl.removeAttribute("data-a");
         sEl.textContent = ""; tEl.textContent = "";
         var i = 0, speed = reduce ? 0 : 18;
         (function type() {
@@ -111,9 +118,13 @@
           setTimeout(function () {
             vEl.textContent = c.verdict; vEl.setAttribute("data-a", c.verdict);
             sEl.textContent = c.safe_content == null ? "null (do not send)" : c.safe_content;
+            if (oEl) {
+              if (c.obligations && c.obligations.length) oEl.innerHTML = c.obligations.map(function (o) { return "<i>" + esc(o) + "</i>"; }).join("");
+              else oEl.textContent = "-";
+            }
             con.classList.add("is-done");
             ci = (ci + 1) % cases.length;
-            setTimeout(play, reduce ? 6000 : 4200);
+            setTimeout(play, reduce ? 7000 : 5200);
           }, reduce ? 0 : 260 * (shown.length + 1) + 200);
         })();
       }

@@ -1,13 +1,13 @@
 ---
 title: PII redaction for LLMs and AI agents
-description: "Redact or pseudonymize PII before prompts reach an LLM. Open Privacy Protocol defines what counts as personal data, how to detect it and how to handle it for each destination: an open standard for LLM data privacy."
+description: "Redact or pseudonymize PII before prompts reach an LLM. Open Privacy Protocol defines what counts as personal data and how it may be handled for each destination. Redaction is one of the actions a rule can name."
 ---
 
 <p class="opp-uc-kicker">Solutions &middot; PII redaction</p>
 
 # PII redaction for LLMs and AI agents
 
-<p class="opp-uc-lead">Strip or replace personal data before it reaches a model, using rules your whole organization shares.</p>
+<p class="opp-uc-lead">Decide what happens to personal data before it reaches a model, using rules your whole organization shares.</p>
 
 Every prompt, retrieved document and tool call that an AI agent sends can carry personally identifiable
 information (PII): names, email addresses, phone numbers, account numbers, health details. PII redaction
@@ -16,7 +16,8 @@ tools exist, but each one decides on its own what counts as PII and what to do w
 
 Redaction is one of the actions an OPP rule can name. It is not the whole standard: OPP says how sensitive
 information may be used and shared, and `redact`, `pseudonymize` and `generalize` are three ways to make
-content fit a rule.
+content fit a rule. OPP itself does not remove anything: the rules name the action, and a tool such as
+OPP Engine or your gateway applies it.
 
 ## Why redaction alone is not enough
 
@@ -37,7 +38,8 @@ content fit a rule.
 3. **Decide.** The sharing rules resolve each finding to one action for the destination, and the
    strictest action wins.
 4. **Transform.** The agent receives `safe_content`: values replaced by consistent placeholders such
-   as `<EMAIL_1>` or removed, with a list of what changed and why.
+   as `<EMAIL_1>` or removed, with the findings that say what was found and why, and a decision record.
+   Sending `safe_content` instead of the original is up to the caller.
 
 ```bash
 opp-engine check acme.opp.yaml --dest external_ai \
@@ -51,9 +53,13 @@ opp-engine check acme.opp.yaml --dest external_ai \
 | Action | What happens | Use it for |
 |---|---|---|
 | `generalize` | A coarser value: a year instead of a date, a city instead of an address | Analytics and reporting |
-| `pseudonymize` | A consistent substitute you can map back | Drafting, summarising, anything that must keep who-is-who |
+| `pseudonymize` | A consistent substitute that the organization can map back | Drafting, summarising, anything that must keep who-is-who |
 | `redact` | The value is removed and a typed placeholder left | Content the model does not need |
 | `block` | The content is not sent at all | Credentials, special-category data to external models |
+
+Two limits of the reference engine: it keeps pseudonyms consistent within one check and does not keep or
+return the mapping, so mapping values back is the caller's job; and it generalizes a date of birth to its
+year, while other generalized values become a typed placeholder such as `[ADDRESS]`.
 
 ## When redaction is not the only answer
 
@@ -70,8 +76,11 @@ nothing sensitive.
 
 Personal data (names, dates of birth, addresses, locations, emails, phones, usernames, government IDs,
 account and card numbers, record identifiers, online and vehicle identifiers, images, affiliations),
-GDPR special categories (health, genetic, biometric, ethnic origin, political opinion, belief, trade-union
-membership, sex life, criminal records) and credentials. See the full [baseline catalog](../catalog.md).
+personal financial data, GDPR special categories (health, genetic, biometric, ethnic origin, political
+opinion, belief, trade-union membership, sex life, criminal records), credentials and national
+identifiers. See the full [baseline catalog](../catalog.md). The catalog defines the classes. Which of
+them a given tool can find depends on its detectors: OPP Engine's built-in rules find values with a
+fixed shape, and names and addresses in free text need a model-based detector.
 
 ## Next steps
 

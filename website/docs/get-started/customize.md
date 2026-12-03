@@ -63,7 +63,7 @@ concepts:
     status: certified
 ```
 
-With [OPP Model](../model/index.md) installed, the engine also matches the concept by meaning, using its description.
+With an [OPP Model](../model/index.md) release loaded, the engine can also match the concept by meaning, using its description. The model is pre-release, and this matching is used only when a release marks it ready.
 
 ## 3. Identifiers and terms
 
@@ -87,7 +87,7 @@ sources:
         type: table
         fields:
           - name: arr
-            classes: [{class: confidential.revenue, status: certified}]
+            classes: [{class: confidential.revenue, confidence: 1.0, status: certified}]
             sensitivity: restricted
 ```
 

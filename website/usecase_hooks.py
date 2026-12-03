@@ -68,17 +68,19 @@ def _page(ind, preset, classes, others):
     if preset.get("typical_documents"):
         out.append("**Documents where they appear:** " + "; ".join(preset["typical_documents"]) + ".\n\n")
 
-    cid, clabel, cext, cues = ind["concept"]
+    cid, clabel, cext, cues, cdesc = ind["concept"]
     iid, ilabel, iclass, pattern = ind["identifier"]
     out.append(f"## Start from the {_lc(t)} preset\n\n"
                "Generate a draft privacy model from your own sources, on your own machines:\n\n"
                f"```bash\nopp-engine generate postgresql://readonly@db/main ./exports \\\n"
                f"    --name acme --org \"Acme\" --industry {ind['naics']} -o acme.opp.yaml --report review.md\n```\n\n"
                "Then add what makes your organization different, for example:\n\n"
-               f"```yaml\nconcepts:\n  - id: {cid}\n    label: {clabel}\n    extends: {cext}\n    cues: {cues}\n\n"
-               f"identifiers:\n  - {{id: {iid}, label: {ilabel}, class: {iclass}, pattern: \"{pattern}\"}}\n```\n\n"
-               "Agents then call `check` before they share, and receive a verdict, the reasons and a safe version to send. "
-               "See [Connecting agents](../engine/agents.md).\n\n")
+               f"```yaml\nconcepts:\n  - id: {cid}\n    label: {clabel}\n    description: {cdesc}\n    extends: {cext}\n    cues: {cues}\n    status: certified\n\n"
+               f"identifiers:\n  - {{id: {iid}, label: {ilabel}, class: {iclass}, pattern: \"{pattern}\", status: certified}}\n```\n\n"
+               "Agents then call `check` before they share, and receive a verdict, the reasons, a safe version to send and a "
+               "decision record. The scenarios above describe the baseline catalog's default rules; a privacy model can "
+               "make them stricter, or add overrides with a reason. The check is a decision: the application or gateway "
+               "that sends the content has to act on it. See [Connecting agents](../engine/agents.md).\n\n")
 
     out.append("## Other industries\n\n" + " · ".join(f"[{o['title']}]({o['slug']}.md)" for o in others) + "\n")
     return "".join(out)
@@ -93,11 +95,11 @@ def _overview(presets):
            "Every organization that lets agents and LLMs touch its data faces the same question: *What in this is private, "
            "and may it go there?* OPP answers it with one machine-readable privacy model. These pages show how.\n\n",
            "## By need\n\n<div class=\"grid cards\" markdown>\n\n",
-           "-   **[PII redaction for LLMs](../solutions/pii-redaction.md)**\n\n    ---\n\n    Find and redact or pseudonymize personal data before prompts reach a model.\n\n",
-           "-   **[Confidential AI](../solutions/confidential-ai.md)**\n\n    ---\n\n    Keep trade secrets, deal data and internal topics out of AI tools.\n\n",
+           "-   **[PII redaction for LLMs](../solutions/pii-redaction.md)**\n\n    ---\n\n    Decide which personal data is redacted, pseudonymized or blocked before prompts reach a model.\n\n",
+           "-   **[Confidential AI](../solutions/confidential-ai.md)**\n\n    ---\n\n    Describe trade secrets, deal data and internal topics so AI tools can check before they share.\n\n",
            "-   **[Private LLM deployments](../solutions/private-llm.md)**\n\n    ---\n\n    Decide what may go to a self-hosted model versus a cloud API.\n\n",
            "-   **[Encrypted and confidential inference](../solutions/encrypted-inference.md)**\n\n    ---\n\n    Decide what may go to an enclave or an encrypted service, for which purpose and under which obligations.\n\n",
-           "-   **[AI data governance](../solutions/ai-data-governance.md)**\n\n    ---\n\n    One auditable policy for every agent, mapped to GDPR, HIPAA, PCI DSS and the CCPA.\n\n",
+           "-   **[AI data governance](../solutions/ai-data-governance.md)**\n\n    ---\n\n    One policy every agent can read, with a record of each decision and classes that reference 30 laws and standards.\n\n",
            "</div>\n\n## By industry\n\n<div class=\"grid cards\" markdown>\n\n"]
     for ind in INDUSTRIES:
         p = presets.get(ind["preset"], {})

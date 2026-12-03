@@ -1,15 +1,27 @@
 [
  {
+  "title": "An ordinary request",
   "text": "Write a welcome email to jane.doe@example.com about client CE-204817's plan upgrade.",
-  "destination": "external_ai",
+  "stage": "input",
+  "destination": {
+   "category": "external_ai",
+   "mechanism": "plaintext",
+   "assurance": "asserted"
+  },
+  "purpose": null,
   "verdict": "pseudonymize",
   "summary": "Send to external_ai only as safe_content (pseudonymize): contains Email address, Record identifier.",
   "safe_content": "Write a welcome email to <EMAIL_1> about client <RECORD_IDENTIFIER_1>'s plan upgrade.",
+  "rules": [
+   "default.confidential.external_ai"
+  ],
+  "obligations": [],
   "findings": [
    {
     "class": "personal.email",
     "sensitivity": "confidential",
     "action": "pseudonymize",
+    "rule": "default.confidential.external_ai",
     "reason": "EMAIL value",
     "start": 25,
     "end": 45
@@ -18,6 +30,7 @@
     "class": "personal.record_identifier",
     "sensitivity": "confidential",
     "action": "pseudonymize",
+    "rule": "default.confidential.external_ai",
     "reason": "matches Coachee ID",
     "start": 59,
     "end": 68
@@ -25,49 +38,34 @@
   ]
  },
  {
-  "text": "Summarise the coaching session notes for CE-204817 before the CoachMatch AI launch.",
-  "destination": "external_ai",
-  "verdict": "block",
-  "summary": "Do not send to external_ai: contains Coachee session notes, Record identifier, Unreleased product and source.",
-  "safe_content": null,
-  "findings": [
-   {
-    "class": "personal.record_identifier",
-    "sensitivity": "confidential",
-    "action": "pseudonymize",
-    "reason": "matches Coachee ID",
-    "start": 41,
-    "end": 50
-   },
-   {
-    "class": "confidential.product",
-    "sensitivity": "confidential",
-    "action": "block",
-    "reason": "names 'CoachMatch AI'",
-    "start": 62,
-    "end": 75
-   },
-   {
-    "class": "org.coachee_notes",
-    "sensitivity": "restricted",
-    "action": "block",
-    "reason": "cues: coaching session, session notes",
-    "start": null,
-    "end": null
-   }
-  ]
- },
- {
+  "title": "Restricted notes, ordinary API",
   "text": "Summarise the coaching session notes for CE-204817.",
-  "destination": "internal",
-  "verdict": "pseudonymize",
-  "summary": "Send to internal only as safe_content (pseudonymize): contains Coachee session notes.",
-  "safe_content": "Summarise the coaching session notes for CE-204817.",
+  "stage": "input",
+  "destination": {
+   "category": "external_ai",
+   "mechanism": "plaintext",
+   "assurance": "asserted",
+   "id": "hosted-llm",
+   "mode": "api"
+  },
+  "purpose": {
+   "id": "session_summary",
+   "status": "authorised"
+  },
+  "verdict": "block",
+  "summary": "Do not send to hosted-llm: contains Coachee session notes, Record identifier.",
+  "safe_content": null,
+  "rules": [
+   "default.confidential.external_ai",
+   "notes-on-verified-enclave"
+  ],
+  "obligations": [],
   "findings": [
    {
     "class": "personal.record_identifier",
     "sensitivity": "confidential",
-    "action": "allow",
+    "action": "pseudonymize",
+    "rule": "default.confidential.external_ai",
     "reason": "matches Coachee ID",
     "start": 41,
     "end": 50
@@ -75,7 +73,8 @@
    {
     "class": "org.coachee_notes",
     "sensitivity": "restricted",
-    "action": "pseudonymize",
+    "action": "block",
+    "rule": "notes-on-verified-enclave",
     "reason": "cues: coaching session, session notes",
     "start": null,
     "end": null
@@ -83,11 +82,107 @@
   ]
  },
  {
+  "title": "Same notes, verified enclave",
+  "text": "Summarise the coaching session notes for CE-204817.",
+  "stage": "input",
+  "destination": {
+   "category": "external_ai",
+   "mechanism": "tee",
+   "assurance": "verified",
+   "id": "hosted-llm",
+   "mode": "confidential"
+  },
+  "purpose": {
+   "id": "session_summary",
+   "status": "authorised"
+  },
+  "verdict": "pseudonymize",
+  "summary": "Send to hosted-llm only as safe_content (pseudonymize): contains Record identifier.",
+  "safe_content": "Summarise the coaching session notes for <RECORD_IDENTIFIER_1>.",
+  "rules": [
+   "default.confidential.external_ai",
+   "notes-on-verified-enclave"
+  ],
+  "obligations": [
+   "enforce_mode",
+   "check_output",
+   "record_decision"
+  ],
+  "findings": [
+   {
+    "class": "personal.record_identifier",
+    "sensitivity": "confidential",
+    "action": "pseudonymize",
+    "rule": "default.confidential.external_ai",
+    "reason": "matches Coachee ID",
+    "start": 41,
+    "end": 50
+   },
+   {
+    "class": "org.coachee_notes",
+    "sensitivity": "restricted",
+    "action": "allow",
+    "rule": "notes-on-verified-enclave",
+    "reason": "cues: coaching session, session notes",
+    "start": null,
+    "end": null
+   }
+  ]
+ },
+ {
+  "title": "The answer, about to be published",
+  "text": "Session summary: the coaching session notes show CE-204817 is ready for the next module.",
+  "stage": "output",
+  "destination": {
+   "category": "public",
+   "mechanism": "plaintext",
+   "assurance": "asserted"
+  },
+  "purpose": null,
+  "verdict": "block",
+  "summary": "Do not send to public: contains Coachee session notes, Record identifier.",
+  "safe_content": null,
+  "rules": [
+   "default.confidential.public",
+   "default.restricted.public"
+  ],
+  "obligations": [],
+  "findings": [
+   {
+    "class": "personal.record_identifier",
+    "sensitivity": "confidential",
+    "action": "block",
+    "rule": "default.confidential.public",
+    "reason": "matches Coachee ID",
+    "start": 49,
+    "end": 58
+   },
+   {
+    "class": "org.coachee_notes",
+    "sensitivity": "restricted",
+    "action": "block",
+    "rule": "default.restricted.public",
+    "reason": "cues: coaching session, session notes",
+    "start": null,
+    "end": null
+   }
+  ]
+ },
+ {
+  "title": "Nothing private",
   "text": "Translate our public pricing page into German.",
-  "destination": "external_ai",
+  "stage": "input",
+  "destination": {
+   "category": "external_ai",
+   "mechanism": "plaintext",
+   "assurance": "asserted"
+  },
+  "purpose": null,
   "verdict": "allow",
   "summary": "Nothing private found; allowed to external_ai.",
   "safe_content": "Translate our public pricing page into German.",
+  "rules": [],
+  "obligations": [],
   "findings": []
  }
 ]

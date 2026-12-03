@@ -4,9 +4,10 @@ title: OPP Engine
 
 # OPP Engine
 
-OPP Engine is the reference implementation of the Open Privacy Protocol. It connects to an
-organization's sources, writes a draft privacy model, and serves that model to agents so they can
-check content before they share it.
+OPP Engine is the reference generator and query engine of the Open Privacy Protocol. It connects to an
+organization's sources, writes a draft privacy model, and answers agents' checks with a decision before
+they share content. In the specification's terms it is a *decision point*: it says what is allowed and
+under which conditions. It does not send, encrypt or block anything itself.
 
 ```
  databases, files,       opp-engine generate       acme.opp.yaml       opp-engine serve       agents
@@ -20,21 +21,25 @@ in memory, and the engine needs no network access of its own.
 
 | | |
 |---|---|
-| **Connectors** | Any SQLAlchemy database URL (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, Snowflake, BigQuery and others with their drivers); CSV, TSV, JSON, JSON Lines and Parquet files; text, Markdown, HTML, PDF and Word documents; folders and web pages |
+| **Connectors** | Any SQLAlchemy database URL (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, Snowflake, BigQuery and others with their drivers); MongoDB and MongoDB Atlas, nested fields included; CSV, TSV, JSON, JSON Lines and Parquet files; text, Markdown, HTML, PDF and Word documents; folders and web pages |
 | **Generator** | Classifies every column from its name and sampled values, finds topics in text and documents, and infers identifier formats. Each entry carries evidence and starts `proposed` |
 | **Industry presets** | `--industry 622110` or `--industry healthcare` lists the classes that industry usually holds and were not found |
 | **Hygiene** | Removes cues, terms and patterns that would match ordinary text, and reports them |
 | **Review report** | A Markdown report of what to check; certified entries survive the next run (`--merge`) |
-| **Query engine** | `check`, `explain` and `list_classes`, served over MCP or a REST API |
-| **OPP Model** | Optional: the open-weight model adds names, addresses and topics in free text and meaning-based concept matching |
+| **Query engine** | `check`, `explain`, `list_classes` and `list_destinations`, served over MCP or a REST API. Every `check` returns a verdict, the findings with the rule behind each, safe content and a decision record |
+| **Protection-aware checks** | With a destination registry (`--destinations`), a check names a registered service and its mode, and a rule can require a mechanism, an assurance level or a purpose (`--allow-purpose`) |
+| **Decision log** | `--decision-log` appends one JSON line per decision: metadata and counts per class, never content, values or offsets |
+| **OPP Model** | Optional and pre-release: a small model for names, addresses and topics in free text. No release is published yet; see [OPP Model](../model/index.md) |
 
 ## Install
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents]"
-# add the model detector
-pip install "open-privacy-protocol-engine[model]"
+pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+https://github.com/kannancet/open-privacy-protocol-engine"
 ```
+
+This installs the main branch (`0.2.0a1`), which implements specification 0.2. PyPI currently carries
+`0.1.0a1`, which predates the destination registry, purposes, obligations and the decision record. The
+`[model]` extra adds the runtime that loads an OPP Model release; no release is published yet.
 
 ## Generate, review, serve
 
@@ -49,7 +54,48 @@ opp-engine serve acme.opp.yaml --mcp
 Use a read-only database account. Connection strings are never written into the model; only the
 host and database name are kept.
 
+## Protection-aware checks (specification 0.2)
+
+Give the engine a destination registry and it resolves the service and its mode itself. A caller names a
+registry id and a mode. It cannot describe a mode or grant itself a purpose.
+
+```bash
+opp-engine serve acme.opp.yaml --http 127.0.0.1:8765 \
+    --destinations acme.destinations.yaml --allow-purpose medical_analysis --decision-log decisions.jsonl
+```
+
+- **Obligations are part of the answer.** `allow` with `enforce_mode` means "only through this mode". A
+  caller that does not send `obligations_supported: true` gets `review` instead of a conditional `allow`.
+- **Check the output too.** An answer that came back over an encrypted route is plaintext again. Check it
+  against where it goes next (`"stage": "output"`, or `"tool_call"` for an agent's next call).
+- **Evidence expires.** A mode whose approval or attestation has expired no longer satisfies a rule.
+- **A purpose must be declared and authorised.** `--allow-purpose` accepts only purposes listed in the
+  model's `purposes`. A purpose a caller states without that authorisation is reported as `asserted` and
+  grants nothing.
+
+See [Connecting agents](agents.md) for the request and response fields.
+
+## What the engine does not do
+
+- **It does not enforce.** The engine decides. A gateway, a proxy or the application that sends the content
+  has to act on the decision. A check that an agent may skip is advice.
+- **No per-caller identity.** A purpose is authorised per engine instance, for all of its callers. Run one
+  instance per trust domain.
+- **No cryptographic verification of evidence.** The engine records the evidence a mode lists and checks
+  its expiry dates. It does not verify an attestation or a client build. The assurance level is the one
+  the registry's author declared, lowered when its evidence has expired.
+- **Decisions are not signed.** A decision is a record with digests of the content, the model and the
+  registry. Protecting the log against changes is up to whoever keeps it.
+- **Pseudonyms are not stored.** Substitutes are consistent within one check. The mapping is neither kept
+  nor returned, so restoring original values is the caller's job.
+- **Generalization is simple.** A date of birth is reduced to its year; other generalized values are
+  replaced by a typed placeholder such as `[ADDRESS]`.
+- **No hosted service.** You run the engine yourself, next to the agent.
+- **A clean result is not proof.** It means the detectors found nothing.
+
 ## Docker
+
+From a checkout of the engine repository:
 
 ```bash
 docker build -t opp-engine .

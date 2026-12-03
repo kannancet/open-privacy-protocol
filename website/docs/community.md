@@ -12,16 +12,21 @@ take part: privacy and legal specialists, data engineers, agent builders and too
 - **Review the draft.** Read the [specification](spec/index.md) and open an issue for anything unclear,
   missing or wrong.
 - **Extend the catalog.** Propose classes for your industry or jurisdiction, with their legal references.
-- **Build an implementation.** Write a generator, an engine or a detector in your language of choice.
+- **Build an implementation.** Write a generator, a query engine, an enforcement point or a detector in
+  your language of choice, and run it against the [conformance fixtures](https://github.com/kannancet/open-privacy-protocol/tree/main/conformance).
 - **Share a privacy model.** Fictional but realistic examples help everyone test their tools.
 
 ## Repositories
 
+One project, five repositories:
+
 | Repository | Contents |
 |---|---|
-| [open-privacy-protocol](https://github.com/kannancet/open-privacy-protocol) | Specification, schemas, catalog, presets, conformance fixtures, validator and this website |
+| [open-privacy-protocol](https://github.com/kannancet/open-privacy-protocol) | Specification, schemas, catalog, presets, conformance fixtures, reference validator and this website |
 | [open-privacy-protocol-engine](https://github.com/kannancet/open-privacy-protocol-engine) | Generator and query engine |
-| [open-privacy-protocol-model](https://github.com/kannancet/open-privacy-protocol-model) | Open-weight model and training pipeline |
+| [opp-python](https://github.com/kannancet/opp-python) | Python SDK, published on PyPI as `open-privacy-protocol` |
+| [opp-js](https://github.com/kannancet/opp-js) | JavaScript and TypeScript SDK, published on npm as `open-privacy-protocol` |
+| open-privacy-protocol-model | Reference detector model and its training pipeline. Pre-release; the repository is not public yet |
 
 ## How decisions are made
 
