@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "open-privacy-protocol"
 version = "0.2.0.dev0"
-description = "OPP: an open standard for representing private and confidential data"
+description = "Open Privacy Protocol (OPP): the privacy context layer for AI. An open standard for what is private, where it may go, how it must be protected and for which purpose."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

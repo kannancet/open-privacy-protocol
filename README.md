@@ -7,6 +7,8 @@
   </a>
 </p>
 
+<p align="center"><b>The privacy context layer for AI</b></p>
+
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-5689F5?style=flat-square"></a>
   <a href="spec/spec.md"><img alt="Spec: 0.2.0.dev0 draft" src="https://img.shields.io/badge/spec-0.2.0.dev0%20draft-8964F4?style=flat-square"></a>
