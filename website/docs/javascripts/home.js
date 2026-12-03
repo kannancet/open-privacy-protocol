@@ -1,3 +1,205 @@
+/* Open Privacy Protocol home page: reveal-on-scroll, headline rotator, a console that replays real
+   OPP Engine verdicts (assets/demo.json), count-up stats, the rules matrix and a quiet node field.
+   Everything respects prefers-reduced-motion and the page reads fully without JavaScript. */
+(function () {
+  "use strict";
+  var root = document.querySelector(".opp-home");
+  if (!root) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Reveal on scroll ---------- */
+  var els = root.querySelectorAll(".opp-reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -4% 0px", threshold: 0 });
+    els.forEach(function (el) { io.observe(el); });
+    // Fallback: anything at or above the fold is shown even if an observer callback is missed.
+    var sweep = function () {
+      var h = window.innerHeight;
+      els.forEach(function (el) { if (!el.classList.contains("is-in") && el.getBoundingClientRect().top < h) el.classList.add("is-in"); });
+    };
+    window.addEventListener("scroll", function () { requestAnimationFrame(sweep); }, { passive: true });
+    setTimeout(sweep, 1200);
+  } else {
+    els.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------- Headline rotator: words rise in, one by one ---------- */
+  var rot = root.querySelector(".opp-rotator__word");
+  if (rot && !reduce) {
+    var words = rot.getAttribute("data-words").split("|"), wi = 0;
+    var render = function (text) {
+      rot.textContent = "";
+      text.split(" ").forEach(function (w, i) {
+        var s = document.createElement("span");
+        s.className = "opp-word"; s.style.animationDelay = (i * 70) + "ms";
+        s.textContent = w; rot.appendChild(s); rot.appendChild(document.createTextNode(" "));
+      });
+    };
+    render(words[0]);
+    setInterval(function () {
+      rot.classList.add("is-out");
+      setTimeout(function () { wi = (wi + 1) % words.length; rot.classList.remove("is-out"); render(words[wi]); }, 380);
+    }, 3800);
+  }
+
+  /* ---------- Count-up stats ---------- */
+  root.querySelectorAll("[data-count]").forEach(function (el) {
+    var target = +el.getAttribute("data-count");
+    if (reduce) return;
+    el.textContent = "0";
+    var ob = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; ob.disconnect();
+      var t0 = performance.now(), d = 1100;
+      (function tick(t) {
+        var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(target * e));
+        if (p < 1) requestAnimationFrame(tick);
+      })(t0);
+    }, { threshold: 0.6 });
+    ob.observe(el);
+  });
+
+  /* ---------- Console: replay real verdicts ---------- */
+  var con = root.querySelector(".opp-console");
+  var ACTION_RANK = ["allow", "generalize", "pseudonymize", "redact", "review", "block"];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function highlight(text, findings) {
+    var spans = findings.filter(function (f) { return f.start != null && f.end != null; })
+      .sort(function (a, b) { return a.start - b.start; });
+    var out = "", pos = 0;
+    spans.forEach(function (f) {
+      if (f.start < pos) return;
+      out += esc(text.slice(pos, f.start)) + '<mark data-a="' + f.action + '">' + esc(text.slice(f.start, f.end)) + "</mark>";
+      pos = f.end;
+    });
+    return out + esc(text.slice(pos));
+  }
+  if (con) {
+    var tEl = con.querySelector(".opp-console__text"), fEl = con.querySelector(".opp-console__findings"),
+      vEl = con.querySelector(".opp-verdict-pill"), sEl = con.querySelector(".opp-console__safetext"),
+      dEl = con.querySelector(".opp-console__dest"), dots = con.querySelector(".opp-console__dots"),
+      mEl = con.querySelector(".opp-console__mode"), pEl = con.querySelector(".opp-console__purpose"),
+      oEl = con.querySelector(".opp-console__obl"), cap = con.querySelector(".opp-console__title");
+    fetch(root.getAttribute("data-demo")).then(function (r) { return r.json(); }).then(function (cases) {
+      dots.innerHTML = cases.map(function () { return "<i></i>"; }).join("");
+      var ci = 0;
+      function play() {
+        var c = cases[ci];
+        [].forEach.call(dots.children, function (d, i) { d.classList.toggle("on", i === ci); });
+        con.classList.remove("is-done");
+        var dest = c.destination;
+        dEl.textContent = dest.id ? dest.id + " (" + dest.category + ")" : dest.category;
+        if (mEl) mEl.textContent = (dest.mode ? dest.mode + " \u00b7 " : "") + dest.mechanism + " \u00b7 " + dest.assurance;
+        if (pEl) pEl.textContent = c.purpose ? c.purpose.id + " \u00b7 " + c.purpose.status : "-";
+        if (oEl) oEl.textContent = "";
+        if (cap && c.title) cap.textContent = c.title + (c.stage && c.stage !== "input" ? " (stage: " + c.stage + ")" : ""); fEl.innerHTML = ""; vEl.textContent = " "; vEl.removeAttribute("data-a");
+        sEl.textContent = ""; tEl.textContent = "";
+        var i = 0, speed = reduce ? 0 : 18;
+        (function type() {
+          if (reduce) i = c.text.length; else i++;
+          tEl.textContent = c.text.slice(0, i);
+          if (i < c.text.length) return setTimeout(type, speed);
+          tEl.innerHTML = highlight(c.text, c.findings);
+          var shown = c.findings.slice().sort(function (a, b) { return ACTION_RANK.indexOf(b.action) - ACTION_RANK.indexOf(a.action); });
+          if (!shown.length) fEl.innerHTML = '<div class="opp-finding opp-finding--none">no findings</div>';
+          shown.forEach(function (f, k) {
+            setTimeout(function () {
+              var row = document.createElement("div");
+              row.className = "opp-finding";
+              row.innerHTML = '<span class="opp-finding__class">' + esc(f.class) + '</span><span class="opp-finding__why">' + esc(f.reason) +
+                '</span><span class="opp-tag" data-a="' + f.action + '">' + f.action + "</span>";
+              fEl.appendChild(row);
+            }, reduce ? 0 : 260 * (k + 1));
+          });
+          setTimeout(function () {
+            vEl.textContent = c.verdict; vEl.setAttribute("data-a", c.verdict);
+            sEl.textContent = c.safe_content == null ? "null (do not send)" : c.safe_content;
+            if (oEl) {
+              if (c.obligations && c.obligations.length) oEl.innerHTML = c.obligations.map(function (o) { return "<i>" + esc(o) + "</i>"; }).join("");
+              else oEl.textContent = "-";
+            }
+            con.classList.add("is-done");
+            ci = (ci + 1) % cases.length;
+            setTimeout(play, reduce ? 7000 : 5200);
+          }, reduce ? 0 : 260 * (shown.length + 1) + 200);
+        })();
+      }
+      play();
+    }).catch(function () { con.classList.add("is-done"); });
+  }
+
+  /* ---------- Rules matrix ---------- */
+  var note = root.querySelector(".opp-matrix-note__text");
+  var explain = {
+    allow: "Shared as is.",
+    review: "Held for a person to approve before it is shared.",
+    block: "Not shared at all.",
+    handling: "Resolves to the class's own handling: for example personal.email pseudonymizes, special.health blocks."
+  };
+  root.querySelectorAll(".opp-matrix td").forEach(function (td) {
+    td.tabIndex = 0;
+    var show = function () {
+      var tr = td.parentElement, sens = tr.querySelector("th").textContent,
+        dest = td.closest("table").querySelectorAll("thead th")[td.cellIndex].textContent, a = td.getAttribute("data-a");
+      root.querySelectorAll(".opp-matrix td").forEach(function (x) { x.classList.toggle("is-dim", x !== td); });
+      note.innerHTML = "<b>" + sens + "</b> content going to <b>" + dest + "</b>: <code>" + a + "</code>. " + explain[a];
+      root.querySelectorAll(".opp-scale li").forEach(function (li) {
+        li.classList.toggle("on", li.getAttribute("data-a") === a || (a === "handling" && ["generalize", "pseudonymize", "redact", "block"].indexOf(li.getAttribute("data-a")) >= 0));
+      });
+    };
+    td.addEventListener("mouseenter", show); td.addEventListener("focus", show);
+  });
+  var mt = root.querySelector(".opp-matrix");
+  if (mt) mt.addEventListener("mouseleave", function () { root.querySelectorAll(".opp-matrix td").forEach(function (x) { x.classList.remove("is-dim"); }); });
+
+  /* ---------- Code tabs ---------- */
+  root.querySelectorAll(".opp-tabs").forEach(function (box) {
+    var btns = box.querySelectorAll("[data-tab]"), panes = box.querySelectorAll("[data-pane]");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+        panes.forEach(function (p) { p.hidden = p.getAttribute("data-pane") !== b.getAttribute("data-tab"); });
+      });
+    });
+  });
+
+  /* ---------- Quiet node field behind the hero and CTA ---------- */
+  root.querySelectorAll(".opp-hero__field").forEach(function (cv) {
+    var ctx = cv.getContext("2d"), dpr = Math.min(2, window.devicePixelRatio || 1), W, H, pts = [], raf, visible = true;
+    function size() {
+      var r = cv.parentElement.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, W * H / 16000)); pts = [];
+      for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18, p: Math.random() < .14 });
+    }
+    function frame() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var a = pts[i];
+        if (!reduce) { a.x += a.vx; a.y += a.vy; if (a.x < 0 || a.x > W) a.vx *= -1; if (a.y < 0 || a.y > H) a.vy *= -1; }
+        for (var j = i + 1; j < pts.length; j++) {
+          var b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < 15000) { ctx.strokeStyle = "rgba(137,100,244," + (0.16 * (1 - d / 15000)) + ")"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+      }
+      for (var k = 0; k < pts.length; k++) {
+        var q = pts[k];
+        ctx.fillStyle = q.p ? "rgba(131,211,255,.75)" : "rgba(245,247,255,.28)";
+        ctx.beginPath(); ctx.arc(q.x, q.y, q.p ? 2 : 1.3, 0, 6.283); ctx.fill();
+      }
+      if (!reduce && visible) raf = requestAnimationFrame(frame);
+    }
+    size(); frame();
+    window.addEventListener("resize", function () { cancelAnimationFrame(raf); size(); frame(); });
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !reduce) { cancelAnimationFrame(raf); frame(); } }).observe(cv);
+  });
+})();
+
 /* Open Privacy Protocol home page: reveal on scroll, counters and the checkpoint animation.
    The checkpoint replays illustrative checks: a message, what OPP finds in it, and the decision. */
 (function () {
@@ -16,24 +218,6 @@
   } else {
     els.forEach(function (el) { el.classList.add("is-in"); });
   }
-
-  /* ---------- Counters ---------- */
-  root.querySelectorAll("[data-count]").forEach(function (el) {
-    var target = parseInt(el.getAttribute("data-count"), 10);
-    if (reduce || !("IntersectionObserver" in window) || !target) return;
-    el.textContent = "0";
-    var ob = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return;
-      ob.disconnect();
-      var t0 = performance.now();
-      (function tick(t) {
-        var p = Math.min(1, (t - t0) / 1200);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-        if (p < 1) requestAnimationFrame(tick);
-      })(t0);
-    }, { threshold: 0.6 });
-    ob.observe(el);
-  });
 
   /* ---------- Checkpoint ---------- */
   var CASES = [
