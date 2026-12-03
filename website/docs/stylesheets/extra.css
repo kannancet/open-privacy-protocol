@@ -196,7 +196,7 @@ body, input { font-feature-settings: "cv11", "ss01", "ss03", "calt"; font-optica
 .opp-menu__label { margin: .1rem .65rem .4rem; font-size: .54rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: #9DB9FF; }
 .opp-menu__cols { display: grid; grid-template-columns: 1fr 1fr; }
 .opp-menu__all { grid-column: 1 / -1; border-top: 1px solid rgba(245, 247, 255, .08); border-radius: 0 0 8px 8px; margin-top: .3rem; padding-top: .7rem !important; color: #B9A6FF !important; font-weight: 600; }
-.opp-footer__grid { grid-template-columns: 1.5fr repeat(6, 1fr); gap: 1.6rem; }
+.opp-footer__grid { grid-template-columns: 1.4fr repeat(7, 1fr); gap: 1.2rem; }
 .opp-footer li { margin: 0 0 .5rem; }
 @media screen and (max-width: 76.234375em) { .opp-footer__grid { grid-template-columns: repeat(3, 1fr); } .opp-footer__brand { grid-column: 1 / -1; } }
 @media screen and (max-width: 44.984375em) { .opp-footer__grid { grid-template-columns: repeat(2, 1fr); } }

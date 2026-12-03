@@ -87,10 +87,19 @@ nav:
   - Home: index.md
   - Get started:
       - get-started/index.md
-      - Adopt OPP: get-started/adopt.md
-      - Core concepts: get-started/concepts.md
-      - Your first privacy model: get-started/first-model.md
-      - Customize for your company: get-started/customize.md
+      - Step-by-step guide:
+          - guide/index.md
+          - 1. Install: guide/install.md
+          - 2. Connect your data: guide/connect.md
+          - 3. Generate the privacy model: guide/generate.md
+          - 4. Review and customize: guide/customize.md
+          - 5. Test decisions: guide/test.md
+          - 6. Serve to agents over MCP: guide/mcp.md
+          - 7. Deploy as a service: guide/deploy.md
+      - Learn:
+          - Core concepts: get-started/concepts.md
+          - Write a privacy model by hand: get-started/first-model.md
+          - Customize for your company: get-started/customize.md
   - Specification:
       - spec/index.md
       - Architecture: architecture.md

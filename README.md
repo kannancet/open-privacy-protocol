@@ -28,7 +28,7 @@
 
 <!-- opp-nav:start -->
 <p align="center">
-  <a href="https://openprivacyprotocol.com/">openprivacyprotocol.com</a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-python">OPP for Python</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-js">OPP for JavaScript</a>
+  <a href="https://openprivacyprotocol.com/">openprivacyprotocol.com</a> &nbsp;·&nbsp; <a href="https://openprivacyprotocol.com/guide/"><b>Step-by-step guide</b></a> &nbsp;|&nbsp; <b>OPP Spec</b> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-engine">OPP Engine</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/open-privacy-protocol-model">OPP Model</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-python">OPP for Python</a> &nbsp;·&nbsp; <a href="https://github.com/kannancet/opp-js">OPP for JavaScript</a>
 </p>
 <!-- opp-nav:end -->
 
@@ -49,6 +49,22 @@ condition, and a rule can name any of them.
 > OPP aims to be that kind of shared layer for privacy in the AI era: one representation that any
 > tool can read, enforce and explain. The analogy stops there. OPP does not encrypt anything; it
 > decides what may be used where.
+
+## Start here
+
+This repository holds the specification. To use OPP with your own data, you install OPP Engine, point it at your data, and serve the resulting privacy model to your agents. Follow the **[step-by-step guide](https://openprivacyprotocol.com/guide/)**; each step ends with a check that it worked.
+
+| Step | |
+|---|---|
+| 1 | [Install](https://openprivacyprotocol.com/guide/install/) |
+| 2 | [Connect your data](https://openprivacyprotocol.com/guide/connect/) |
+| 3 | [Generate the privacy model](https://openprivacyprotocol.com/guide/generate/) |
+| 4 | [Review and customize](https://openprivacyprotocol.com/guide/customize/) |
+| 5 | [Test decisions](https://openprivacyprotocol.com/guide/test/) |
+| 6 | [Serve to agents over MCP](https://openprivacyprotocol.com/guide/mcp/) |
+| 7 | [Deploy as a service](https://openprivacyprotocol.com/guide/deploy/) |
+
+New to the ideas? Read [Core concepts](https://openprivacyprotocol.com/get-started/concepts/). Want a five-minute try on example data first? See [Get started](https://openprivacyprotocol.com/get-started/).
 
 ## Why OPP
 
