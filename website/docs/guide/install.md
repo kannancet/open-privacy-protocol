@@ -13,17 +13,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install "open-privacy-protocol-engine[server,mcp]"
 ```
 
-Add the extras for the sources you will connect in step 2:
+PostgreSQL, MySQL, MariaDB, SQLite, files, PDF and Word documents work with that install. Two sources need an
+extra:
 
 | Source | Extra |
 |---|---|
-| PostgreSQL | `[postgres]` |
-| MySQL, MariaDB | `[mysql]` |
 | MongoDB | `[mongodb]` |
-| PDF and Word documents | `[documents]` |
 | Parquet files | `[parquet]` |
 
-For example `pip install "open-privacy-protocol-engine[server,mcp,postgres,documents]"`.
+For example `pip install "open-privacy-protocol-engine[server,mcp,mongodb]"`.
 Other databases (SQL Server, Oracle, Snowflake, BigQuery and more) need their own driver; see
 [Data sources](../engine/data-sources.md).
 
@@ -34,6 +32,7 @@ opp-engine --version
 opp validate --help
 ```
 
-`opp-engine --version` prints the engine version and the OPP specification it implements.
+`opp-engine --version` prints the engine version and the OPP specification it implements. The commands in this
+guide need version 0.2.0a3 or later.
 
 [Next: 2. Connect your data &rarr;](connect.md){ .md-button .md-button--primary }

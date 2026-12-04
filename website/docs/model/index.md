@@ -23,7 +23,7 @@ an action.
 
 ```bash
 pip install open-privacy-protocol-engine
-opp-engine generate ./data --name acme --org Acme   # downloads OPP Model once, then uses it
+opp-engine scan ./data --org "Acme"          # downloads OPP Model once, then uses it
 opp-engine model pull                                  # or download it ahead of time
 opp-engine model info                                  # version, cache folder, acceptance results
 ```

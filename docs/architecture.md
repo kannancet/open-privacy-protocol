@@ -114,7 +114,7 @@ Five repositories, one project:
 | `opp-js` | OPP for JavaScript | the same API for Node.js, Bun and Deno | npm package `open-privacy-protocol` (alpha) |
 | `open-privacy-protocol-model` | OPP Model | the reference detector model, its training pipeline and evaluation | ONNX releases on Hugging Face (`tiny-bubble-company/opp-model`, preview `v1`) |
 
-The kit works without the model (rules only). `opp-engine generate` downloads the pinned OPP Model release
+The kit works without the model (rules only). `opp-engine scan` (and `generate`) downloads the pinned OPP Model release
 from Hugging Face on first use and applies it to find names, addresses and
 organizations in free text and confidential topics without cue words, and to match the organization's
 own concepts by meaning. The model is trained only on synthetic and openly licensed data, never on any
