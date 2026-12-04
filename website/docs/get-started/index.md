@@ -42,7 +42,7 @@ Pick the path that fits. Both run entirely on your own machine.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install "open-privacy-protocol-engine[server,mcp] @ git+https://github.com/kannancet/open-privacy-protocol-engine"
+pip install "open-privacy-protocol-engine[server,mcp]"
 curl -sO https://raw.githubusercontent.com/kannancet/open-privacy-protocol/main/examples/northwind-coaching.opp.yaml
 
 opp-engine check northwind-coaching.opp.yaml --dest external_ai \

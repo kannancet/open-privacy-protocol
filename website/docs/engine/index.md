@@ -34,11 +34,10 @@ in memory, and the engine needs no network access of its own.
 ## Install
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents] @ git+https://github.com/kannancet/open-privacy-protocol-engine"
+pip install "open-privacy-protocol-engine[server,mcp,documents]"
 ```
 
-This installs the main branch (`0.2.0a1`), which implements specification 0.2. PyPI currently carries
-`0.1.0a1`, which predates the destination registry, purposes, obligations and the decision record. The
+This installs the engine from PyPI (`0.2.0a1`), which implements specification 0.2. The
 `[model]` extra adds the runtime that loads an OPP Model release; no release is published yet.
 
 ## Generate, review, serve

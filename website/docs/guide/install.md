@@ -10,13 +10,8 @@ which gives you the `opp validate` command.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install "open-privacy-protocol-engine[server,mcp] @ git+https://github.com/kannancet/open-privacy-protocol-engine"
+pip install "open-privacy-protocol-engine[server,mcp]"
 ```
-
-!!! note "Why from GitHub"
-    This installs the engine's main branch, which implements specification 0.2 (destination registries,
-    purposes, obligations and the decision record). PyPI still carries engine `0.1.0a1`. The `opp` library is
-    on PyPI and npm as `open-privacy-protocol`.
 
 Add the extras for the sources you will connect in step 2:
 
@@ -28,7 +23,7 @@ Add the extras for the sources you will connect in step 2:
 | PDF and Word documents | `[documents]` |
 | Parquet files | `[parquet]` |
 
-For example `pip install "open-privacy-protocol-engine[server,mcp,postgres,documents] @ git+https://github.com/kannancet/open-privacy-protocol-engine"`.
+For example `pip install "open-privacy-protocol-engine[server,mcp,postgres,documents]"`.
 Other databases (SQL Server, Oracle, Snowflake, BigQuery and more) need their own driver; see
 [Data sources](../engine/data-sources.md).
 

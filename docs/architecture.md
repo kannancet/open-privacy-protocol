@@ -109,7 +109,7 @@ Five repositories, one project:
 | Repository | Part | Holds | Released as |
 |---|---|---|---|
 | `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, conformance fixtures, reference validator and rule resolution (`src/opp`) | The specification draft, and the files the SDKs bundle |
-| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Dockerfile | Python package `open-privacy-protocol-engine`. The 0.2 engine is on the main branch; PyPI carries `0.1.0a1` |
+| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Dockerfile | Python package `open-privacy-protocol-engine`. On PyPI (alpha, `0.2.0a1`) |
 | `opp-python` | OPP for Python | the reference package with a client for OPP Engine | Python package `open-privacy-protocol` on PyPI (alpha) |
 | `opp-js` | OPP for JavaScript | the same API for Node.js, Bun and Deno | npm package `open-privacy-protocol` (alpha) |
 | `open-privacy-protocol-model` | OPP Model | the reference detector model, its training pipeline and evaluation | Not released yet; the repository is not public |

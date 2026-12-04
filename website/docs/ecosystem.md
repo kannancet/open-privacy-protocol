@@ -15,7 +15,7 @@ related standards. To add yours, open a pull request against
 | [`opp` reference package](https://github.com/kannancet/open-privacy-protocol/tree/main/src/opp) | Reference loader, validator and rule resolution (`Model.decide`, `Destinations`), with the `opp` command line | Tracks the specification draft |
 | [OPP for Python](https://github.com/kannancet/opp-python) | `pip install open-privacy-protocol`: the reference package plus a client for OPP Engine | Alpha on PyPI (`0.2.0a2`) |
 | [OPP for JavaScript](https://github.com/kannancet/opp-js) | `npm install open-privacy-protocol`: the same API for Node.js, Bun and Deno | Alpha on npm (`0.2.0-alpha.2`) |
-| [OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine) | Reference generator and query engine, a decision point served over MCP and HTTP | 0.2 on the main branch; PyPI carries `0.1.0a1` |
+| [OPP Engine](https://github.com/kannancet/open-privacy-protocol-engine) | Reference generator and query engine, a decision point served over MCP and HTTP | Alpha on PyPI (`0.2.0a1`) |
 | [OPP Model](model/index.md) | Reference detector (ONNX) for private values and confidential topics | Pre-release; not published |
 
 The project does not ship an enforcement point (a gateway or proxy that sends content only as a decision
