@@ -4,19 +4,33 @@ title: OPP Model
 
 # OPP Model
 
-OPP Model is the reference detector of the Open Privacy Protocol, in development. It is one small model,
+OPP Model is the reference detector of the Open Privacy Protocol. It is one small model,
 meant to be used the same way by every organization: it finds private values in text, scores the OPP
 topic classes, and produces a text vector for matching an organization's own concepts by meaning. It is
 designed to run on an ordinary laptop CPU, so that text does not have to leave the machine to be
 classified. The model detects. It does not decide: the rules of a privacy model turn its findings into
 an action.
 
-!!! warning "Pre-release: not published and not yet validated"
-    No release of OPP Model can be downloaded. `opp-model-v1` has not been released, and the model
-    repository is not public yet. The scores measured so far rest on labels made by generators and
-    teacher models; no test text has been reviewed by a person yet. Human review of the test set is in
-    progress. Until it is done, no accuracy figure for this model should be read as validated.
-    [OPP Engine](../engine/index.md) works without the model, using its built-in rules.
+!!! note "Preview release: v1 on Hugging Face"
+    OPP Model `v1` is published on [Hugging Face](https://huggingface.co/tiny-bubble-company/opp-model) as a public
+    preview (Apache 2.0, 39 MB int8 ONNX). It meets its size, memory and int8 accuracy targets but not yet
+    its precision, false-positive and latency targets; the release's `metrics.json` has every figure.
+    [OPP Engine](../engine/index.md) downloads it on first use and applies it when generating, and every
+    class it finds is `proposed` until a person reviews it. The engine still works without it, on its
+    built-in rules.
+
+## Use it
+
+```bash
+pip install open-privacy-protocol-engine
+opp-engine generate ./data --name acme --org Acme   # downloads OPP Model once, then uses it
+opp-engine model pull                                  # or download it ahead of time
+opp-engine model info                                  # version, cache folder, acceptance results
+```
+
+Each engine release pins a model release and checks its SHA-256 digests. New versions are published on
+Hugging Face as new tags; `OPP_MODEL_REVISION` picks one, and `OPP_MODEL=off` turns the model off. See
+[Detectors and OPP Model](../engine/detectors.md#opp-model).
 
 ## Outputs
 

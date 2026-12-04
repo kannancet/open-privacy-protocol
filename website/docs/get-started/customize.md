@@ -63,7 +63,7 @@ concepts:
     status: certified
 ```
 
-With an [OPP Model](../model/index.md) release loaded, the engine can also match the concept by meaning, using its description. The model is pre-release, and this matching is used only when a release marks it ready.
+With an [OPP Model](../model/index.md) release loaded, the engine can also match the concept by meaning, using its description. This matching is used only when a release marks it ready; OPP Model `v1` marks it experimental, so it is off for now.
 
 ## 3. Identifiers and terms
 

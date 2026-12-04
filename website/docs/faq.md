@@ -7,7 +7,7 @@ title: FAQ
 ??? question "Is OPP a product?"
     No. OPP is an open specification under the Apache License 2.0. OPP Engine and the Python and
     JavaScript SDKs are reference tools under the same licence, and any vendor can build their own. OPP
-    Model, the reference detector, is in development and not released yet. There is no hosted service:
+    Model, the reference detector, is an open-weight preview on Hugging Face. There is no hosted service:
     you run the tools yourself.
 
 ??? question "How is OPP different from a data catalog's PII tags?"
@@ -56,4 +56,4 @@ title: FAQ
 ??? question "Is OPP stable?"
     Not yet. The specification is a draft (`0.2.0.dev0`) and may change before `0.2.0`. The SDKs are
     alpha releases on PyPI (`0.2.0a2`) and npm (`0.2.0-alpha.2`). The engine that implements 0.2 is on
-    PyPI as `open-privacy-protocol-engine` `0.2.0a1`. OPP Model has not been released.
+    PyPI as `open-privacy-protocol-engine` (`0.2.0a2`). OPP Model `v1` is a preview on Hugging Face.

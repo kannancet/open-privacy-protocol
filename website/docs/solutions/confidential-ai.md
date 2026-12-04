@@ -36,7 +36,7 @@ communications and more; see the [baseline catalog](../catalog.md). Topic classe
 phrases, so a text that discusses a secret without any cue can pass unnoticed.
 
 Organizations add their own **concepts** on top, each with cue phrases and a description. The
-[OPP Model](../model/index.md), which is pre-release and not published yet, is designed to match
+[OPP Model](../model/index.md), a preview on Hugging Face, is designed to match
 concepts by meaning from that description:
 
 ```yaml

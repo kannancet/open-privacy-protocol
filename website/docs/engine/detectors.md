@@ -39,14 +39,28 @@ where the rules would not simply allow it.
 
 ## OPP Model
 
-[OPP Model](../model/index.md) is the project's reference detector. It is pre-release: no release is
-published yet, and its scores have not been validated on human-reviewed text. Once a release exists, one
-folder (`model.onnx`, `tokenizer.json`, `labels.json`) adds values in free text and topic probabilities
-without cue words. Meaning-based matching of an organization's own concepts is used only when the
-release marks it `ready`.
+[OPP Model](../model/index.md) is the project's reference detector, published on [Hugging Face](https://huggingface.co/tiny-bubble-company/opp-model)
+(`v1`, a preview). It adds values in free text and topic probabilities without cue words. Meaning-based
+matching of an organization's own concepts is used only when the release marks it `ready`.
+
+`pip install` brings the model runtime; the model itself is downloaded on first use (pip cannot run code
+at install time), checked against digests pinned in the engine, and cached, so later runs work offline.
 
 ```bash
-opp-engine serve acme.opp.yaml --mcp --opp-model ./opp-model-v1      # or OPP_MODEL=./opp-model-v1
+opp-engine generate ./data --name acme --org Acme    # uses OPP Model automatically
+opp-engine model pull                                   # download ahead of time (images, offline machines)
+opp-engine serve acme.opp.yaml --mcp --opp-model auto  # check, explain and serve use it only when asked
 ```
+
+| Setting | Effect |
+|---|---|
+| `--no-opp-model`, `OPP_MODEL=off` | rule detectors only |
+| `--opp-model ./folder`, `OPP_MODEL=./folder` | a release folder you manage |
+| `OPP_MODEL_REVISION=v2` | another release on Hugging Face, checked against its `SHA256SUMS` |
+| `OPP_MODEL_HOME` | the cache folder (default `~/.cache/opp-engine/models`) |
+| `HF_ENDPOINT` | a Hugging Face mirror |
+
+If the model cannot be downloaded, `generate` says so and continues on the rules. Every class it finds
+is written as `proposed`.
 
 Source: [`src/opp_engine/detect.py`](https://github.com/kannancet/open-privacy-protocol-engine/blob/main/src/opp_engine/detect.py).

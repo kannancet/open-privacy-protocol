@@ -29,7 +29,7 @@ in memory, and the engine needs no network access of its own.
 | **Query engine** | `check`, `explain`, `list_classes` and `list_destinations`, served over MCP or a REST API. Every `check` returns a verdict, the findings with the rule behind each, safe content and a decision record |
 | **Protection-aware checks** | With a destination registry (`--destinations`), a check names a registered service and its mode, and a rule can require a mechanism, an assurance level or a purpose (`--allow-purpose`) |
 | **Decision log** | `--decision-log` appends one JSON line per decision: metadata and counts per class, never content, values or offsets |
-| **OPP Model** | Optional and pre-release: a small model for names, addresses and topics in free text. No release is published yet; see [OPP Model](../model/index.md) |
+| **OPP Model** | A small model for names, addresses and topics in free text, downloaded from Hugging Face on first use and applied by `generate`; see [OPP Model](../model/index.md) |
 
 ## Install
 
@@ -37,8 +37,9 @@ in memory, and the engine needs no network access of its own.
 pip install "open-privacy-protocol-engine[server,mcp,documents]"
 ```
 
-This installs the engine from PyPI (`0.2.0a1`), which implements specification 0.2. The
-`[model]` extra adds the runtime that loads an OPP Model release; no release is published yet.
+This installs the engine from PyPI, which implements specification 0.2, with the OPP Model runtime.
+The first `opp-engine generate` downloads OPP Model (about 40 MB) from Hugging Face; `opp-engine model pull`
+does it ahead of time and `OPP_MODEL=off` skips it.
 
 ## Generate, review, serve
 

@@ -99,8 +99,8 @@ and obligations, and documents that must be rejected.
 - **Pluggable detection.** The query engine finds values with built-in rules (checksummed cards
   and IBANs, emails, phones, keys, the company's own identifier patterns and terms). A detector
   interface lets a machine-learning model add names, addresses, free-text categories and
-  company-specific concepts. OPP Model is the project's reference detector; it is pre-release and not
-  published yet.
+  company-specific concepts. OPP Model is the project's reference detector, a preview on Hugging Face
+  that the engine downloads and applies when generating.
 
 ## Repository layout
 
@@ -109,13 +109,13 @@ Five repositories, one project:
 | Repository | Part | Holds | Released as |
 |---|---|---|---|
 | `open-privacy-protocol` | OPP Spec | specification, JSON Schemas, baseline catalog, industry presets, examples, conformance fixtures, reference validator and rule resolution (`src/opp`) | The specification draft, and the files the SDKs bundle |
-| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Dockerfile | Python package `open-privacy-protocol-engine`. On PyPI (alpha, `0.2.0a1`) |
+| `open-privacy-protocol-engine` | OPP Engine | connectors, generator, review report, query engine with HTTP and MCP servers, Dockerfile | Python package `open-privacy-protocol-engine`. On PyPI (alpha, `0.2.0a2`) |
 | `opp-python` | OPP for Python | the reference package with a client for OPP Engine | Python package `open-privacy-protocol` on PyPI (alpha) |
 | `opp-js` | OPP for JavaScript | the same API for Node.js, Bun and Deno | npm package `open-privacy-protocol` (alpha) |
-| `open-privacy-protocol-model` | OPP Model | the reference detector model, its training pipeline and evaluation | Not released yet; the repository is not public |
+| `open-privacy-protocol-model` | OPP Model | the reference detector model, its training pipeline and evaluation | ONNX releases on Hugging Face (`tiny-bubble-company/opp-model`, preview `v1`) |
 
-The kit works without the model (rules only). Once a release of OPP Model exists, the engine can load it
-(`--opp-model`, with the `open-privacy-protocol-engine[model]` extra) to find names, addresses and
+The kit works without the model (rules only). `opp-engine generate` downloads the pinned OPP Model release
+from Hugging Face on first use and applies it to find names, addresses and
 organizations in free text and confidential topics without cue words, and to match the organization's
 own concepts by meaning. The model is trained only on synthetic and openly licensed data, never on any
 organization's data. Its scores have not yet been validated on human-reviewed text.

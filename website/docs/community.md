@@ -26,7 +26,7 @@ One project, five repositories:
 | [open-privacy-protocol-engine](https://github.com/kannancet/open-privacy-protocol-engine) | Generator and query engine |
 | [opp-python](https://github.com/kannancet/opp-python) | Python SDK, published on PyPI as `open-privacy-protocol` |
 | [opp-js](https://github.com/kannancet/opp-js) | JavaScript and TypeScript SDK, published on npm as `open-privacy-protocol` |
-| open-privacy-protocol-model | Reference detector model and its training pipeline. Pre-release; the repository is not public yet |
+| open-privacy-protocol-model | Reference detector model and its training pipeline. Releases are published on Hugging Face (`tiny-bubble-company/opp-model`) |
 
 ## How decisions are made
 

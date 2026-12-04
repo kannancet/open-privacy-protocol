@@ -109,7 +109,7 @@ the decision; the router or gateway is what enforces it.
 
 OPP Engine's built-in rules run locally with no model at all, so classification itself never needs a
 cloud call. [OPP Model](../model/index.md), a small detector designed to run on an ordinary CPU, is
-pre-release and not published yet.
+published on Hugging Face and runs on the same machine after a one-time download.
 
 ## Why a standard
 
