@@ -76,7 +76,7 @@ Pick the path that fits. Both run entirely on your own machine.
 
 1. [Install](../guide/install.md) OPP Engine and the `opp` validator.
 2. [Connect your data](../guide/connect.md): databases, files, documents and web pages, read-only.
-3. [Generate the privacy model](../guide/generate.md) with `opp-engine generate`.
+3. [Generate the privacy model](../guide/generate.md) with `opp-engine scan`.
 4. [Review and customize](../guide/customize.md) it: certify findings, add your own topics, ID formats and rules.
 5. [Test decisions](../guide/test.md) with `opp-engine check`.
 6. [Serve it to agents over MCP](../guide/mcp.md): Claude, Cursor and any MCP client.

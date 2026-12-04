@@ -10,7 +10,7 @@ they share content. In the specification's terms it is a *decision point*: it sa
 under which conditions. It does not send, encrypt or block anything itself.
 
 ```
- databases, files,       opp-engine generate       acme.opp.yaml       opp-engine serve       agents
+ databases, files,        opp-engine scan          acme.opp.yaml       opp-engine serve       agents
  documents, web pages  ───────────────────────►   (review, certify)  ──────────────────────►  (MCP / HTTP)
 ```
 
@@ -34,25 +34,25 @@ in memory, and the engine needs no network access of its own.
 ## Install
 
 ```bash
-pip install "open-privacy-protocol-engine[server,mcp,documents]"
+pip install "open-privacy-protocol-engine[server,mcp]"
 ```
 
 This installs the engine from PyPI, which implements specification 0.2, with the OPP Model runtime.
-The first `opp-engine generate` downloads OPP Model (about 40 MB) from Hugging Face; `opp-engine model pull`
+The first `opp-engine scan` downloads OPP Model (about 40 MB) from Hugging Face; `opp-engine model pull`
 does it ahead of time and `OPP_MODEL=off` skips it.
 
-## Generate, review, serve
+## Scan, review, serve
 
 ```bash
-opp-engine generate postgresql://readonly@db/crm ./exports https://intranet/handbook \
-    --name acme --org "Acme" --industry 541511 -o acme.opp.yaml --report review.md
+opp-engine scan postgres://reader@db/crm ./exports https://intranet/handbook --org "Acme" --report review.md
 # review review.md, mark entries certified, then
 opp-engine check acme.opp.yaml --dest external_ai "Email jane@example.com about CU-123456"
 opp-engine serve acme.opp.yaml --mcp
 ```
 
-Use a read-only database account. Connection strings are never written into the model; only the
-host and database name are kept.
+Use a read-only database account. The engine asks for the password and does not store it; only the
+host and database name are kept. Each later `opp-engine scan SOURCE` adds to the model, `opp-engine sources`
+lists what it covers and `opp-engine remove ID` takes a source out. See [Data sources](data-sources.md).
 
 ## Protection-aware checks (specification 0.2)
 
