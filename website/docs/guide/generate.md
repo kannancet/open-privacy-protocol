@@ -5,19 +5,27 @@ description: "Step 3 of 7: add the rest of your sources with opp-engine scan, li
 
 # Step 3 of 7: Generate the privacy model
 
-Your model exists after step 2. Now add the other places your data lives. Each scan adds to the model in the
-folder; it never starts over.
+Step 2 scanned your first source. Now scan the other places your data lives, then write the model. Each scan
+adds to `<name>.scan.yaml` in the folder; it never starts over. `generate` writes the privacy model,
+`<name>.opp.yaml`, out of everything scanned, and `view` opens it in your browser.
 
 ```bash
 opp-engine scan ./exports ./policies https://intranet.example/handbook
+opp-engine generate
+opp-engine view
 ```
+
+The model holds only the fields and documents where private or confidential data was found. On top it has a
+description, the industry, the laws and standards that name the data, and for every kind of data its sensitivity,
+handling, allowed destinations, risk score and the clauses that cover it.
 
 ## The four commands
 
 | Command | What it does |
 |---|---|
-| `opp-engine scan SOURCE...` | Reads the sources into the model. Sources scanned before and not named again stay exactly as they are. A source named again is read afresh and keeps the entries people certified. Concepts, terms and rules are never touched. |
-| `opp-engine sources` | Lists the sources in the model and what was found in each. |
+| `opp-engine scan SOURCE...` | Reads the sources into the scan file: every table and field it saw. Sources scanned before and not named again stay exactly as they are; a source named again is read afresh. |
+| `opp-engine generate` | Writes the privacy model out of the scan, with the overview on top. `--industry healthcare` and `--frameworks gdpr,hipaa` say which apply. Entries people certified, concepts, terms and rules are kept. |
+| `opp-engine sources` | Lists the sources scanned and what was found in each. |
 | `opp-engine remove ID...` | Takes sources out, by the id `sources` shows or by locator. Identifier formats that only they used go with them, unless certified. |
 | `opp-engine enroll LINK` | Connects this machine to a Hub, once, with the link the Hub shows. What it keeps can only send drafts; `opp-engine unenroll` ends it. |
 | `opp-engine sync` | Sends the model to the Hub this machine is enrolled with, as a draft. A draft edited on the Hub since the last sync is not replaced without `--force`. |
