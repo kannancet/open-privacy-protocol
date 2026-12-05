@@ -19,9 +19,11 @@ opp-engine scan ./exports ./policies https://intranet.example/handbook
 | `opp-engine scan SOURCE...` | Reads the sources into the model. Sources scanned before and not named again stay exactly as they are. A source named again is read afresh and keeps the entries people certified. Concepts, terms and rules are never touched. |
 | `opp-engine sources` | Lists the sources in the model and what was found in each. |
 | `opp-engine remove ID...` | Takes sources out, by the id `sources` shows or by locator. Identifier formats that only they used go with them, unless certified. |
-| `opp-engine send LINK` | Sends the model to a Hub as a draft, with the link the Hub shows. `scan SOURCE --hub LINK` scans and sends in one go. |
+| `opp-engine enroll LINK` | Connects this machine to a Hub, once, with the link the Hub shows. What it keeps can only send drafts; `opp-engine unenroll` ends it. |
+| `opp-engine sync` | Sends the model to the Hub this machine is enrolled with, as a draft. A draft edited on the Hub since the last sync is not replaced without `--force`. |
+| `opp-engine send LINK` | Sends the model to a Hub as a draft without enrolling, for CI. `scan SOURCE --hub LINK` scans and sends in one go. |
 
-All four work on the `.opp.yaml` in the current folder. Name another with `--model FILE`.
+`scan`, `sources`, `remove`, `sync` and `send` work on the `.opp.yaml` in the current folder. Name another with `--model FILE`.
 
 ```bash
 opp-engine sources
