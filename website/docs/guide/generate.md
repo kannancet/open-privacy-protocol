@@ -22,6 +22,8 @@ opp-engine scan ./exports ./policies https://intranet.example/handbook
 | `opp-engine enroll LINK` | Connects this machine to a Hub, once, with the link the Hub shows. What it keeps can only send drafts; `opp-engine unenroll` ends it. |
 | `opp-engine sync` | Sends the model to the Hub this machine is enrolled with, as a draft. A draft edited on the Hub since the last sync is not replaced without `--force`. |
 | `opp-engine send LINK` | Sends the model to a Hub as a draft without enrolling, for CI. `scan SOURCE --hub LINK` scans and sends in one go. |
+| `opp-engine profiles` | Lists the versions of the model that can be served: `full` for review, `enforcement` for machines. |
+| `opp-engine export --profile enforcement -o FILE` | Writes the enforcement version, with no source, table or field names and no evidence. |
 
 `scan`, `sources`, `remove`, `sync` and `send` work on the `.opp.yaml` in the current folder. Name another with `--model FILE`.
 
