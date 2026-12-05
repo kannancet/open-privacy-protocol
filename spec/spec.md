@@ -35,7 +35,7 @@ the document invalid.
 
 - An implementation MUST reject a document whose `MAJOR.MINOR` is higher than the version it implements.
 - An implementation MUST reject a document that uses a field introduced in a later version than the
-  document declares. A privacy model that uses `purposes`, or an override with `id`, `purpose`, `requires`,
+  document declares. A privacy model that uses `purposes`, `industry`, `frameworks` or `data_types`, or an override with `id`, `purpose`, `requires`,
   `obligations` or `on_unmet`, and every destination registry, MUST declare `0.2` or later.
 - A document written for an earlier minor version that uses none of the newer fields is valid unchanged.
 - An implementation MUST NOT ignore a field it does not understand. Ignoring a condition on a rule would
@@ -208,7 +208,10 @@ One organization's representation.
 | `opp` | string | yes | Specification version |
 | `name` | string | yes | |
 | `organization` | string | yes | |
-| `description` | string | no | |
+| `description` | string | no | The model in a few sentences |
+| `industry` | Industry | no | The industry the organization belongs to (4.11) |
+| `frameworks` | list of Framework | no | The laws and standards that apply to the data in the model (4.11) |
+| `data_types` | list of Data type | no | The model by kind of data: how each is handled, where it may go, its risk and the clauses that cover it (4.11) |
 | `catalog` | Catalog reference | yes | The catalog whose classes this model uses |
 | `sources` | list of Source | yes | Where the data lives |
 | `classifications` | list of Classification setting | no | How the organization classifies catalog classes: stricter levels and its own field names and phrases (4.9) |
@@ -365,6 +368,64 @@ override with a `reason` (section 5).
 | Teach tools an identifier format | `identifiers` (4.6) | Matter numbers `M-[0-9]{4}-[0-9]{4}` |
 | Mark a word as confidential in itself | `terms` (4.7) | `Project Juniper` is `confidential.deals` |
 | Say what one field holds, or set its level | `sources` → `fields` (4.3) | `crm.accounts.arr` is `confidential.revenue`, restricted |
+
+### 4.11 Overview: industry, frameworks and data types
+
+A model's sources say where private data is. A reader, human or agent, first wants to know what kinds of data
+there are and what may be done with each. `description`, `industry`, `frameworks` and `data_types` say that at
+the top of the document. They are a summary: a generator derives them from the rest of the model and its
+catalog.
+
+- A decision point MUST NOT decide from these fields. Sensitivity, handling and actions come from the classes,
+  the classification settings and the rules (sections 4 and 5); where a summary disagrees with them, the
+  summary is wrong.
+- A generator that writes them MUST write them again whenever it changes the model, and SHOULD list in
+  `sources` only the datasets and fields where it found private or confidential data. A model is not a copy
+  of a database schema.
+- A tool that edits a model without being able to derive them SHOULD remove them or say that they are out
+  of date.
+- A version of the model made for enforcement points MAY leave them out.
+
+**Industry**
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | An industry preset id (section 7): `healthcare`, `finance`, `generic`, ... |
+| `label` | string | yes | |
+| `naics` | string | no | The NAICS 2022 code it was chosen by, 2 to 6 digits |
+| `description` | string | no | |
+| `basis` | string | no | How it was chosen, in words: set by a person, or guessed from the data |
+
+**Framework**: a law or standard, one of the catalog's references (3.3).
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `id` | string | yes | The reference id: `gdpr`, `hipaa`, `pci_dss`, ... Unique in the list |
+| `title` | string | yes | |
+| `url` | string | no | |
+| `data_types` | integer | no | How many of the model's data types it names |
+| `basis` | string | no | Why it is listed, in words: chosen by a person, or because it names data found |
+
+**Data type**: one class or concept that the model's sources, identifiers, terms or concepts use.
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `class` | string | yes | A catalog class or a concept of this model. Listed once |
+| `label` | string | yes | |
+| `group` | string | no | The catalog group, or `organization` for a concept |
+| `description` | string | no | |
+| `extends` | string | no | For a concept, the class it extends |
+| `sensitivity` | Sensitivity | yes | As section 4 gives it for this class |
+| `handling` | Handling | yes | As section 4 gives it for this class |
+| `destinations` | map of destination to Action | yes | The action section 5 gives for each destination category, with no mode and no purpose |
+| `risk` | Risk | no | `score`, an integer from 0 to 100, and `level`: `low`, `medium`, `high` or `critical` |
+| `found_in` | object | no | Counts of `fields`, `documents`, `identifiers` and `terms` that carry the class, and the ids of the `sources` |
+| `review` | Status | no | `certified` when every entry that carries the class is certified, else `proposed` |
+| `frameworks` | list | no | For each framework that names this data: its `id` and `clauses`, each with `clause` (the reference's own numbering), an optional `note` and an optional `summary` |
+
+How a risk score is computed is the generator's choice; it SHOULD say how in its documentation. A clause
+`summary` is a description in plain words, never the legal text, and a reader MUST NOT take it for the text.
+When `frameworks` is present, every framework a data type names MUST be listed in it.
 
 ## 5. Rules
 
@@ -549,6 +610,10 @@ names, and MUST NOT lower any class's sensitivity because of it.
   and the enforcement point role (8). Wrote down the override order, exact target matching and the empty
   case, which 0.1 left to the reference implementation. Every 0.1 document is valid unchanged; schemas
   are published under `/schema/0.2/`.
+
+  Later in 0.2.0.dev0: privacy models gained `industry`, `frameworks` and `data_types` (4.11), a summary of
+  the model by kind of data that a generator derives and no decision point decides from. A model that uses
+  none of them is valid unchanged.
 
 - **0.1.0.dev0**: first draft. The baseline catalog was later expanded from 33 to 179 classes and gained the
   `financial` and `national_id` groups and references to 30 laws and standards; privacy models gained

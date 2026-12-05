@@ -55,6 +55,7 @@ def test_field_profile_takes_the_strictest_class():
     (lambda d: d["identifiers"][0].__setitem__("pattern", "CE-[0-9"), "invalid pattern"),
     (lambda d: d["sources"][0]["datasets"][0]["fields"][0].__setitem__("identifier", "nope"), "unknown identifier"),
     (lambda d: d.__setitem__("colour", "blue"), "Additional properties"),
+    (lambda d: d.__setitem__("industry", {"id": "hr", "label": "HR"}), "declares 0.1"),
 ])
 def test_invalid_models_are_rejected(mutate, message):
     d = copy.deepcopy(ex())
@@ -96,3 +97,36 @@ def test_classification_settings_cannot_loosen_or_invent_classes():
     errs = opp.validate(d)
     assert any("special.health: sensitivity lower" in e for e in errs)
     assert any("org.made_up: not a class" in e for e in errs)
+
+
+def overview_example():
+    import glob
+    return opp.read(glob.glob(str(ROOT / "examples" / "*-overview.opp.yaml"))[0])
+
+
+def test_the_overview_example_conforms_and_agrees_with_the_rules():
+    d = overview_example()
+    assert opp.validate(d) == []
+    m = opp.Model(d)
+    listed = {f["id"] for f in d["frameworks"]}
+    for t in d["data_types"]:
+        assert (t["sensitivity"], t["handling"]) == m.profile(t["class"])
+        assert t["destinations"] == {dest: m.action(t["class"], dest) for dest in opp.DESTINATIONS}
+        assert {f["id"] for f in t.get("frameworks", [])} <= listed
+
+
+@pytest.mark.parametrize("mutate,message", [
+    (lambda d: d["data_types"][0].__setitem__("class", "nope.nothing"), "unknown class"),
+    (lambda d: d["data_types"].append(copy.deepcopy(d["data_types"][0])), "listed more than once"),
+    (lambda d: d["data_types"][0].__setitem__("risk", {"score": 140, "level": "critical"}), "140"),
+    (lambda d: d["data_types"][0].__setitem__("destinations", {"external_ai": "shred"}), "shred"),
+    (lambda d: d["data_types"][0].__setitem__("frameworks", [{"id": "made_up"}]), "not listed in frameworks"),
+    (lambda d: d["frameworks"].append(copy.deepcopy(d["frameworks"][0])), "duplicate id"),
+    (lambda d: d["industry"].__setitem__("naics", "healthcare"), "naics"),
+    (lambda d: d["data_types"][0].__setitem__("field", "coachees.email"), "Additional properties"),
+])
+def test_invalid_overviews_are_rejected(mutate, message):
+    d = copy.deepcopy(overview_example())
+    mutate(d)
+    errs = opp.validate(d)
+    assert errs and any(message in e for e in errs), errs
