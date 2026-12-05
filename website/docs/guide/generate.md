@@ -24,6 +24,7 @@ opp-engine scan ./exports ./policies https://intranet.example/handbook
 | `opp-engine send LINK` | Sends the model to a Hub as a draft without enrolling, for CI. `scan SOURCE --hub LINK` scans and sends in one go. |
 | `opp-engine profiles` | Lists the versions of the model that can be served: `full` for review, `enforcement` for machines. |
 | `opp-engine export --profile enforcement -o FILE` | Writes the enforcement version, with no source, table or field names and no evidence. |
+| `opp-engine view` | Opens the model in your browser as a tree you can search and edit: change values, certify what was proposed, add and remove entries, or edit the YAML. Shows the full model and the version machines get. Edits are checked against the schema and saved to the file. Served on this machine only. |
 
 `scan`, `sources`, `remove`, `sync` and `send` work on the `.opp.yaml` in the current folder. Name another with `--model FILE`.
 
