@@ -135,7 +135,7 @@ as tables, for a person to read and decide.
 Both files are rewritten in a fixed layout, so keep your notes in the model's `description` fields rather than in
 YAML comments. Entries people certified, and the concepts, terms and rules they added, are kept on every `generate`.
 
-A full example is at [`/examples/acme-overview.opp.yaml`](/examples/acme-overview.opp.yaml).
+A full example is at [`/examples/northwind-overview.opp.yaml`](/examples/northwind-overview.opp.yaml).
 
 ## In scripts
 
