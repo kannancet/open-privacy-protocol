@@ -291,18 +291,19 @@ img.opp-founder__photo { background: none; }
 .opp-hero#how-opp-works .opp-stats { margin-top: 3rem; }
 
 /* ---------- Four parts explainer ---------- */
-.opp-explain__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; margin-top: 2.4rem; }
+.opp-explain__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
 .opp-explain__card { position: relative; padding: 1.7rem 1.7rem 1.5rem; border: 1px solid var(--opp-border); border-radius: 18px; background: var(--opp-surface); display: flex; flex-direction: column; }
 .opp-explain__num { position: absolute; top: 1.4rem; right: 1.5rem; font-size: 2.4rem; font-weight: 760; letter-spacing: -.04em; line-height: 1;
   color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, #8964F4 55%, transparent); }
 .opp-explain__tag { margin: 0 !important; font-size: .56rem !important; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--md-typeset-a-color) !important; }
-.opp-explain__card h3 { margin: .35rem 0 .9rem; font-size: 1.15rem; font-weight: 720; letter-spacing: -.025em; color: var(--md-default-fg-color); }
+.opp-explain__card h3 { margin: .35rem 0 .6rem; font-size: 1.05rem; font-weight: 720; letter-spacing: -.025em; color: var(--md-default-fg-color); }
 .opp-explain__card p { margin: 0 0 .7rem; font-size: .78rem; line-height: 1.65; }
 .opp-explain__card b { color: var(--md-default-fg-color); font-weight: 620; }
 .opp-explain__why { padding: .6rem .8rem; border-left: 3px solid #8964F4; background: color-mix(in srgb, #8964F4 7%, transparent); border-radius: 0 8px 8px 0; }
 .opp-explain__card code { font-size: .68rem; }
 .opp-explain__card > a { margin-top: auto; padding-top: .4rem; font-size: .74rem; font-weight: 620; color: var(--md-typeset-a-color); }
-@media (max-width: 60em) { .opp-explain__grid { grid-template-columns: 1fr; } }
+@media (max-width: 68em) { .opp-explain__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36em) { .opp-explain__grid { grid-template-columns: 1fr; } }
 /* See it work now follows How it works */
 .opp-hero#how-opp-works { padding-top: 5rem; }
 
@@ -686,6 +687,13 @@ img.opp-founder__photo { background: none; }
 @keyframes h-bob { 50% { transform: translateY(3px); } }
 .h-why__art--tools span { font-size: .58rem; padding: .25rem .45rem; border-radius: 6px; border: 1px solid rgba(245, 247, 255, .2); color: var(--muted); animation: h-blink 3s ease-in-out infinite; }
 .h-why__art--tools span:nth-child(2) { animation-delay: 1s; border-color: rgba(240, 100, 110, .5); } .h-why__art--tools span:nth-child(3) { animation-delay: 2s; }
+.h-one { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 1.1rem; max-width: 52rem; margin: 2rem auto 0; }
+.h-one > div:not(.h-one__arrow) { padding: 1.3rem 1.4rem; border-radius: 16px; }
+.h-one span { font-size: .58rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.h-one h3 { margin: .45rem 0 .45rem; font-size: 1rem; color: #fff; line-height: 1.3; text-wrap: balance; }
+.h-one p { margin: 0; font-size: .76rem; line-height: 1.6; color: var(--muted); }
+.h-one__arrow { align-self: center; color: var(--cyan); font-size: 1.3rem; line-height: 1; }
+@media (max-width: 44em) { .h-one { grid-template-columns: 1fr; } .h-one__arrow { justify-self: center; transform: rotate(90deg); } }
 .h-now { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 .h-now b { display: block; font-size: .78rem; color: #fff; margin-bottom: .3rem; } .h-now span { font-size: .68rem; line-height: 1.55; color: var(--muted); }
 .h-see { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: center; }

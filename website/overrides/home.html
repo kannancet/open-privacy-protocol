@@ -42,42 +42,15 @@
     <a class="opp-brand__scroll" href="#why" aria-label="Scroll to the next section"><span></span></a>
   </section>
 
-  <!-- ============ Problem and solution, as visual pairs ============ -->
+  <!-- ============ Problem and solution ============ -->
   <section class="h-section" id="why">
     <div class="h-wrap">
       <p class="h-kicker h-reveal">Why OPP exists</p>
       <h2 class="h-h2 h-reveal">AI agents handle your data.<br>Nothing tells them what they may do with it.</h2>
-      <p class="h-sub h-reveal">Four problems every company using AI runs into, and how OPP solves each one.</p>
-      <div class="h-ps">
-        <article class="h-ps__pair h-reveal">
-          <div class="h-ps__art" aria-hidden="true"><div class="h-why__art h-why__art--paste"><i></i><i></i><i></i><b></b></div></div>
-          <div class="h-ps__problem"><span>Problem</span><h3>AI works on real data</h3><p>Agents read your CRM, tickets and contracts, then send text to cloud AI, thousands of times a day.</p></div>
-          <div class="h-ps__arrow" aria-hidden="true">&darr;</div>
-          <div class="h-ps__solution"><span>OPP</span><h3>One check before every share</h3><p>Before anything leaves, the agent asks: <i>may this go there?</i> The answer is allow, mask or block, with the reason.</p></div>
-        </article>
-        <article class="h-ps__pair h-reveal">
-          <div class="h-ps__art" aria-hidden="true"><div class="h-why__art h-why__art--law"><span>PDF</span><em>&rarr;</em><span class="code">.yaml</span></div></div>
-          <div class="h-ps__problem"><span>Problem</span><h3>Privacy rules live in PDFs</h3><p>what counts as confidential sits in policies, spreadsheets and people&rsquo;s heads. Software cannot read any of it.</p></div>
-          <div class="h-ps__arrow" aria-hidden="true">&darr;</div>
-          <div class="h-ps__solution"><span>OPP</span><h3>Rules in one open file</h3><p>A privacy model lists what data you hold, what is private and where it may go. Every tool reads the same file.</p></div>
-        </article>
-        <article class="h-ps__pair h-reveal">
-          <div class="h-ps__art" aria-hidden="true"><div class="h-why__art h-why__art--tools"><span>Tool A &#10003;</span><span>Tool B &#10007;</span><span>Tool C ?</span></div></div>
-          <div class="h-ps__problem"><span>Problem</span><h3>Every tool guesses on its own</h3><p>Each AI product ships its own filter, so the same customer record is stopped by one tool and passed on by the next.</p></div>
-          <div class="h-ps__arrow" aria-hidden="true">&darr;</div>
-          <div class="h-ps__solution"><span>OPP</span><h3>The same answer everywhere</h3><p>Agents, chat tools, gateways and data platforms follow one standard, so they all decide the same way.</p></div>
-        </article>
-        <article class="h-ps__pair h-reveal">
-          <div class="h-ps__art" aria-hidden="true"><div class="h-why__art h-why__art--unique"><span>CE-482913</span><span>M-2026-0042</span><span>Falcon</span></div></div>
-          <div class="h-ps__problem"><span>Problem</span><h3>Generic filters miss your secrets</h3><p>They catch emails and card numbers, but not a client code, a project codename or a diagnosis written in plain words.</p></div>
-          <div class="h-ps__arrow" aria-hidden="true">&darr;</div>
-          <div class="h-ps__solution"><span>OPP</span><h3>It learns your own secrets</h3><p>OPP Engine scans your systems on your own machine and writes down your ID formats, codenames and private topics.</p></div>
-        </article>
-      </div>
-      <div class="h-now h-reveal">
-        <div><b>Agents now act, not just chat.</b><span>An assistant can leak one sentence. An agent that emails, files and posts can leak a whole database.</span></div>
-        <div><b>The law already applies.</b><span>GDPR, HIPAA and PCI DSS limit where data may go. A policy PDF cannot prove an AI tool followed them.</span></div>
-        <div><b>Standards win early.</b><span>The web settled on one encryption standard, not thousands. AI privacy needs one shared layer, too.</span></div>
+      <div class="h-one h-reveal">
+        <div class="h-ps__problem"><span>Problem</span><h3>Your privacy rules live in PDFs. AI cannot read them.</h3><p>So every AI tool guesses on its own, and generic filters miss your client codes, codenames and private topics.</p></div>
+        <div class="h-one__arrow" aria-hidden="true">&rarr;</div>
+        <div class="h-ps__solution"><span>OPP</span><h3>One open file every tool checks first</h3><p>It says what data you hold, what is private and where it may go. Before anything leaves, a tool asks it and gets allow, mask or block, with the reason.</p></div>
       </div>
     </div>
   </section>
@@ -180,16 +153,14 @@
     <div class="opp-wrap">
       <p class="opp-kicker opp-center opp-reveal">The building blocks</p>
       <h2 class="opp-h2 opp-center opp-reveal" data-delay="1">Open documents that describe your data,<br>and the tools that apply them</h2>
-      <p class="opp-center opp-sub opp-reveal" data-delay="2">OPP is a set of plain documents, the specification that defines them, an engine that writes them and answers checks, and a model that reads free text. Most teams start with the first and the third; the other two do their work behind them.</p>
+      <p class="opp-center opp-sub opp-reveal" data-delay="2">Four parts. Most teams only touch the first and the third.</p>
       <div class="opp-explain__grid">
 
         <article class="opp-explain__card opp-reveal" data-delay="1">
           <span class="opp-explain__num">1</span>
-          <p class="opp-explain__tag">The documents</p>
-          <h3>Privacy model and destination registry</h3>
-          <p class="opp-explain__what"><b>What it is:</b> one file (<code>acme.opp.yaml</code>) that describes your organization's private data: which sources hold personal or confidential information, your own secret topics and ID formats, and what may go where, for which purpose. A second file (<code>acme.destinations.yaml</code>) lists the services you actually use and how each one processes content.</p>
-          <p class="opp-explain__why"><b>Think of it as</b> a privacy policy written for machines instead of lawyers.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> generate a first draft of the model with OPP Engine, review it, write the registry by hand, and keep both in git next to your agents.</p>
+          <p class="opp-explain__tag">The file</p>
+          <h3>Privacy model</h3>
+          <p>One file that says what data you hold, what is private and where it may go.</p>
           <a href="{{ 'get-started/first-model/' | url }}">Write your first model &rarr;</a>
         </article>
 
@@ -197,9 +168,7 @@
           <span class="opp-explain__num">2</span>
           <p class="opp-explain__tag">The standard</p>
           <h3>OPP Spec</h3>
-          <p class="opp-explain__what"><b>What it is:</b> the rulebook that says what each document must contain, how the rules are resolved, what a decision must record and what it means to conform, plus a shared list of {{ config.extra.catalog_classes }} kinds of sensitive data (emails, health data, passwords, contracts and more).</p>
-          <p class="opp-explain__why"><b>Think of it as</b> the grammar that lets every tool read the same model the same way.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> you rarely touch it directly. Tool builders read it; everyone else validates with <code>opp validate</code>.</p>
+          <p>The rulebook that makes every tool read that file the same way.</p>
           <a href="{{ 'spec/' | url }}">Read the specification &rarr;</a>
         </article>
 
@@ -207,9 +176,7 @@
           <span class="opp-explain__num">3</span>
           <p class="opp-explain__tag">The tool</p>
           <h3>OPP Engine</h3>
-          <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"May this go there, in that way, for this purpose?"</i> The answer is a decision, with obligations and a record.</p>
-          <p class="opp-explain__why"><b>Think of it as</b> the decision point. Whatever sends the content, a gateway, a proxy or your application, is the enforcement point.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp]"</code>, run <code>opp-engine scan</code> and <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
+          <p>Free software on your own machine. It scans your data, writes the file and answers your agents.</p>
           <a href="{{ 'engine/' | url }}">Explore the engine &rarr;</a>
         </article>
 
@@ -217,9 +184,7 @@
           <span class="opp-explain__num">4</span>
           <p class="opp-explain__tag">The AI</p>
           <h3>OPP Model</h3>
-          <p class="opp-explain__what"><b>What it is:</b> a small open model that spots private details rules alone miss: people's names, addresses, health topics, and your own confidential subjects. Version 1 is on Hugging Face as a preview.</p>
-          <p class="opp-explain__why"><b>Think of it as</b> the engine's eyes for free text, designed to run on a laptop so text does not have to go to a cloud to be classified.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> nothing to do. <code>opp-engine scan</code> downloads it on first use and applies it; everything it finds is proposed for your review.</p>
+          <p>A small open model that spots names, addresses and private topics in free text.</p>
           <a href="{{ 'model/' | url }}">Meet the model &rarr;</a>
         </article>
 
