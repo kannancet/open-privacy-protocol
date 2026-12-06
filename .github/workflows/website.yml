@@ -29,8 +29,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: kannancet/open-privacy-protocol-engine
-          path: ../open-privacy-protocol-engine
-        continue-on-error: true
+          path: _engine
+      # checkout only writes inside the workspace; the site's hooks look next to it.
+      - run: mv _engine ../open-privacy-protocol-engine
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
