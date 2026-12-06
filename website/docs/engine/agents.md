@@ -22,6 +22,7 @@ conditions, and what in it is confidential?*
 
 | Tool | Arguments | Returns |
 |---|---|---|
+| `overview` | none | the industry, the frameworks, and one entry per kind of private data held: sensitivity, handling, the action for each destination, risk, how often it was found (counts only, no source names) and the clauses that cover it |
 | `check` | `content` (text, a record or a list of records), `destination` (`internal`, `partner`, `external_ai`, `public`, or an id listed by `list_destinations`), optional `dataset`, `mode`, `purpose`, `stage` (`input`, `output`, `tool_call`), `obligations_supported` | `verdict`, `summary`, `findings` (class, sensitivity, action, rule, reason, offsets or field), `safe_content`, `decision` (id, time and expiry, stage, destination with mode, mechanism and assurance, purpose and whether it was authorised, digests of the model, the registry and the content, rules, obligations, evidence references, detectors) |
 | `list_destinations` | none | the registered services, their modes (`plaintext`, `tee`, `fhe`, `mpc`, `local`) and the assurance of each |
 | `explain` | `query`: a field, table, identifier value, term, class or concept | what the model records about it, with the action for each destination |
@@ -52,6 +53,7 @@ curl -s -H "Authorization: Bearer change-me" -H 'content-type: application/json'
 | `POST` | `/v1/explain` | what the model records about a field, value, class or concept (`{"query": ...}`). `GET /v1/explain?q=` still works, but puts the value you ask about in the URL |
 | `GET` | `/v1/destinations` | The destination registry, when one is loaded |
 | `GET` | `/v1/classes` | Classes and concepts in use (`?group=` to filter) |
+| `GET` | `/v1/overview` | The overview: industry, frameworks and the kinds of data held, as the `overview` tool returns it |
 | `GET` | `/v1/model` | The loaded privacy model |
 | `GET` | `/healthz` | Liveness |
 

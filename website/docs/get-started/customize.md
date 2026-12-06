@@ -93,9 +93,10 @@ sources:
 
 ## Workflow
 
-1. Run `opp-engine scan` on your sources to get a draft.
-2. Add `classifications`, `concepts`, `identifiers` and `terms` for what only your company knows.
-3. Run `opp-engine scan` on the same sources again: your additions are kept and used to classify new
+1. Run `opp-engine scan` on your sources and `opp-engine generate` to get a draft.
+2. Add `classifications`, `concepts`, `identifiers` and `terms` for what only your company knows, in
+   `opp-engine view` or in the file.
+3. Run `opp-engine scan` and `opp-engine generate` again: your additions are kept and used to classify new
    fields, and certified entries are never overwritten.
 4. Validate with `opp validate acme.opp.yaml` and commit the file.
 

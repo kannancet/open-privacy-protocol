@@ -16,7 +16,7 @@ OPP is a policy and decision standard with reference tools. It is not a protecti
 - [JSON Schemas]({SITE}/schemas/): {SITE}/schema/0.2/model.schema.json, catalog.schema.json, presets.schema.json, destinations.schema.json, decision.schema.json (the same files remain available under /schema/0.1/)
 
 ## Implementations
-- [OPP Engine]({SITE}/engine/): reference generator and query engine (a decision point); `check`, `explain`, `list_classes` and `list_destinations` over MCP, and POST /v1/check, POST /v1/explain, GET /v1/classes, /v1/destinations, /v1/model over HTTP. A check returns a verdict, findings, safe content and a decision record. The 0.2 engine is on the GitHub main branch; PyPI carries 0.1.0a1. It does not verify attestations cryptographically, does not sign decisions and has no per-caller identity
+- [OPP Engine]({SITE}/engine/): reference generator and query engine (a decision point); `overview`, `check`, `explain`, `list_classes` and `list_destinations` over MCP, and POST /v1/check, POST /v1/explain, GET /v1/overview, /v1/classes, /v1/destinations, /v1/model over HTTP. A check returns a verdict, findings, safe content and a decision record. The 0.2 engine is on the GitHub main branch; PyPI carries 0.1.0a1. It does not verify attestations cryptographically, does not sign decisions and has no per-caller identity
 - OPP for Python and OPP for JavaScript: SDKs published as `open-privacy-protocol` on PyPI (0.2.0a2) and npm (0.2.0-alpha.2); `Model`, `Model.decide`, `Model.action`, `Destinations`, `validate` and a client for OPP Engine
 - [OPP Model]({SITE}/model/): reference ONNX detector for private values and confidential topics, designed to run on CPU. Pre-release: not published, and its scores are not yet validated on human-reviewed text
 

@@ -83,6 +83,15 @@ content, and obligations for the sender. See [Conditional overrides](concepts.md
 A model that uses them declares `opp: "0.2.0.dev0"`. This walkthrough uses none of the newer fields, so it
 is valid as written.
 
+## The overview a generator adds
+
+A generated model also has `description`, `industry`, `frameworks` and `data_types` on top: the industry, the
+laws that apply, and for each kind of data its handling, allowed destinations, risk and clauses. They are a
+summary a generator derives from everything above, and nothing is decided from them, so a model written by hand
+can leave them out. A model that has them declares `opp: "0.2.0.dev0"`. See
+[step 3 of the guide](../guide/generate.md#what-you-get) and the
+[specification, section 4.11](../spec/index.md#411-overview-industry-frameworks-and-data-types).
+
 ## Validate
 
 ```bash

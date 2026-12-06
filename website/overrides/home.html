@@ -210,7 +210,7 @@
           <h3>OPP Engine</h3>
           <p class="opp-explain__what"><b>What it is:</b> free software that runs on your own machines. It scans your sources to write the privacy model, then answers one question for your agents: <i>"May this go there, in that way, for this purpose?"</i> The answer is a decision, with obligations and a record.</p>
           <p class="opp-explain__why"><b>Think of it as</b> the decision point. Whatever sends the content, a gateway, a proxy or your application, is the enforcement point.</p>
-          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp]"</code>, run <code>opp-engine scan</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
+          <p class="opp-explain__how"><b>How to use it:</b> <code>pip install "open-privacy-protocol-engine[server,mcp]"</code>, run <code>opp-engine scan</code> and <code>opp-engine generate</code>, then <code>opp-engine serve --mcp</code> and connect your agent.</p>
           <a href="{{ 'engine/' | url }}">Explore the engine &rarr;</a>
         </article>
 
@@ -414,6 +414,7 @@ pip install open-privacy-protocol-engine
 
 <span class="c"># 2. Scan your data and write the file</span>
 opp-engine scan sqlite:///crm.db ./docs --org "Acme"
+opp-engine generate
 
 <span class="c"># 3. Ask before sharing with an AI tool</span>
 opp-engine check acme.opp.yaml --dest external_ai \

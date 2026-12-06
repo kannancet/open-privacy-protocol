@@ -10,13 +10,19 @@ organization knows.
 
 ## 1. Review the findings
 
-Open `review.md` next to `acme.opp.yaml`. For each entry:
+Run `opp-engine view`. It opens the model in your browser, on this machine only: the overview by kind of data,
+the full model as a tree, the version machines get, and the YAML. For each finding:
 
-- **Correct**: change `status: proposed` to `status: certified`.
+- **Correct**: press Certify (in the file: `status: proposed` becomes `status: certified`).
 - **Wrong class**: change the `class`, then certify it.
-- **Not sensitive**: delete the entry.
+- **Not sensitive**: remove the entry.
 
-Certified entries are never overwritten when you regenerate with `--merge`.
+Save writes the file, checked against the schema, with the overview brought up to date. You can also edit
+`acme.opp.yaml` in a text editor; leave `description`, `industry`, `frameworks` and `data_types` alone there and
+run `opp-engine generate` afterwards, which writes them again. Prefer a document to read? `opp-engine report
+acme.opp.yaml` writes the findings as tables.
+
+Certified entries are never overwritten by a later `scan` and `generate`.
 
 ## 2. Add what only you know
 
@@ -70,7 +76,7 @@ git add acme.opp.yaml && git commit -m "Privacy model"
 ```
 
 Keep the model in git, change it through pull requests, and run `opp validate` in CI. When your sources
-change, run step 3 again with `--merge acme.opp.yaml`.
+change, run `scan` and `generate` again; your work in the model is kept.
 
 ## Check that it worked
 

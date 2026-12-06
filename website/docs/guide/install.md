@@ -33,6 +33,10 @@ opp validate --help
 ```
 
 `opp-engine --version` prints the engine version and the OPP specification it implements. The commands in this
-guide need version 0.2.0a3 or later.
+guide need version 0.2.0a10 or later; add `-U` to the install line to update.
+
+If `pip` answers `externally-managed-environment` (Homebrew on a Mac, recent Debian and Ubuntu), install it as a
+tool instead: `pipx install "open-privacy-protocol-engine[server,mcp]"` or
+`uv tool install "open-privacy-protocol-engine[server,mcp]"`.
 
 [Next: 2. Connect your data &rarr;](connect.md){ .md-button .md-button--primary }

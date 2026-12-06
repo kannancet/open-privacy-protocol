@@ -5,15 +5,16 @@ description: "Step 2 of 7: scan your first source with one command, safely and r
 
 # Step 2 of 7: Connect your data
 
-One command reads a source and writes your privacy model. There is no connection setup and no configuration
-file: you name the source, the engine reads a sample of it and writes a `.opp.yaml` file in the folder you are in.
+One command reads a source. There is no connection setup and no configuration file: you name the source, the
+engine reads a sample of it and writes down everything it saw in a scan file, `<name>.scan.yaml`, in the folder
+you are in. Step 3 writes the privacy model out of that file.
 
 ```bash
 opp-engine scan postgres://reader@db.internal/crm --org "Acme"
 ```
 
 The engine asks for the password with hidden input, uses it for the connection and forgets it. It then prints
-what it found in each table and writes `acme.opp.yaml`. You only say `--org` the first time.
+what it found in each table and writes `acme.scan.yaml`. You only say `--org` the first time.
 
 ## What a source can be
 
@@ -38,7 +39,7 @@ what it found in each table and writes `acme.opp.yaml`. You only say `--org` the
     opp-engine scan env:CRM_URL
     ```
 
-- **Credentials never reach the model.** Only the scheme, host, port and database name are kept as the source's
+- **Credentials never reach the scan file or the model.** Only the scheme, host, port and database name are kept as the source's
   locator.
 - **Values stay in memory.** By default 200 rows or documents per table are sampled, used to classify, and
   discarded. Change it with `--sample N`.
@@ -56,8 +57,13 @@ Scanned 1 source with rule detectors + OPP Model v1.
       12 datasets, 84 fields, 23 with private data
       found: Email address (4), Person's name (6), Health data (2)
 
-Wrote acme.opp.yaml: 1 source in the model, 31 proposed entries to review.
+Wrote acme.scan.yaml: 1 source scanned so far.
+Scan more sources the same way, then:
+Next: opp-engine generate   (writes the privacy model acme.opp.yaml)
 ```
+
+The scan file lists every table, field and document that was read, also the ones with nothing private in them.
+It is the working file of the engine: you do not edit it, serve it or send it anywhere. No data value is in it.
 
 The first line names what read your data: the rule detectors and OPP Model, which the engine downloads from
 Hugging Face once, verifies, and then uses from a local cache. `opp-engine model info` shows where it is.

@@ -5,8 +5,9 @@ description: "Step 6 of 7: serve your privacy model to Claude, Cursor and any MC
 
 # Step 6 of 7: Serve to agents over MCP
 
-OPP Engine is an MCP server. An agent that has it gets a `check` tool and calls it before it sends, emails,
-posts or pastes data anywhere.
+OPP Engine is an MCP server. An agent that has it gets an `overview` tool that tells it which kinds of data to keep
+in mind, and a `check` tool it calls before it sends, emails, posts or pastes data anywhere. The model file itself is
+not handed to the agent, and the tools name no table or field.
 
 ```bash
 opp-engine serve acme.opp.yaml --mcp
@@ -58,12 +59,19 @@ virtual environment (`which opp-engine` prints it).
 
     Command `opp-engine`, arguments `serve /path/to/acme.opp.yaml --mcp`, transport stdio.
 
+=== "Over the network"
+
+    `opp-engine serve acme.opp.yaml --mcp streamable-http` (or `--mcp sse`) serves MCP over HTTP for clients that
+    connect to a URL. On an address other than this machine it has no authentication of its own and needs
+    `--insecure`; put it behind something that authenticates.
+
 Restart the client after you change its configuration.
 
 ## The tools your agent gets
 
 | Tool | What it does |
 |---|---|
+| `overview` | Where an agent starts: the kinds of private data the organization holds, highest risk first, with handling, allowed destinations, risk and the clauses that cover each. Also the industry and the frameworks |
 | `check` | Content and where it is going, in; a decision, findings and `safe_content`, out |
 | `explain` | What the model records about a field, value format, term or class |
 | `list_classes` | The kinds of private and confidential data your organization tracks |

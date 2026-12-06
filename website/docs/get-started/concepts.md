@@ -13,7 +13,7 @@ ideas cover the whole standard.
 | Document | What it holds | Typical file |
 |---|---|---|
 | **Catalog** | The shared vocabulary of classes: personal data, personal financial data, special-category data, credentials, business-confidential information and national identifiers | `baseline.catalog.yaml` |
-| **Privacy model** | One organization's representation: where its private data lives, its own concepts, identifier formats and terms, and its sharing rules | `acme.opp.yaml` |
+| **Privacy model** | One organization's representation: the kinds of private data it holds and how each is handled, where that data lives, its own concepts, identifier formats and terms, and its sharing rules | `acme.opp.yaml` |
 | **Presets** | Starting points by industry, matched by NAICS 2022 code | `industries.preset.yaml` |
 | **Destination registry** | The actual services behind the destination categories, how each one processes content, and the evidence for each claim | `acme.destinations.yaml` |
 

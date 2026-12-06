@@ -5,13 +5,14 @@ title: OPP Engine
 # OPP Engine
 
 OPP Engine is the reference generator and query engine of the Open Privacy Protocol. It connects to an
-organization's sources, writes a draft privacy model, and answers agents' checks with a decision before
+organization's sources, scans them, writes a draft privacy model out of the scan, and answers agents' checks with a decision before
 they share content. In the specification's terms it is a *decision point*: it says what is allowed and
 under which conditions. It does not send, encrypt or block anything itself.
 
 ```
- databases, files,        opp-engine scan          acme.opp.yaml       opp-engine serve       agents
- documents, web pages  ───────────────────────►   (review, certify)  ──────────────────────►  (MCP / HTTP)
+ databases, files,      opp-engine scan      acme.scan.yaml   opp-engine generate     acme.opp.yaml      opp-engine serve     agents
+ documents, web pages  ─────────────────►  (all that was   ───────────────────►  (review, certify)  ────────────────►  (MCP / HTTP)
+                                              read)
 ```
 
 **No data value is ever written into the model, the review report or the logs.** Sampled values stay
@@ -22,11 +23,13 @@ in memory, and the engine needs no network access of its own.
 | | |
 |---|---|
 | **Connectors** | Any SQLAlchemy database URL (PostgreSQL, MySQL, SQL Server, Oracle, SQLite, Snowflake, BigQuery and others with their drivers); MongoDB and MongoDB Atlas, nested fields included; CSV, TSV, JSON, JSON Lines and Parquet files; text, Markdown, HTML, PDF and Word documents; folders and web pages |
-| **Generator** | Classifies every column from its name and sampled values, finds topics in text and documents, and infers identifier formats. Each entry carries evidence and starts `proposed` |
-| **Industry presets** | `--industry 622110` or `--industry healthcare` lists the classes that industry usually holds and were not found |
+| **Scan** | Classifies every column from its name and sampled values, finds topics in text and documents, and infers identifier formats. Everything read goes into a scan file |
+| **Generator** | Writes the privacy model out of the scan: only the fields and documents with private or confidential data, each entry with evidence and `proposed`, and on top an overview: industry, frameworks, and per kind of data its handling, destinations, risk score and clauses |
+| **Viewer** | `opp-engine view` opens the model in the browser, on this machine only, to read, edit and certify |
+| **Industry presets** | `--industry 622110` or `--industry healthcare` sets the industry in the overview, and the report lists the classes that industry usually holds and were not found |
 | **Hygiene** | Removes cues, terms and patterns that would match ordinary text, and reports them |
-| **Review report** | A Markdown report of what to check; certified entries survive the next run (`--merge`) |
-| **Query engine** | `check`, `explain`, `list_classes` and `list_destinations`, served over MCP or a REST API. Every `check` returns a verdict, the findings with the rule behind each, safe content and a decision record |
+| **Review report** | A Markdown report of what to check; certified entries survive the next `generate` |
+| **Query engine** | `overview`, `check`, `explain`, `list_classes` and `list_destinations`, served over MCP or a REST API. Every `check` returns a verdict, the findings with the rule behind each, safe content and a decision record |
 | **Protection-aware checks** | With a destination registry (`--destinations`), a check names a registered service and its mode, and a rule can require a mechanism, an assurance level or a purpose (`--allow-purpose`) |
 | **Decision log** | `--decision-log` appends one JSON line per decision: metadata and counts per class, never content, values or offsets |
 | **OPP Model** | A small model for names, addresses and topics in free text, downloaded from Hugging Face on first use and applied by `generate`; see [OPP Model](../model/index.md) |
@@ -44,15 +47,16 @@ does it ahead of time and `OPP_MODEL=off` skips it.
 ## Scan, review, serve
 
 ```bash
-opp-engine scan postgres://reader@db/crm ./exports https://intranet/handbook --org "Acme" --report review.md
-# review review.md, mark entries certified, then
+opp-engine scan postgres://reader@db/crm ./exports https://intranet/handbook --org "Acme"
+opp-engine generate                 # writes acme.opp.yaml out of everything scanned
+opp-engine view                     # review it in the browser, mark entries certified, then
 opp-engine check acme.opp.yaml --dest external_ai "Email jane@example.com about CU-123456"
 opp-engine serve acme.opp.yaml --mcp
 ```
 
 Use a read-only database account. The engine asks for the password and does not store it; only the
-host and database name are kept. Each later `opp-engine scan SOURCE` adds to the model, `opp-engine sources`
-lists what it covers and `opp-engine remove ID` takes a source out. See [Data sources](data-sources.md).
+host and database name are kept. Each later `opp-engine scan SOURCE` adds to the scan, `opp-engine sources`
+lists what it covers and `opp-engine remove ID` takes a source out; `opp-engine generate` then writes the model again. See [Data sources](data-sources.md).
 
 ## Protection-aware checks (specification 0.2)
 
