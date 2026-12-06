@@ -383,7 +383,7 @@
     <div class="h-wrap">
       <p class="h-kicker h-reveal">Ready for your industry</p>
       <h2 class="h-h2 h-reveal">{{ x.industries | length }} industries supported out of the box</h2>
-      <p class="h-sub h-reveal">Tell OPP your industry and it already knows what to look for, from patient numbers to case files to meter IDs.</p>
+      <p class="h-sub h-reveal">Tell OPP your industry and it already knows what to look for, from patient numbers to case files to&nbsp;meter&nbsp;IDs.</p>
       <div class="h-ind">
         {% for i in x.industries %}
         <a class="h-ind__card h-reveal" href="{{ 'presets/' | url }}#{{ i.anchor }}" style="--d:{{ loop.index0 % 5 }}">
@@ -409,14 +409,20 @@
       </div>
       <div class="h-term h-reveal" aria-label="Example commands">
         <div class="h-term__bar"><span></span><span></span><span></span></div>
-<pre><code><span class="c"># 1. Install</span>
+<pre><code><span class="c"># Install once</span>
 pip install open-privacy-protocol-engine
 
-<span class="c"># 2. Scan your data and write the file</span>
+<span class="c"># 1. Scan your data: it stays on your machine</span>
 opp-engine scan sqlite:///crm.db ./docs --org "Acme"
-opp-engine generate
 
-<span class="c"># 3. Ask before sharing with an AI tool</span>
+<span class="c"># 2. Write your privacy file</span>
+opp-engine generate
+<span class="r">Wrote acme.opp.yaml: 9 kinds of private data</span>
+
+<span class="c"># 3. Review it in your browser</span>
+opp-engine view
+
+<span class="c"># Then ask before sharing with an AI tool</span>
 opp-engine check acme.opp.yaml --dest external_ai \
     "Reply to ana.patel@grepture.com about her session"
 <span class="r">verdict  pseudonymize   Email address</span>
