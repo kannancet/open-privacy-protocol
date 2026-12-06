@@ -636,6 +636,21 @@ img.opp-founder__photo { background: none; }
 .h-term pre { margin: 0; } .h-term code { display: block; padding: 1rem 1.1rem; font-size: .64rem; line-height: 1.7; color: #E6E9F5; background: transparent; overflow-x: auto; white-space: pre; }
 .h-term .c { color: rgba(245, 247, 255, .4); } .h-term .r { color: #B7F0D5; }
 
+/* ---------- benchmark ---------- */
+.h-bench { list-style: none; margin: 0 auto; padding: 0; max-width: 46rem; display: grid; gap: .7rem; }
+.h-bench__row { display: grid; grid-template-columns: 15rem 1fr 3rem; align-items: center; gap: .9rem; margin: 0 !important; font-size: .74rem; color: var(--muted); }
+.h-bench__track { height: .7rem; border-radius: 999px; background: rgba(245, 247, 255, .07); overflow: hidden; }
+.h-bench__track i { display: block; height: 100%; border-radius: 999px; background: rgba(245, 247, 255, .28); }
+.h-bench__row b { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.h-bench__row.is-opp { color: var(--ink); font-weight: 600; }
+.h-bench__row.is-opp .h-bench__track i { background: linear-gradient(90deg, var(--purple), var(--cyan)); }
+.h-bench__note { max-width: 46rem; margin: 1.6rem auto 0; font-size: .7rem; line-height: 1.65; color: var(--faint); text-align: center; }
+.h-bench__note a { color: var(--cyan); white-space: nowrap; }
+@media (max-width: 40em) {
+  .h-bench__row { grid-template-columns: 1fr 3rem; gap: .3rem .6rem; }
+  .h-bench__name { grid-column: 1 / -1; }
+}
+
 /* ---------- responsive and motion ---------- */
 @media (max-width: 60em) {
   .h-hero__grid, .h-map, .h-start__grid { grid-template-columns: 1fr; gap: 2.2rem; }

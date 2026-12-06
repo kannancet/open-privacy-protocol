@@ -49,6 +49,44 @@ otherwise its status is `experimental` and runtimes must not use it.
 
 Nothing is trained per organization, and no organization's data is used for training.
 
+## Benchmark
+
+OPP Model v1 against other open detectors, on the release's held-out test set: 1,183 texts in 7 languages
+(English, French, German, Spanish, Italian, Portuguese, Dutch) with 4,900 labelled values of the 8 value
+types. Recall is the share of those values a detector found; precision is the share of what it reported that
+was right.
+
+| Detector | Recall | Precision | F1 | Harmless texts flagged |
+|---|---|---|---|---|
+| **OPP Model v1** | 79.6% | 30.1% | 43.6% | 71.3% |
+| GLiNER PII large (knowledgator) | 54.9% | 40.9% | 46.9% | 84.7% |
+| GLiNER multi PII (urchade) | 54.1% | 31.0% | 39.4% | 98.1% |
+| GLiNER2 privacy filter (fastino) | 48.9% | 34.8% | 40.7% | 61.2% |
+| OpenAI Privacy Filter | 38.8% | 32.0% | 35.0% | 29.1% |
+| Microsoft Presidio | 20.9% | 19.3% | 20.1% | 56.3% |
+
+**Where v1 is ahead.** It finds the most: 79.6% of the labelled values, twice the share of OpenAI Privacy
+Filter (38.8%) and almost four times that of Microsoft Presidio (20.9%), and it has a higher F1 than both. It does so as one 39 MB file on a CPU.
+
+**Where it is behind.** Its precision (30.1%) is slightly below OpenAI Privacy Filter (32.0%) and below the
+GLiNER models, and the largest GLiNER model has a higher F1 (46.9% against 43.6%). On 268 texts with nothing
+private in them, v1 reported something in 71.3%; OpenAI Privacy Filter did so in 29.1% and Presidio in 56.3%.
+This is why v1 is a preview and why everything it finds is `proposed` until a person reviews it.
+
+**Read the figures with these limits in mind.**
+
+- The test set is synthetic, and its labels come from the text generator. No text has been reviewed by a
+  person yet; the release says so and will be scored again after review.
+- Every detector's labels were mapped to OPP's 8 value types. A detector that has no label for a type, for
+  example organizations or usernames in OpenAI Privacy Filter, scores zero on it, which lowers its recall here.
+- Values count as found when the label matches and the character overlap is at least 50%.
+- The other detectors are the teachers OPP Model was distilled from. Each ran in its default configuration;
+  Presidio ran with a spaCy model for each language.
+- NVIDIA GLiNER-PII is not in the comparison: its licence did not allow use in this pipeline.
+
+Every figure, per label and per language, is in the release's
+[`metrics.json`](https://huggingface.co/tiny-bubble-company/opp-model/blob/v1/metrics.json).
+
 ## How it is built
 
 - **Distilled from permissively licensed teachers**, all Apache 2.0, with a rule-based CPU teacher.

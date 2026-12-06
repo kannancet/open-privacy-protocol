@@ -228,6 +228,24 @@
     </div>
   </section>
 
+  <!-- ============ Benchmark: OPP Model against other detectors ============ -->
+  <section class="h-section" id="benchmark">
+    <div class="h-wrap">
+      <p class="h-kicker h-reveal">Benchmark</p>
+      <h2 class="h-h2 h-reveal">OPP Model finds twice as much private data as OpenAI Privacy Filter</h2>
+      <p class="h-sub h-reveal">Share of the private values each detector found in our test set of 1,183 texts in 7 languages. OPP Model v1 is a 39 MB file that runs on a laptop CPU.</p>
+      <ul class="h-bench h-reveal" aria-label="Private values found, by detector">
+        <li class="h-bench__row is-opp"><span class="h-bench__name">OPP Model v1</span><span class="h-bench__track"><i style="width:79.6%"></i></span><b>80%</b></li>
+        <li class="h-bench__row"><span class="h-bench__name">GLiNER PII large (knowledgator)</span><span class="h-bench__track"><i style="width:54.9%"></i></span><b>55%</b></li>
+        <li class="h-bench__row"><span class="h-bench__name">GLiNER multi PII (urchade)</span><span class="h-bench__track"><i style="width:54.1%"></i></span><b>54%</b></li>
+        <li class="h-bench__row"><span class="h-bench__name">GLiNER2 privacy filter (fastino)</span><span class="h-bench__track"><i style="width:48.9%"></i></span><b>49%</b></li>
+        <li class="h-bench__row"><span class="h-bench__name">OpenAI Privacy Filter</span><span class="h-bench__track"><i style="width:38.8%"></i></span><b>39%</b></li>
+        <li class="h-bench__row"><span class="h-bench__name">Microsoft Presidio</span><span class="h-bench__track"><i style="width:20.9%"></i></span><b>21%</b></li>
+      </ul>
+      <p class="h-bench__note h-reveal">Recall on 4,900 labelled values of 8 kinds, such as names, addresses, ID numbers and secrets. The test set is synthetic and not yet reviewed by people. Finding more has a price in this first version: OPP Model also flags more harmless text than OpenAI Privacy Filter does, so everything it finds is proposed for review. NVIDIA GLiNER-PII was not tested. <a href="{{ 'model/' | url }}#benchmark">All figures and the method &rarr;</a></p>
+    </div>
+  </section>
+
   <!-- ============ Inside a privacy model: a guided tour of the file ============ -->
   <section class="h-section h-section--tint" id="inside">
     <div class="h-wrap">
